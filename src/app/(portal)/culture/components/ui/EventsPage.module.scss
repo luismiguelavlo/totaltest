@@ -1,0 +1,154 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px; /* Espacio para el Tavbar fijo */
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.searchWrapper {
+  position: relative;
+  flex: 1;
+}
+
+.contentWrapper {
+  /* layout base provisto por .main-container */
+  gap: 12px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.searchInput {
+  display: flex !important;
+  height: 50px !important;
+  align-items: center !important;
+  gap: 12.25px !important;
+  align-self: stretch !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--Main-4, #073A46) !important;
+  background: #001226 !important;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05) !important;
+  font-size: 16px !important;
+  color: var(--dark-0) !important;
+  padding: 0 !important; // Remover padding del theme.scss
+  padding-left: 40px !important; // Solo padding izquierdo para el icono
+  width: 100% !important;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--Dark-6, #898989);
+  font-size: 16px;
+}
+
+.filterButton {
+  display: flex;
+  width: 50px;
+  height: 50px;
+  padding: 8px 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  
+  i {
+    color: var(--dark-10, #202020);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  justify-content: center;
+  justify-items: center;
+  margin-top: 20px;
+}
+
+.card {
+  display: flex;
+  width: 100%;
+  max-width: 198px;
+  min-width: 160px;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: var(--bg-card, rgba(3, 62, 71, 0.25));
+  backdrop-filter: var(--blur-card, blur(25px));
+  box-sizing: border-box;
+}
+
+.image {
+  height: 100%;
+  width: 100%;
+  max-width: 182px;
+  align-self: stretch;
+  aspect-ratio: 3/2;
+  border-radius: 8px;
+  background-position: 50% 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+}
+
+.title {
+  color: var(--Dark-0, #FFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.row + .row {
+  margin-top: 8px;
+}
+
+.location {
+  color: var(--Dark-4, #DCDCDC);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.date {
+  color: var(--Green-2, #04C759);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.dateExpired {
+  color: var(--red-2, #F67277) !important;
+  font-weight: 500;
+}
+

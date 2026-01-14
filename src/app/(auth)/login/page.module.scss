@@ -1,0 +1,35 @@
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh; /* Fallback para navegadores antiguos */
+    height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+    width: 100%;
+}
+
+
+.title {
+    font-family: Urbanist, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    color: var(--dark-6);
+}
+
+// Estilos para el formulario que mantienen el layout original
+.form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+}
+
+.customeButton {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+}
+

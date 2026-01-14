@@ -1,0 +1,152 @@
+.appointmentWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.progressContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 2rem 0;
+  padding: 1rem;
+  width: 70%;
+}
+
+.steps {
+  :global(.p-steps-item) {
+    .p-steps-number {
+      display: none; // Ocultamos el número por defecto
+    }
+  }
+}
+
+// Cada elemento del paso
+.minimalStepItem {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+// Círculo del paso
+.minimalStepCircle {
+  width: 28px; // Más pequeño como en tu imagen
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition: all 0.3s ease;
+  border: none;
+  flex-shrink: 0; // Evita que se comprima
+  
+  // Estado activo (celeste con check)
+  &.active {
+    background-color: var(--Main-3, #1BECF5);
+    
+    svg {
+      width: 10px;
+      height: 10px;
+      stroke: #020F1D;
+      stroke-width: 2;
+    }
+  }
+  
+  // Estado inactivo/completado (gris oscuro con punto)
+  &.inactive {
+    background-color: var(--neutral-9, #18181B);
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--neutral-7, #898989); 
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--Main-3, #1BECF5);
+    }
+  }
+}
+
+// Línea conectora horizontal
+.stepConnector {
+  height: 0px;
+  width: 50px; // Ajusta según el espaciado deseado
+  background-color: var(--neutral-7, #898989);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+// Línea conectora completada
+.stepConnectorCompleted {
+  background-color: var(--Main-3, #1BECF5);
+}
+
+// Línea conectora inactiva
+.stepConnectorInactive {
+  background-color: var(--neutral-7, #898989);
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+  padding: 16px;
+  padding-bottom: 120px;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+}
+
+.continueButton {
+  width: 100%;
+  height: 50px;
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75);
+  
+  :global(.p-button-label) {
+    color: #11263F;
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .progressContainer {
+    margin: 1rem 0;
+    padding: 0.5rem;
+    justify-content: center; // Centrado en móvil
+    width: 100%;
+  }
+  
+  .stepConnector {
+    width: 100px; // Líneas más cortas en móvil
+  }
+  
+  .minimalStepCircle {
+    width: 24px;
+    height: 24px;
+    
+    &.inactive {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

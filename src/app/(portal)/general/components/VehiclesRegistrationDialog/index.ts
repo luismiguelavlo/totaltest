@@ -1,0 +1,2 @@
+export { VehiclesRegistrationDialog } from "./VehiclesRegistrationDialog";
+

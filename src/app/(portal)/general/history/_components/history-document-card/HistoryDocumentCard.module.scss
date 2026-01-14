@@ -1,0 +1,117 @@
+.documentCard {
+  display: flex;
+  padding: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  // Resetear estilos del botón nativo
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    border-color: var(--Main-3, #1BECF5);
+    background: rgba(27, 236, 245, 0.05);
+  }
+
+  &:focus {
+    outline: 2px solid var(--Main-3, #1BECF5);
+    outline-offset: 2px;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.documentHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+}
+
+.documentIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+}
+
+.documentNumber {
+    color: var(--Dark-2, #F9F9F9);
+    font-feature-settings: 'liga' off, 'clig' off;
+    flex: 1 0 0;
+    font-family: Urbanist, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.arrowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--Main-3, #1BECF5);
+  font-size: 14px;
+}
+
+.documentDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.detailLabel {
+    color: var(--Dark-6, #898989);
+    text-align: right;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.detailValue {
+    color: var(--Dark-4, #DCDCDC);
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.paymentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+}

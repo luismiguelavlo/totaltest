@@ -1,0 +1,8 @@
+.cartMain {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Fallback para navegadores antiguos */
+  height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  width: 100%;
+  /* Removido overflow: hidden para permitir que PaymentSummary sea visible */
+}

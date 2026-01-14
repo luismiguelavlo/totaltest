@@ -1,0 +1,281 @@
+/* ===== CHANGE PASSWORD PAGE STYLES ===== */
+
+.container {
+  display: flex;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  flex-direction: column;
+}
+
+.main {
+  /* layout base provisto por .main-container */
+  align-items: center;
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+/* ===== SUBTITLE STYLES ===== */
+
+.subtitle {
+  color: var(--Dark-6, #898989);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Paragraph 14 */
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  margin-bottom: 8px;
+}
+
+/* ===== FORM CONTAINER ===== */
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* ===== INPUT GROUP ===== */
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+}
+
+/* ===== PRIMEREACT INPUT STYLES ===== */
+
+.input {
+  display: flex;
+  height: 50px;
+  padding: 10px 14px;
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+border: 1px solid var(--Main-4, #073A46);
+background: #001226;
+
+/* inputtext/shadow */
+box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+}
+
+.input::placeholder {
+  color: var(--dark-6);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--main-1);
+  box-shadow: 0 0 0 2px rgba(165, 254, 255, 0.2);
+}
+
+.input.inputError {
+  border-color: var(--red-3);
+}
+
+.input.inputError:focus {
+  border-color: var(--red-3);
+  box-shadow: 0 0 0 2px rgba(205, 36, 40, 0.2);
+}
+
+/* ===== ERROR MESSAGE ===== */
+
+.errorMessage {
+  color: var(--red-3);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+  margin-top: 4px;
+}
+
+/* ===== PASSWORD REQUIREMENTS ===== */
+
+.passwordRequirements {
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* ===== BUTTON CONTAINER ===== */
+
+.buttonContainer {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* ===== CHANGE PASSWORD BUTTON ===== */
+
+.changePasswordButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.changePasswordButton:hover:not(:disabled) {
+  background: linear-gradient(180deg, #00E6E8 0%, #00A0A2 100%);
+  box-shadow: 0 0 16px 0 rgba(0, 252, 255, 0.60), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.changePasswordButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 252, 255, 0.3), 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.changePasswordButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--dark-6);
+  border-color: var(--dark-6);
+  box-shadow: none;
+}
+
+/* ===== BUTTON TEXT STYLES ===== */
+
+.changePasswordButton .p-button-label {
+  color: #11263F;
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 16 */
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  transition: color 0.3s ease;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: var(--tablet-breakpoint)) {
+  .main {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+  
+  .input {
+    height: 48px;
+    font-size: 13px;
+  }
+  
+  .changePasswordButton {
+    height: 48px;
+  }
+  
+  .changePasswordButton .p-button-label {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: var(--mobile-breakpoint)) {
+  .main {
+    padding: 16px 12px;
+    gap: 16px;
+  }
+  
+  .subtitle {
+    font-size: 13px;
+  }
+  
+  .input {
+    height: 46px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .errorMessage {
+    font-size: 11px;
+  }
+  
+  .changePasswordButton {
+    height: 46px;
+  }
+  
+  .changePasswordButton .p-button-label {
+    font-size: 14px;
+  }
+}
+.passwordWrapper {
+    width: 100% !important;
+    &>div {
+        width: 100% !important;
+        height: 100% !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        &>span {
+            height: 100% !important;
+            position: absolute;
+            top: 35%;
+            right: 20px;
+            &>svg {
+                font-size: 16px !important;
+                width: 16px !important;
+                height: 16px !important;
+                color: var(--Dark-4, #DCDCDC);
+            }
+        }
+    }
+}
+
+.passwordInput {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    align-items: center !important;
+    justify-content: space-between;
+    min-height: 50px !important; 
+    border-radius: 12px;
+    border: 1px solid var(--border-weak) !important;
+    background: var(--bg-input);
+    box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05);
+}
+
+.buttonText {
+  color: #11263F;
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 16 */
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.passwordInput::placeholder {
+  overflow: hidden;
+color: var(--Dark-8, #5A5A5A);
+font-feature-settings: 'liga' off, 'clig' off;
+text-overflow: ellipsis;
+
+/* Paragraph 16 */
+font-family: Urbanist, sans-serif;
+font-size: 16px;
+font-style: normal;
+font-weight: 300;
+line-height: normal;
+}

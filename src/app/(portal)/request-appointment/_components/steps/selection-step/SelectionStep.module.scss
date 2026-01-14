@@ -1,0 +1,178 @@
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stepTitle {
+  color: var(--Dark-5, #B3B3B3);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  margin: 0;
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dropdownContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dropdown {
+  display: flex;
+  height: 50px;
+  padding: 10px 14px;
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--Main-3, #1BECF5);
+  }
+
+  &:focus-within {
+    border-color: var(--Main-3, #1BECF5);
+    box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.2);
+  }
+  :global(.p-dropdown) {
+    display: flex;
+    height: 50px;
+    padding: 10px 14px;
+    align-items: center;
+    gap: 12.25px;
+    align-self: stretch;
+    border-radius: 12px;
+    border: 1px solid var(--Main-4, #073A46);
+    background: #001226;
+    box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--Main-3, #1BECF5);
+    }
+
+    &:focus-within {
+      border-color: var(--Main-3, #1BECF5);
+      box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.2);
+    }
+  }
+
+ 
+
+  :global(.p-dropdown-label.p-placeholder) {
+    overflow: hidden;
+    color: var(--Dark-8, #5A5A5A);
+    font-feature-settings: 'liga' off, 'clig' off;
+    text-overflow: ellipsis;
+    
+    /* Paragraph 16 */
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+  }
+
+  :global(.p-dropdown-trigger) {
+    color: var(--Dark-6, #898989);
+    width: auto;
+    padding: 0;
+  }
+  
+
+  :global(.p-dropdown-trigger-icon) {
+    font-size: 14px;
+    fill: var(--Dark-6, #898989);
+    margin-right: 10px;
+  }
+ 
+}
+
+.dropdownPanel {
+  
+
+  :global(.p-dropdown-items) {
+    padding: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #3F3F46;
+    background: #18181B;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
+  }
+
+  :global(.p-dropdown-item-label) {
+    color: #FFF;
+    font-feature-settings: 'liga' off, 'clig' off;
+    
+    /* Paragraph 14 */
+    font-family: Urbanist, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+  }
+
+  :global(.p-dropdown-item) {
+    color: var(--Dark-0, #FFF);
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    padding: 12px 16px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(27, 236, 245, 0.1);
+      color: var(--Main-3, #1BECF5);
+    }
+
+    &.p-highlight {
+      background: rgba(27, 236, 245, 0.2);
+      color: var(--Main-3, #1BECF5);
+    }
+  }
+}
+.infoLabel {
+  color: var(--Dark-4, #DCDCDC);
+  text-align: right;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Subheading 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.infoValue {
+  color: var(--Dark-6, #898989);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Subheading 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.infoItem {
+  display: flex;
+  padding: 2px 0;
+  gap: 5px;
+}

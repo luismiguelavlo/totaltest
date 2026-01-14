@@ -1,0 +1,31 @@
+.main {
+    /* base layout via .main-container */
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 512px;
+    margin: 0 auto;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+}
+
+.customeButton {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+}
+.form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+}

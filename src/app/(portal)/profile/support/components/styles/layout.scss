@@ -1,0 +1,196 @@
+/* ===== LAYOUT STYLES ===== */
+@use './base' as base;
+
+.container {
+  @include base.flexColumn;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+}
+
+.main {
+  @include base.flexColumn;
+  /* layout base provisto por .main-container */
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.cardsContainer {
+  @include base.flexColumn;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+// ===== ATOMIC COMPONENTS STYLES =====
+.iconContainer {
+  @include base.flexCenter;
+  border-radius: 50%;
+  margin: var(--spacing-sm);
+  
+  &.iconSm {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  
+  &.iconMd {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+  
+  &.iconLg {
+    width: 64px;
+    height: 64px;
+    font-size: 24px;
+  }
+}
+
+.errorContainer {
+  @include base.flexColumn;
+  align-items: center;
+  text-align: center;
+  padding: var(--spacing-xl);
+  gap: var(--spacing-md);
+}
+
+.errorIcon {
+  font-size: 48px;
+  color: var(--color-warning);
+  margin-bottom: var(--spacing-sm);
+}
+
+.errorTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.errorMessage {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.errorDetails {
+  font-size: 14px;
+  color: var(--color-text-tertiary);
+  margin: 0;
+}
+
+.errorButton {
+  @include base.flexCenter;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: var(--spacing-md);
+  
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+  }
+}
+
+.button {
+  @include base.flexCenter;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  gap: var(--spacing-xs);
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  &.buttonSm {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  
+  &.buttonMd {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+  
+  &.buttonLg {
+    padding: 16px 32px;
+    font-size: 18px;
+  }
+  
+  &.buttonPrimary {
+    background-color: var(--color-primary);
+    color: white;
+    
+    &:hover:not(:disabled) {
+      background-color: var(--color-primary-dark);
+    }
+  }
+  
+  &.buttonSecondary {
+    background-color: var(--color-secondary);
+    color: white;
+    
+    &:hover:not(:disabled) {
+      background-color: var(--color-secondary-dark);
+    }
+  }
+  
+  &.buttonSuccess {
+    background-color: var(--color-success);
+    color: white;
+    
+    &:hover:not(:disabled) {
+      background-color: var(--color-success-dark);
+    }
+  }
+  
+  &.buttonDanger {
+    background-color: var(--color-danger);
+    color: white;
+    
+    &:hover:not(:disabled) {
+      background-color: var(--color-danger-dark);
+    }
+  }
+  
+  &.buttonWarning {
+    background-color: var(--color-warning);
+    color: white;
+    
+    &:hover:not(:disabled) {
+      background-color: var(--color-warning-dark);
+    }
+  }
+  
+  &.buttonLoading {
+    cursor: not-allowed;
+  }
+}
+
+.buttonSpinner {
+  animation: spin 1s linear infinite;
+}
+
+.buttonIcon {
+  margin-right: var(--spacing-xs);
+}
+
+.buttonLabel {
+  flex: 1;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

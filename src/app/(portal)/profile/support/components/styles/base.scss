@@ -1,0 +1,50 @@
+/* ===== BASE UTILITY MIXINS ===== */
+@mixin flexCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flexBetween {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flexStart {
+  display: flex;
+  align-items: flex-start;
+}
+
+@mixin flexColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin urbanistText {
+  font-family: Urbanist, sans-serif;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-style: normal;
+  line-height: normal;
+}
+
+/* ===== BASE UTILITY CLASSES (for direct use) ===== */
+.flexCenter {
+  @include flexCenter;
+}
+
+.flexBetween {
+  @include flexBetween;
+}
+
+.flexStart {
+  @include flexStart;
+}
+
+.flexColumn {
+  @include flexColumn;
+}
+
+.urbanistText {
+  @include urbanistText;
+}

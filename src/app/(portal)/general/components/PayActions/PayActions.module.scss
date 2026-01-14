@@ -1,0 +1,63 @@
+.container {
+  display: flex;
+  height: 50px;
+  min-height: 50px;
+  align-items: flex-end;
+  gap: 12px;
+  align-self: stretch;
+  width: 100%;
+}
+
+.cartRightIcon {
+  color: var(--main-3);
+  font-size: 16px;
+  margin-left: 8px;
+}
+
+/* Asegurar aspecto y tamaño iguales a los botones de detail */
+.container :global(.p-button) {
+  width: 100%;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 100px;
+}
+
+/* Secundario: igual a detail */
+.container :global(.p-button.p-button-secondary) {
+  border: 0.5px solid var(--Main-3, #1BECF5);
+  background: rgba(27, 236, 245, 0.05);
+  box-shadow: 0 0 8px 0 rgba(0, 252, 255, 0.25);
+  backdrop-filter: blur(20px);
+  color: var(--Main-3, #1BECF5);
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.container :global(.p-button.p-button-secondary:hover) {
+  background: rgba(27, 236, 245, 0.1);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.35);
+}
+
+/* Primario: igual a detail */
+.container :global(.p-button.p-button-primary) {
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  color: #11263F;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.container :global(.p-button.p-button-primary:hover) {
+  background: linear-gradient(180deg, #00E6E9 0%, #00A0A2 100%);
+  box-shadow: 0 0 16px 0 rgba(0, 252, 255, 0.60), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+

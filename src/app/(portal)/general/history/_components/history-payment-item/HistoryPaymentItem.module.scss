@@ -1,0 +1,92 @@
+.paymentItem {
+  display: flex;
+  min-width: 160px;
+  padding: 8px;
+  justify-content: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 16px; /* Según Figma: rounded-[16px] */
+  background: rgba(235, 255, 165, 0.10);
+  backdrop-filter: blur(25px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none; /* Resetear borde por defecto del botón */
+  text-align: left; /* Alinear contenido a la izquierda */
+  width: 100%; /* Asegurar que ocupe todo el ancho disponible */
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--Main-1, #A5FEFF);
+    outline-offset: 2px;
+  }
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.middleSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.validities {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+
+.serviceName {
+  color: #FFF;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400; /* Según Figma: font-normal (Regular) */
+  line-height: normal;
+  margin: 0;
+}
+
+.validityText {
+  color: var(--Dark-6, #898989);
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  margin: 0;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-right: 8px;
+ padding-left: 8px;
+}
+
+.arrowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--Main-3, #898989);
+  font-size: 12px;
+
+  i {
+    font-size: 14px;
+  }
+}

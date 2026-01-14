@@ -1,0 +1,17 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: total-app
+  labels:
+    app: total-app
+  annotations:
+    openshift.io/host.generated: 'true'
+    haproxy.router.openshift.io/timeout: '60s' # Timeout de 60 segundos para permitir Server Actions largas
+spec:
+  host: total-app-pry-total.apps.ocp-pruebas.syc.loc
+  to:
+    kind: Service
+    name: total-app
+    weight: 100
+  port:
+    targetPort: http

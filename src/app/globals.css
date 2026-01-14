@@ -1,0 +1,410 @@
+/* ✅ OPTIMIZADO: Fuentes eliminadas - se cargan via next/font en layout.tsx */
+/* Esto mejora el rendimiento y evita Flash of Unstyled Text (FOUT) */
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  
+  /* Variables para la pantalla inicial */
+  --primary-color: #A5FEFF;
+  --text-color: #F9F9F9;
+  --bg-gradient-start: #001A2E;
+  --bg-gradient-end: #020F1D;
+  --star-color: #fff;
+  --star-opacity-min: 0.3;
+  --star-opacity-max: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Box model unificado: igual en dev y prod */
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Excluir pseudo-elementos de PrimeReact del reset de margin */
+.p-inputswitch .p-inputswitch-slider::before,
+.p-inputswitch .p-inputswitch-slider::after {
+  margin: revert-layer;
+}
+
+/* ===== Estilos globales para InputSwitch ===== */
+.p-inputswitch {
+  width: 35px !important;
+  height: 24px !important;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, 0.20) !important; /* Color cuando está desactivado */
+}
+
+.p-inputswitch.p-highlight {
+  background: var(--Main-3, #1BECF5) !important; /* Color cuando está activado */
+}
+
+.p-inputswitch .p-inputswitch-slider {
+  background: transparent !important;
+  border-radius: 30px !important;
+}
+
+.p-inputswitch .p-inputswitch-slider::before {
+  border-radius: 8px !important;
+  background: #18181B !important; /* Bolita negra */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+.p-dropdown-items-wrapper {
+  width: 100% !important;
+}
+/* Label/placeholder del dropdown manejados globalmente en theme.scss */
+
+/* ===== ESTILOS DEL TOAST SEGÚN FIGMA - IMPLEMENTACIÓN AGRESIVA CORREGIDA ===== */
+
+/* Toast centrado con padding de 16px - MÁXIMA ESPECIFICIDAD */
+.p-toast.p-toast-top-center.p-component.p-ripple-disabled {
+  position: fixed !important;
+  top: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  right: auto !important;
+  z-index: 9999 !important;
+}
+@media (max-width: 767px) {
+  .p-toast.p-toast-top-center.p-component.p-ripple-disabled {
+    max-width: calc(100% - 32px) !important;
+  }
+}
+/* Toast Success Principal - Estilos exactos de Figma - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-message.p-toast-message-success.p-toast-message-enter.p-toast-message-enter-active,
+.p-toast .p-toast-message.p-toast-message-success.p-toast-message-enter-done {
+  display: flex !important;
+  width: min(400px, calc(100vw - 32px)) !important; /* Ancho responsivo que se adapta a todas las pantallas */
+  max-width: 400px !important; /* Mantiene el ancho máximo del diseño original */
+  height: 97px !important;
+  align-items: center !important;
+  background-color: var(--toast-success-bg) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: var(--toast-shadow) !important;
+}
+
+/* Toast Error Principal - Estilos exactos de Figma - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-message.p-toast-message-error.p-toast-message-enter.p-toast-message-enter-active,
+.p-toast .p-toast-message.p-toast-message-error.p-toast-message-enter-done {
+  display: flex !important;
+  width: min(400px, calc(100vw - 32px)) !important; /* Ancho responsivo que se adapta a todas las pantallas */
+  max-width: 400px !important; /* Mantiene el ancho máximo del diseño original */
+  height: 97px !important;
+  align-items: flex-start !important;
+  background-color: var(--toast-error-bg) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: var(--toast-shadow) !important;
+}
+
+/* Toast Info Principal - Estilos responsivos para pantallas pequeñas */
+.p-toast .p-toast-message.p-toast-message-info.p-toast-message-enter.p-toast-message-enter-active,
+.p-toast .p-toast-message.p-toast-message-info.p-toast-message-enter-done {
+  display: flex !important;
+  width: min(400px, calc(100vw - 32px)) !important;
+  max-width: 400px !important;
+  min-height: 80px !important;
+  height: auto !important;
+  align-items: center !important;
+  background-color: var(--toast-info-bg, rgba(165, 254, 255, 0.1)) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: var(--toast-shadow) !important;
+}
+
+/* Ajustes responsivos para pantallas pequeñas */
+@media (max-width: 480px) {
+  .p-toast .p-toast-message.p-toast-message-info {
+    width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
+    min-height: 70px !important;
+    padding: 12px !important;
+  }
+  
+  .p-toast .p-toast-message.p-toast-message-info .p-toast-message-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px !important;
+  }
+  
+  .p-toast .p-toast-message.p-toast-message-info .p-toast-summary {
+    font-size: 13px !important;
+    margin-bottom: 6px !important;
+  }
+  
+  .p-toast .p-toast-message.p-toast-message-info .p-toast-detail {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* Ocultar el ícono del chulo - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-message .p-toast-message-content .p-toast-message-icon,
+.p-toast .p-toast-message .p-toast-message-content .p-icon.p-toast-message-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: center !important;
+}
+
+/* Layout del contenido interno - LAYOUT VERTICAL CORRECTO */
+.p-toast .p-toast-message .p-toast-message-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 400px !important;
+  height: 100% !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 16px !important;
+  position: relative !important;
+}
+
+.p-toast .p-toast-message-text {
+  width: min(338px, calc(100% - 32px)) !important; /* Ancho responsivo proporcional al toast */
+  max-width: 338px !important; /* Mantiene el ancho máximo del diseño original */
+  margin-right: 0 !important; /* Eliminar margen fijo, usar padding del contenedor padre */
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Título - Estilos exactos de Figma - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-message .p-toast-message-content .p-toast-summary,
+.p-toast .p-toast-summary {
+  overflow: hidden !important;
+  color: var(--toast-success-text) !important;
+  font-feature-settings: 'liga' off, 'clig' off !important;
+  text-overflow: ellipsis !important;
+  font-family: Urbanist, sans-serif !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  line-height: normal !important;
+  margin-bottom: 8px !important;
+  width: 100% !important;
+}
+
+/* Título Error - Estilos exactos de Figma - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-message.p-toast-message-error .p-toast-message-content .p-toast-summary,
+.p-toast .p-toast-message.p-toast-message-error .p-toast-summary {
+  overflow: hidden !important;
+  color: var(--toast-error-text) !important;
+  font-feature-settings: 'liga' off, 'clig' off !important;
+  text-overflow: ellipsis !important;
+  font-family: Urbanist, sans-serif !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  line-height: normal !important;
+  margin-bottom: 8px !important;
+  width: 100% !important;
+}
+
+/* Subtítulo - Estilos exactos de Figma - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-message .p-toast-message-content .p-toast-detail,
+.p-toast .p-toast-detail {
+  color: var(--toast-subtitle-color) !important;
+  font-feature-settings: 'liga' off, 'clig' off !important;
+  font-family: Urbanist, sans-serif !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  line-height: normal !important;
+  width: 100% !important; /* Se adapta al contenedor padre */
+  max-width: 338px !important; /* Para asegurar que no se expanda más allá del diseño original */
+}
+
+/* Botón de Cerrar (X) - Posicionado al lado derecho del título - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-icon-close,
+.p-toast .p-toast-message .p-toast-message-content .p-toast-icon-close {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: var(--toast-success-text) !important;
+}
+
+/* Botón de Cerrar (X) para Error - MÁXIMA ESPECIFICIDAD */
+.p-toast .p-toast-message.p-toast-message-error .p-toast-icon-close,
+.p-toast .p-toast-message.p-toast-message-error .p-toast-message-content .p-toast-icon-close {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: var(--toast-error-text) !important;
+}
+
+/* Estilos adicionales para asegurar que se apliquen */
+.p-toast * {
+  box-sizing: border-box !important;
+}
+
+.p-toast .p-toast-icon-close svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.p-toast .p-toast-icon-close {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Estilos globales para el carrito - Checkbox para selección múltiple */
+.p-checkbox .p-checkbox-box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #898989;
+  background: #18181B;
+  border-radius: 50%;
+}
+
+.p-checkbox.p-highlight .p-checkbox-box {
+  border: 1px solid var(--main-1);
+  background: var(--main-1);
+}
+
+.p-checkbox .p-checkbox-box .p-checkbox-icon {
+  width: 12px;
+  height: 12px;
+  background: #18181B;
+  border-radius: 50%;
+}
+
+
+/* ===== Utility: Main Container ===== */
+.main-container {
+  display: flex;
+  padding: 8px 16px 40px 16px;
+  flex-direction: column;
+  gap: 16px;
+  /* ✅ Mejor práctica: Simplificar flex: 1 0 0 a flex: 1 para mejor compatibilidad y legibilidad */
+  flex: 1;
+  width: 100%;
+  /* ✅ Mejor práctica: Usar viewport units en lugar de porcentajes para mejor compatibilidad con Safari */
+  min-height: 100vh;
+  max-width: 512px;
+  margin: 0 auto; 
+  
+  @supports (min-height: 100dvh) {
+    min-height: 100dvh;
+  }
+}
+
+.main-container-flex {
+  display: flex;
+  padding: 8px 16px 120px 16px;
+  flex-direction: column;
+  gap: 12px;
+  align-self: stretch;
+  width: 100%;
+  flex: 1; /* Ocupa el espacio disponible entre header y footer - se adapta perfectamente a móviles */
+  min-height: 0; /* Permite que el contenido se encoja si es necesario */
+  max-width: 512px;
+  margin: 0 auto; 
+  overflow-y: auto;
+  /* Ocultar scrollbar pero mantener funcionalidad */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  
+  &::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+}
+
+.main-container-tavbar {
+  display: flex;
+  padding: 8px 16px 120px 16px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  width: 100%;
+  min-height: 100%; /* Más flexible que height: 100% - se adapta mejor a la altura del dispositivo */
+  max-width: 512px;
+  margin: 0 auto;
+  /* Ocultar scrollbar pero mantener funcionalidad */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  
+  &::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+}
+
+/* ===== Utility: Main Container ===== */
+.main-container-dialog {
+  display: flex;
+  padding: 16px 16px 40px;
+
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 0 0;
+  width: 100%;
+  min-height: 100%; /* Más flexible que height: 100% - se adapta mejor a la altura del dispositivo */
+  max-width: 512px;
+  margin: 0 auto; 
+}
+
+/* Utilidad global para ocultar scrollbars pero mantener funcionalidad */
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  
+  &::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+}

@@ -1,0 +1,153 @@
+.navigationButtons {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  width: 100%;
+  // Ocultar scrollbar pero mantener funcionalidad
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.navigationButton {
+  display: flex;
+  height: 35px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 40px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0; // Evita que se compriman
+  white-space: nowrap; // Evita que el texto se rompa
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  // Ajuste para pantallas menores a 430px
+  @media (max-width: 429px) {
+    height: 30px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  
+  // Estilos específicos para vehicles (solo cuando NO está seleccionado)
+  &[data-button-id="vehicles"]:not(.selectedVehicles) {
+    border: 1px solid rgba(235, 255, 165, 0.25);
+    background: rgba(235, 255, 165, 0.05);
+    backdrop-filter: blur(20px);
+  }
+  
+  // Estilos específicos para properties (solo cuando NO está seleccionado)
+  &[data-button-id="properties"]:not(.selectedProperties) {
+    border: 1px solid rgba(255, 165, 187, 0.25);
+    background: rgba(255, 165, 187, 0.05);
+    backdrop-filter: blur(20px);
+  }
+
+  &[data-button-id="tramites"]:not(.selectedTramites) {
+  opacity: 0.5;
+  border: 1px solid #A5FEFF;
+  }
+}
+
+.selected {
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+// Estilos específicos para botones seleccionados
+.navigationButton.selectedVehicles {
+  border-radius: 100px;
+border: 0.5px solid #EBFFA5;
+background: linear-gradient(180deg, #EBFFA5 0%, #9EAC6F 100%);
+box-shadow: 0 0 12px 0 rgba(235, 255, 165, 0.50), 0 2px 8px 0 rgba(235, 255, 165, 0.75) inset;
+}
+
+.navigationButton.selectedProperties {
+  border-radius: 100px;
+  border: 0.5px solid #FFA5BB;
+  background: linear-gradient(180deg, #FFA5BB 0%, #B07382 100%);
+  box-shadow: 0 0 12px 0 rgba(255, 165, 187, 0.50), 0 2px 8px 0 rgba(255, 165, 187, 0.75) inset;
+}
+
+// .unselected - Los estilos por defecto ya están en .navigationButton
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  transition: filter 0.3s ease;
+  width: 16px;
+  height: 16px;
+  
+  // Ajuste para pantallas menores a 430px
+  @media (max-width: 430px) {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.iconSelected {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(15%) saturate(1000%) hue-rotate(200deg) brightness(0.3);
+}
+
+.iconUnselected {
+  filter: brightness(0) saturate(100%) invert(85%) sepia(100%) saturate(1000%) hue-rotate(180deg) brightness(1.2);
+}
+
+// Colores específicos para iconos de vehicles y properties
+.iconVehicles {
+  fill: #EBFFA5;
+}
+
+.iconProperties {
+  fill: #FFA5BB;
+}
+
+.label {
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  transition: color 0.3s ease;
+  
+  // Ajuste para pantallas menores a 430px
+  @media (max-width: 429px) {
+    font-size: 13px;
+  }
+}
+
+.labelSelected {
+  color: #11263F;
+  text-align: center;
+}
+
+// Colores de texto específicos para botones seleccionados
+.navigationButton.selectedVehicles .labelSelected {
+  color: #2D3A00 !important; // Verde oscuro para contraste con fondo verde lima
+}
+
+.navigationButton.selectedProperties .labelSelected {
+  color: #4A1A2A !important; // Rosa oscuro para contraste con fondo rosa
+}
+
+.labelUnselected {
+  color: var(--Dark-5, #B3B3B3);
+}
+/* ≤ 420px: compacta padding, gap y tipografía para que quepan 3 */

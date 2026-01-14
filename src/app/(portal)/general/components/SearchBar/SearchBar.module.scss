@@ -1,0 +1,123 @@
+.searchContainer {
+  display: flex;
+  width: 100%;
+  flex: 1 0 0;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.searchInput {
+  position: relative;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  display: flex;
+  height: 50px;
+  padding: 11px 15px;
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+}
+
+/* Feedback de foco en el contenedor en lugar del input/botones */
+.searchInput:focus-within {
+  border-color: var(--Main-4, #073A46);
+  box-shadow: 0 0 0 1px var(--Main-1, #A5FEFF) inset;
+}
+
+/* Ajustes específicos para el input con íconos */
+.searchInput :global(input.p-inputtext) {
+  /* Centrado vertical controlado localmente para este input */
+  height: 100% !important;
+  padding: 0 44px 0 32px !important; // ícono a la izquierda y botón clear a la derecha
+  background: transparent;
+  border: none !important;
+  outline: none;
+  color: white;
+  display: block !important; // evita heredar display:flex del theme
+  line-height: 50px; // centra el texto dentro de 50px de alto
+}
+
+/* Neutraliza el ring/box-shadow del tema PrimeReact en el input */
+.searchInput :global(.p-inputtext):focus {
+  outline: none;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+.clearButton {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+/* Evita halo de foco/active del tema en el botón de limpiar */
+:global(.p-button).clearButton:focus,
+:global(.p-button).clearButton:active {
+  outline: none;
+  box-shadow: none !important;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 12px;
+  color: #898989;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.addButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16.5px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 100px;
+  background: rgba(27, 236, 245, 0.05);
+  backdrop-filter: blur(20px);
+  border: 0.5px solid var(--Main-3, #1BECF5);
+  box-shadow: 0px 0px 8px 0px rgba(0, 252, 255, 0.25);
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: fit-content;
+  flex-shrink: 0;
+}
+
+/* Evita halo de foco/active del tema en el botón de añadir */
+:global(.p-button).addButton:focus,
+:global(.p-button).addButton:active {
+  outline: none;
+  box-shadow: none !important;
+}
+
+.addLabel {
+  color: var(--Main-3, #1BECF5);
+  text-align: center;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  font-feature-settings: 'liga' off, 'clig' off;
+}
+
+.addIcon {
+  color: #1BECF5;
+  font-size: 18px;
+  line-height: 1;
+  font-family: 'PrimeIcons', sans-serif !important;
+}

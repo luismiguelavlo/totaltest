@@ -1,0 +1,226 @@
+.section {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 16px;
+  align-self: stretch;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: rgba(3, 62, 71, 0.1);
+  border-radius: 12px;
+  width: 100%;
+}
+
+.propertiesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonCard {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 165, 187, 0.10); /* ✨ Color de propiedades */
+  background: rgba(255, 165, 187, 0.05); /* ✨ Color de propiedades */
+  backdrop-filter: blur(25px);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.skeletonHeader {
+  display: flex;
+  height: 35px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  background: linear-gradient(90deg, rgba(2, 15, 29, 0.25) 0%, rgba(2, 15, 29, 0.4) 50%, rgba(2, 15, 29, 0.25) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeletonVehicleDetails {
+  display: flex;
+  padding: 0 8px;
+  flex-direction: column;
+  gap: 4px;
+  align-self: stretch;
+  opacity: 0.1;
+  position: relative;
+}
+
+.skeletonDetailItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+  background: linear-gradient(90deg, rgba(255, 165, 187, 0.3) 0%, rgba(255, 165, 187, 0.6) 50%, rgba(255, 165, 187, 0.3) 100%); /* ✨ Color de propiedades */
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 100px;
+  padding: 0;
+  height: 12px;
+}
+
+.skeletonDetailValue {
+  width: 100px;
+  height: 12px;
+  border-radius: 4px;
+  background: transparent;
+
+  &:nth-child(2) {
+    width: 80px;
+  }
+}
+
+.skeletonValiditiesList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  align-self: stretch;
+  position: relative;
+}
+
+/* Contenedor del item de valididad - según Figma pero con colores de propiedades: bg-[rgba(255,165,187,0.1)] p-[8px] rounded-[16px] */
+.skeletonValidityContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 160px;
+  padding: 8px;
+  width: 100%;
+  border-radius: 16px;
+  background: rgba(255, 165, 187, 0.1); /* ✨ Color de propiedades */
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+
+/* Item interno - según Figma: h-[40px] */
+.skeletonValidityItem {
+  height: 40px;
+  width: 100%;
+  border-radius: 0;
+  background: transparent;
+  /* El shimmer se aplica al contenedor si es necesario */
+}
+
+.addButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 100px;
+  background: rgba(27, 236, 245, 0.03);
+  backdrop-filter: blur(20px);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.emptyState {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  padding: 40px 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.emptyImage {
+  opacity: 0.1;
+  color:#A5FEFF ;
+  width: 169px;
+height: 169px;
+}
+.emptyTitle {
+  color: var(--Dark-2, #F9F9F9);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+.emptyIcon {
+  color: #F9F9F9;
+  width: 24px;
+  height: 24px;
+  font-size: 24px; /* PrimeIcons escalan con font-size */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000000000001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.loadingContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadingGif {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.validityButton {
+  display: contents;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+
+  &:focus-visible {
+    outline: 2px solid var(--Main-1, #A5FEFF);
+    outline-offset: 2px;
+  }
+}

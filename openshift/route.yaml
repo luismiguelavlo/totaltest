@@ -1,0 +1,20 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: pru-route
+  labels:
+    app: total-app
+    app.kubernetes.io/part-of: total-frontends
+    app.kubernetes.io/name: total-app
+    app.kubernetes.io/component: frontend
+  annotations:
+    openshift.io/host.generated: 'true'
+    haproxy.router.openshift.io/timeout: '60s' # Timeout de 60 segundos para permitir Server Actions largas
+spec:
+  host: totalapp.sycpruebas.com
+  to:
+    kind: Service
+    name: total-app
+    weight: 100
+  port:
+    targetPort: http

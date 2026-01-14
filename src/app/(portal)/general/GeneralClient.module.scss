@@ -1,0 +1,9 @@
+// ✅ OPTIMIZADO: Estilos para lazy loading de secciones
+// Con lazy loading, solo se renderiza la sección activa, mejorando el rendimiento
+
+.sectionsContainer {
+    position: relative;
+    width: 100%;
+    min-height: 400px; // Altura mínima para evitar saltos de layout
+}
+

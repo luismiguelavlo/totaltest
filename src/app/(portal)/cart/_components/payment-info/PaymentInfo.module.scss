@@ -1,0 +1,30 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1;
+}
+
+.name {
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--Dark-0, #FFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  margin: 0;
+}
+
+.validity {
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  color: var(--red-2, #F67277);
+  font-feature-settings: 'liga' off, 'clig' off;
+  margin: 0;
+}

@@ -1,0 +1,256 @@
+/* ===== MYCART PAGE STYLES ===== */
+
+.pageContainer {
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+}
+
+.container {
+  /* layout base provisto por .main-container */
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+/* ===== CARDS LIST SECTION ===== */
+
+.cardsList {
+  display: flex;
+  max-width: 424px;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+/* ===== EMPTY STATE ===== */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  text-align: center;
+  gap: var(--spacing-lg);
+  min-height: 300px;
+}
+
+.emptySvg {
+  width: 169px;
+  height: 169px;
+  transform: rotate(-90deg);
+  aspect-ratio: 1/1;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  color: var(--Dark-2, #F9F9F9);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  /* Heading 20 */
+  font-family: Urbanist, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin: 0;
+}
+
+.cardItem {
+  display: flex;
+  height: 56px;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  border-bottom: 1px solid var(--Main-4, #073A46);
+}
+
+.cardItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.cardIcon {
+  flex-shrink: 0;
+}
+
+.cardBrandIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.visaIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--dark-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1A1F71;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.mastercardIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--dark-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #EB001B;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.defaultIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--dark-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.cardDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.cardNumber {
+  color: var(--Main-1, #A5FEFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 14 */
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.cardholderName {
+  color: var(--Dark-6, #898989);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Paragraph 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+
+
+.cardArrow {
+  display: flex;
+  height: 35px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 100px;
+
+backdrop-filter: blur(20px);
+
+}
+
+.cardArrow:hover {
+  color: var(--main-2);
+}
+
+/* ===== CONFIRM SECTION ===== */
+
+.confirmSection {
+  margin-top: auto;
+  padding-top: var(--spacing-lg);
+}
+
+.confirmButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  border: 0.5px solid var(--main-1);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.confirmButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px 0 rgba(0, 252, 255, 0.60), 0 4px 12px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.confirmButton:active {
+  transform: translateY(0);
+}
+
+.confirmText {
+  color: #11263F;
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: var(--mobile-breakpoint)) {
+  .container {
+    padding: var(--spacing-md);
+    gap: var(--spacing-lg);
+  }
+
+  .cardItem {
+    padding: var(--spacing-sm);
+  }
+
+  .cardIcon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .visaIcon,
+  .mastercardIcon,
+  .defaultIcon {
+    width: 35px;
+    height: 35px;
+    font-size: 8px;
+  }
+
+  .emptyState {
+    min-height: 250px;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+
+  .emptySvg {
+    width: 120px;
+    height: 120px;
+  }
+
+  .emptyTitle {
+    font-size: 18px;
+  }
+}

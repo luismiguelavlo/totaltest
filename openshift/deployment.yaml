@@ -1,0 +1,172 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: total-app
+  labels:
+    app: total-app
+    version: v1
+    app.kubernetes.io/part-of: total-frontends
+    app.kubernetes.io/name: total-app
+    app.kubernetes.io/component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: total-app
+  template:
+    metadata:
+      labels:
+        app: total-app
+        version: v1
+        app.kubernetes.io/part-of: total-frontends
+        app.kubernetes.io/name: total-app
+        app.kubernetes.io/component: frontend
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: total-app
+          image: $(urlRegistry)/$(openshiftProject)/$(imageName):latest
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: PORT
+              value: '8080'
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NODE_ENV
+            - name: NEXT_PUBLIC_POSTHOG_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_POSTHOG_HOST
+            - name: NEXT_PUBLIC_POSTHOG_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_POSTHOG_KEY
+            - name: NEXT_PUBLIC_SENTRY_DSN
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_SENTRY_DSN
+            - name: NEXT_PUBLIC_LOGIN_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_LOGIN_PASSWORD
+            - name: NEXT_PUBLIC_SUPABASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_SUPABASE_URL
+            - name: NEXT_PUBLIC_SUPABASE_ANON_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+            - name: NEXT_PUBLIC_TOTAL_BACKEND_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_TOTAL_BACKEND_URL
+            - name: NEXT_PUBLIC_TOTAL_SCI_API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_TOTAL_SCI_API_URL
+            - name: NEXT_PUBLIC_TOTAL_IA_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_TOTAL_IA_URL
+            - name: NEXT_PUBLIC_TOTAL_IUVA_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_TOTAL_IUVA_URL
+            - name: NEXT_PUBLIC_TOTAL_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_TOTAL_URL
+            - name: NEXT_PUBLIC_TOTAL_TRANSITO_API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env
+                  key: NEXT_PUBLIC_TOTAL_TRANSITO_API_URL
+            - name: UAPI
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: UAPI
+            - name: PAPI
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: PAPI
+            - name: AI_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: AI_USERNAME
+            - name: AI_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: AI_PASSWORD
+            - name: TRAN_USER
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: TRAN_USER
+            - name: TRAN_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: TRAN_SECRET_KEY
+            - name: appName
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: appName
+            - name: appEnv
+              valueFrom:
+                secretKeyRef:
+                  name: totalapp-development-secrets
+                  key: appEnv
+          # Resources administrados automáticamente por OpenShift
+          # resources:
+          #   requests:
+          #     memory: "256Mi"
+          #     ephemeral-storage: "100Mi"
+          #   limits:
+          #     memory: "512Mi"
+          # Health checks cada 2 minutos
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 120 # Cada 2 minutos
+            timeoutSeconds: 60 # Aumentado de 10 a 60 segundos para evitar timeouts
+            failureThreshold: 5 # Más tolerante a fallos
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 120 # Cada 2 minutos
+            timeoutSeconds: 60 # Aumentado de 10 a 60 segundos para evitar timeouts
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 1001
+            capabilities:
+              drop:
+                - ALL
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30

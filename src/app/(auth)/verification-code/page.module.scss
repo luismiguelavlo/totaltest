@@ -1,0 +1,76 @@
+.main {
+    /* base layout via .main-container */
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 512px;
+    margin: 0 auto;
+}
+
+
+  
+
+.customeButton {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+}
+
+.codeContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    /* ✅ Mejor práctica: El form debe ajustarse al contenedor padre (.main-container), no al viewport completo */
+    /* Removido min-height: 100vh porque el padre (.main-container) ya maneja la altura */
+    flex: 1;
+    min-height: 0; /* Permite que el flex funcione correctamente en Safari */
+}
+
+// Estilos para el loading overlay con mask (fondo borroso)
+.loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.loadingContent {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loadingGif {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}

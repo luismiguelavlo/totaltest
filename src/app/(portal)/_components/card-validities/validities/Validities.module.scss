@@ -1,0 +1,40 @@
+.validitiesContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  
+  // Asegurar que los elementos hijos ocupen el espacio del grid correctamente
+  // Esto funciona tanto para elementos directos como para elementos con display: contents
+  > * {
+    min-width: 0;
+    width: 100%;
+  }
+  
+  // Cuando hay elementos con display: contents, sus hijos directos deben ocupar el grid
+  > *[style*="display: contents"] > * {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+// Variante para que cada Validity ocupe todo el ancho (para detail y calendar)
+.validitiesContainerFullWidth {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  // Asegurar que los elementos hijos ocupen todo el ancho
+  > * {
+    width: 100%;
+  }
+  
+  // Cuando hay elementos con display: contents, sus hijos directos deben ocupar todo el ancho
+  > *[style*="display: contents"] > * {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,978 @@
+---
+globs: *.tsx
+alwaysApply: false
+---
+
+# Next.js + TypeScript Rules & Best Practices
+
+## 🎯 Next.js App Router Patterns
+
+### 1. Server Components vs Client Components
+
+**Server Components (Default)**
+
+```typescript
+// ✅ Good: Server Component
+interface UserProfileProps {
+  userId: string;
+}
+
+// Server Component - No "use client" directive
+const UserProfile = async ({ userId }: UserProfileProps) => {
+  // Can directly fetch data on server
+  const user = await fetchUser(userId);
+  const posts = await fetchUserPosts(userId);
+
+  return (
+    <div className="user-profile">
+      <h1>{user.name}</h1>
+      <p>{user.email}</p>
+      <UserPosts posts={posts} />
+    </div>
+  );
+};
+```
+
+**Client Components**
+
+```typescript
+// ✅ Good: Client Component
+"use client";
+
+interface UserFormProps {
+  user: User;
+  onSave: (user: User) => Promise<void>;
+}
+
+const UserForm: React.FC<UserFormProps> = ({ user, onSave }) => {
+  const [formData, setFormData] = useState(user);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    try {
+      await onSave(formData);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        value={formData.name}
+        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+      />
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Saving..." : "Save"}
+      </button>
+    </form>
+  );
+};
+```
+
+### 2. Layout Components
+
+```typescript
+// ✅ Good: Root Layout
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "My App",
+  description: "My awesome Next.js app",
+  viewport: "width=device-width, initial-scale=1",
+};
+
+interface RootLayoutProps {
+  children: React.ReactNode;
+}
+
+const RootLayout = ({ children }: RootLayoutProps) => {
+  return (
+    <html lang="en">
+      <body>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+};
+
+export default RootLayout;
+```
+
+**Nested Layouts**
+
+```typescript
+// ✅ Good: Nested Layout
+interface DashboardLayoutProps {
+  children: React.ReactNode;
+  sidebar: React.ReactNode;
+}
+
+const DashboardLayout = ({ children, sidebar }: DashboardLayoutProps) => {
+  return (
+    <div className="dashboard-layout">
+      <aside className="sidebar">{sidebar}</aside>
+      <main className="content">{children}</main>
+    </div>
+  );
+};
+
+export default DashboardLayout;
+```
+
+### 3. Page Components
+
+```typescript
+// ✅ Good: Page Component
+interface PageProps {
+  params: { slug: string };
+  searchParams: { [key: string]: string | string[] | undefined };
+}
+
+const Page = async ({ params, searchParams }: PageProps) => {
+  // Fetch data based on params
+  const post = await fetchPost(params.slug);
+
+  // Handle search params
+  const category = searchParams.category as string;
+
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <div dangerouslySetInnerHTML={{ __html: post.content }} />
+    </article>
+  );
+};
+
+export default Page;
+```
+
+### 4. Loading and Error Components
+
+```typescript
+// ✅ Good: Loading Component
+const Loading = () => {
+  return (
+    <div className="loading-container">
+      <div className="spinner" />
+      <p>Loading...</p>
+    </div>
+  );
+};
+
+export default Loading;
+```
+
+```typescript
+// ✅ Good: Error Component
+"use client";
+
+interface ErrorProps {
+  error: Error & { digest?: string };
+  reset: () => void;
+}
+
+const Error = ({ error, reset }: ErrorProps) => {
+  return (
+    <div className="error-container">
+      <h2>Something went wrong!</h2>
+      <p>{error.message}</p>
+      <button onClick={reset}>Try again</button>
+    </div>
+  );
+};
+
+export default Error;
+```
+
+### 5. Not Found Component
+
+```typescript
+// ✅ Good: Not Found Component
+import Link from "next/link";
+
+const NotFound = () => {
+  return (
+    <div className="not-found">
+      <h2>Page Not Found</h2>
+      <p>Could not find requested resource</p>
+      <Link href="/">Return Home</Link>
+    </div>
+  );
+};
+
+export default NotFound;
+```
+
+## 🔄 Data Fetching Patterns
+
+### 1. Server-Side Data Fetching
+
+```typescript
+// ✅ Good: Server-side data fetching
+interface Post {
+  id: string;
+  title: string;
+  content: string;
+  author: string;
+}
+
+const fetchPosts = async (): Promise<Post[]> => {
+  const res = await fetch("https://api.example.com/posts", {
+    next: { revalidate: 3600 }, // Revalidate every hour
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch posts");
+  }
+
+  return res.json();
+};
+
+const PostsPage = async () => {
+  const posts = await fetchPosts();
+
+  return (
+    <div>
+      {posts.map((post) => (
+        <article key={post.id}>
+          <h2>{post.title}</h2>
+          <p>By {post.author}</p>
+        </article>
+      ))}
+    </div>
+  );
+};
+```
+
+### 2. Parallel Data Fetching
+
+```typescript
+// ✅ Good: Parallel data fetching
+const UserDashboard = async ({ userId }: { userId: string }) => {
+  // Fetch data in parallel
+  const [user, posts, followers] = await Promise.all([
+    fetchUser(userId),
+    fetchUserPosts(userId),
+    fetchUserFollowers(userId),
+  ]);
+
+  return (
+    <div>
+      <UserProfile user={user} />
+      <UserPosts posts={posts} />
+      <UserFollowers followers={followers} />
+    </div>
+  );
+};
+```
+
+### 3. Sequential Data Fetching
+
+```typescript
+// ✅ Good: Sequential data fetching
+const PostPage = async ({ params }: { params: { postId: string } }) => {
+  // Fetch post first
+  const post = await fetchPost(params.postId);
+
+  // Then fetch author data
+  const author = await fetchUser(post.authorId);
+
+  // Finally fetch related posts
+  const relatedPosts = await fetchRelatedPosts(post.category);
+
+  return (
+    <div>
+      <PostContent post={post} />
+      <AuthorInfo author={author} />
+      <RelatedPosts posts={relatedPosts} />
+    </div>
+  );
+};
+```
+
+## 🛣️ API Routes
+
+### 1. REST API Routes
+
+```typescript
+// ✅ Good: API Route with proper typing
+import { NextRequest, NextResponse } from "next/server";
+
+interface CreateUserRequest {
+  name: string;
+  email: string;
+}
+
+interface CreateUserResponse {
+  id: string;
+  name: string;
+  email: string;
+  createdAt: string;
+}
+
+export async function POST(
+  request: NextRequest
+): Promise<NextResponse<CreateUserResponse | { error: string }>> {
+  try {
+    const body: CreateUserRequest = await request.json();
+
+    // Validate input
+    if (!body.name || !body.email) {
+      return NextResponse.json(
+        { error: "Name and email are required" },
+        { status: 400 }
+      );
+    }
+
+    // Create user
+    const user = await createUser(body);
+
+    return NextResponse.json(user, { status: 201 });
+  } catch (error) {
+    console.error("Error creating user:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function GET(
+  request: NextRequest
+): Promise<NextResponse<User[] | { error: string }>> {
+  try {
+    const { searchParams } = new URL(request.url);
+    const page = parseInt(searchParams.get("page") || "1");
+    const limit = parseInt(searchParams.get("limit") || "10");
+
+    const users = await getUsers({ page, limit });
+
+    return NextResponse.json(users);
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}
+```
+
+### 2. Dynamic API Routes
+
+```typescript
+// ✅ Good: Dynamic API Route
+interface RouteParams {
+  params: { userId: string };
+}
+
+export async function GET(
+  request: NextRequest,
+  { params }: RouteParams
+): Promise<NextResponse<User | { error: string }>> {
+  try {
+    const user = await getUser(params.userId);
+
+    if (!user) {
+      return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(user);
+  } catch (error) {
+    console.error("Error fetching user:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PUT(
+  request: NextRequest,
+  { params }: RouteParams
+): Promise<NextResponse<User | { error: string }>> {
+  try {
+    const body = await request.json();
+    const updatedUser = await updateUser(params.userId, body);
+
+    return NextResponse.json(updatedUser);
+  } catch (error) {
+    console.error("Error updating user:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: RouteParams
+): Promise<NextResponse<{ success: boolean } | { error: string }>> {
+  try {
+    await deleteUser(params.userId);
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Error deleting user:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}
+```
+
+## 🎣 Custom Hooks for Next.js
+
+### 1. Router Hooks
+
+```typescript
+// ✅ Good: Custom router hook
+"use client";
+
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { useCallback } from "react";
+
+export const useAppRouter = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+
+  const updateSearchParams = useCallback(
+    (params: Record<string, string | null>) => {
+      const newSearchParams = new URLSearchParams(searchParams);
+
+      Object.entries(params).forEach(([key, value]) => {
+        if (value === null) {
+          newSearchParams.delete(key);
+        } else {
+          newSearchParams.set(key, value);
+        }
+      });
+
+      router.push(`${pathname}?${newSearchParams.toString()}`);
+    },
+    [router, searchParams, pathname]
+  );
+
+  const navigate = useCallback(
+    (href: string) => {
+      router.push(href);
+    },
+    [router]
+  );
+
+  return {
+    router,
+    searchParams,
+    pathname,
+    updateSearchParams,
+    navigate,
+  };
+};
+```
+
+### 2. Server Actions Hook
+
+```typescript
+// ✅ Good: Server actions hook
+"use client";
+
+import { useTransition } from "react";
+
+export const useServerAction = <T extends (...args: any[]) => Promise<any>>(
+  action: T
+) => {
+  const [isPending, startTransition] = useTransition();
+
+  const execute = useCallback(
+    (...args: Parameters<T>) => {
+      startTransition(() => {
+        action(...args);
+      });
+    },
+    [action]
+  );
+
+  return {
+    execute,
+    isPending,
+  };
+};
+
+// Usage
+const MyComponent = () => {
+  const { execute, isPending } = useServerAction(createUser);
+
+  const handleSubmit = (formData: FormData) => {
+    execute(formData);
+  };
+
+  return (
+    <form action={handleSubmit}>
+      <button type="submit" disabled={isPending}>
+        {isPending ? "Creating..." : "Create User"}
+      </button>
+    </form>
+  );
+};
+```
+
+## 🔧 Server Actions
+
+### 1. Form Actions
+
+```typescript
+// ✅ Good: Server action for forms
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+interface CreatePostData {
+  title: string;
+  content: string;
+  authorId: string;
+}
+
+export async function createPost(formData: FormData) {
+  const title = formData.get("title") as string;
+  const content = formData.get("content") as string;
+  const authorId = formData.get("authorId") as string;
+
+  // Validate input
+  if (!title || !content || !authorId) {
+    throw new Error("Missing required fields");
+  }
+
+  try {
+    const post = await db.post.create({
+      data: { title, content, authorId },
+    });
+
+    // Revalidate the posts page
+    revalidatePath("/posts");
+
+    // Redirect to the new post
+    redirect(`/posts/${post.id}`);
+  } catch (error) {
+    console.error("Error creating post:", error);
+    throw new Error("Failed to create post");
+  }
+}
+```
+
+### 2. Optimistic Updates
+
+```typescript
+// ✅ Good: Optimistic updates with server actions
+"use client";
+
+import { useOptimistic } from "react";
+import { updatePost } from "@/actions/posts";
+
+interface Post {
+  id: string;
+  title: string;
+  content: string;
+  likes: number;
+}
+
+const PostCard = ({ post }: { post: Post }) => {
+  const [optimisticPost, addOptimisticPost] = useOptimistic(
+    post,
+    (state, newLikes: number) => ({
+      ...state,
+      likes: newLikes,
+    })
+  );
+
+  const handleLike = async () => {
+    const newLikes = optimisticPost.likes + 1;
+    addOptimisticPost(newLikes);
+
+    await updatePost(post.id, { likes: newLikes });
+  };
+
+  return (
+    <div>
+      <h3>{optimisticPost.title}</h3>
+      <p>{optimisticPost.content}</p>
+      <button onClick={handleLike}>Like ({optimisticPost.likes})</button>
+    </div>
+  );
+};
+```
+
+## 📱 Metadata and SEO
+
+### 1. Static Metadata
+
+```typescript
+// ✅ Good: Static metadata
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "My Blog",
+  description: "A personal blog about technology and life",
+  keywords: ["blog", "technology", "personal"],
+  authors: [{ name: "John Doe" }],
+  creator: "John Doe",
+  publisher: "John Doe",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  metadataBase: new URL("https://example.com"),
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/en-US",
+      "es-ES": "/es-ES",
+    },
+  },
+  openGraph: {
+    title: "My Blog",
+    description: "A personal blog about technology and life",
+    url: "https://example.com",
+    siteName: "My Blog",
+    images: [
+      {
+        url: "https://example.com/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "My Blog",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "My Blog",
+    description: "A personal blog about technology and life",
+    images: ["https://example.com/twitter-image.jpg"],
+  },
+};
+```
+
+### 2. Dynamic Metadata
+
+```typescript
+// ✅ Good: Dynamic metadata
+import type { Metadata } from "next";
+
+interface GenerateMetadataProps {
+  params: { postId: string };
+  searchParams: { [key: string]: string | string[] | undefined };
+}
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: GenerateMetadataProps): Promise<Metadata> {
+  const post = await fetchPost(params.postId);
+
+  if (!post) {
+    return {
+      title: "Post Not Found",
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      images: [
+        {
+          url: post.featuredImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.featuredImage],
+    },
+  };
+}
+```
+
+## 🎨 Styling Patterns
+
+### 1. CSS Modules
+
+```typescript
+// ✅ Good: CSS Modules
+import styles from "./UserCard.module.css";
+
+interface UserCardProps {
+  user: User;
+  variant?: "default" | "compact";
+}
+
+const UserCard: React.FC<UserCardProps> = ({ user, variant = "default" }) => {
+  return (
+    <div className={`${styles.card} ${styles[variant]}`}>
+      <img src={user.avatar} alt={user.name} className={styles.avatar} />
+      <div className={styles.content}>
+        <h3 className={styles.name}>{user.name}</h3>
+        <p className={styles.email}>{user.email}</p>
+      </div>
+    </div>
+  );
+};
+```
+
+### 2. Tailwind CSS
+
+```typescript
+// ✅ Good: Tailwind CSS with proper organization
+import { cn } from "@/lib/utils";
+
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: "primary" | "secondary" | "outline";
+  size?: "sm" | "md" | "lg";
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant = "primary", size = "md", ...props }, ref) => {
+    return (
+      <button
+        className={cn(
+          // Base styles
+          "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background",
+
+          // Variant styles
+          {
+            "bg-primary text-primary-foreground hover:bg-primary/90":
+              variant === "primary",
+            "bg-secondary text-secondary-foreground hover:bg-secondary/80":
+              variant === "secondary",
+            "border border-input hover:bg-accent hover:text-accent-foreground":
+              variant === "outline",
+          },
+
+          // Size styles
+          {
+            "h-9 px-3 text-sm": size === "sm",
+            "h-10 px-4 py-2": size === "md",
+            "h-11 px-8": size === "lg",
+          },
+
+          className
+        )}
+        ref={ref}
+        {...props}
+      />
+    );
+  }
+);
+
+Button.displayName = "Button";
+```
+
+## 🔒 Security Best Practices
+
+### 1. Input Validation
+
+```typescript
+// ✅ Good: Input validation with Zod
+import { z } from "zod";
+
+const createUserSchema = z.object({
+  name: z.string().min(1, "Name is required").max(100, "Name too long"),
+  email: z.string().email("Invalid email address"),
+  age: z.number().min(18, "Must be at least 18").max(120, "Invalid age"),
+});
+
+export async function createUser(formData: FormData) {
+  const rawData = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    age: Number(formData.get("age")),
+  };
+
+  try {
+    const validatedData = createUserSchema.parse(rawData);
+    // Process validated data
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      throw new Error(error.errors[0].message);
+    }
+    throw error;
+  }
+}
+```
+
+### 2. Authentication Middleware
+
+```typescript
+// ✅ Good: Authentication middleware
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
+export function middleware(request: NextRequest) {
+  const token = request.cookies.get("auth-token");
+  const isAuthPage = request.nextUrl.pathname.startsWith("/auth");
+  const isProtectedPage = request.nextUrl.pathname.startsWith("/dashboard");
+
+  // Redirect to login if accessing protected page without token
+  if (isProtectedPage && !token) {
+    return NextResponse.redirect(new URL("/auth/login", request.url));
+  }
+
+  // Redirect to dashboard if accessing auth page with token
+  if (isAuthPage && token) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/dashboard/:path*", "/auth/:path*"],
+};
+```
+
+## 📋 Next.js Code Quality Rules
+
+1. **Use App Router** - Prefer App Router over Pages Router for new projects
+2. **Server Components First** - Use Server Components by default, Client Components only when needed
+3. **Proper "use client"** - Only add "use client" when using hooks or browser APIs
+4. **Metadata** - Always define metadata for pages
+5. **Error Boundaries** - Implement error boundaries for client components
+6. **Loading States** - Provide loading states for async operations
+7. **TypeScript** - Use strict TypeScript configuration
+8. **File Naming** - Use kebab-case for files, PascalCase for components
+9. **Import Organization** - Group imports: React, Next.js, third-party, internal
+10. **Performance** - Use Image component, optimize fonts, implement caching
+
+## 🚀 Next.js Performance Guidelines
+
+1. **Image Optimization** - Use next/image for automatic optimization
+2. **Font Optimization** - Use next/font for font optimization
+3. **Bundle Analysis** - Use @next/bundle-analyzer for bundle analysis
+4. **Code Splitting** - Use dynamic imports for code splitting
+5. **Caching** - Implement proper caching strategies
+6. **Static Generation** - Use static generation when possible
+7. **Incremental Static Regeneration** - Use ISR for dynamic content
+8. **Edge Runtime** - Use Edge Runtime for global performance
+
+## 🔒 Next.js Security Best Practices
+
+1. **Environment Variables** - Use proper environment variable naming
+2. **Input Validation** - Validate all inputs with libraries like Zod
+3. **CORS** - Configure CORS properly for API routes
+4. **Rate Limiting** - Implement rate limiting for API routes
+5. **Authentication** - Use secure authentication patterns
+6. **Content Security Policy** - Configure CSP headers
+7. **Dependency Scanning** - Regularly scan for vulnerabilities
+8. **HTTPS** - Always use HTTPS in production
+
+## 🧪 Testing Next.js Applications
+
+```typescript
+// ✅ Good: Next.js component testing
+import { render, screen } from "@testing-library/react";
+import { useRouter } from "next/navigation";
+import UserProfile from "./UserProfile";
+
+// Mock Next.js router
+jest.mock("next/navigation", () => ({
+  useRouter: jest.fn(),
+}));
+
+describe("UserProfile", () => {
+  const mockRouter = {
+    push: jest.fn(),
+    replace: jest.fn(),
+    back: jest.fn(),
+  };
+
+  beforeEach(() => {
+    (useRouter as jest.Mock).mockReturnValue(mockRouter);
+  });
+
+  it("renders user information", () => {
+    const user = { id: "1", name: "John Doe", email: "john@example.com" };
+
+    render(<UserProfile user={user} />);
+
+    expect(screen.getByText("John Doe")).toBeInTheDocument();
+    expect(screen.getByText("john@example.com")).toBeInTheDocument();
+  });
+});
+```
+
+## 📁 File Structure Best Practices
+
+```
+app/
+├── (auth)/                    # Route groups
+│   ├── login/
+│   │   └── page.tsx
+│   └── register/
+│       └── page.tsx
+├── (dashboard)/               # Route groups
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── [userId]/
+│       └── page.tsx
+├── api/                       # API routes
+│   ├── users/
+│   │   ├── route.ts
+│   │   └── [id]/
+│   │       └── route.ts
+│   └── posts/
+│       └── route.ts
+├── globals.css
+├── layout.tsx
+├── loading.tsx
+├── error.tsx
+├── not-found.tsx
+└── page.tsx
+
+components/
+├── ui/                        # Reusable UI components
+│   ├── Button.tsx
+│   ├── Input.tsx
+│   └── Modal.tsx
+├── forms/                     # Form components
+│   ├── UserForm.tsx
+│   └── PostForm.tsx
+└── layout/                    # Layout components
+    ├── Header.tsx
+    ├── Footer.tsx
+    └── Sidebar.tsx
+
+lib/
+├── utils.ts                   # Utility functions
+├── validations.ts             # Validation schemas
+└── db.ts                      # Database utilities
+
+actions/                       # Server actions
+├── users.ts
+└── posts.ts
+
+hooks/                         # Custom hooks
+├── useAuth.ts
+└── useLocalStorage.ts
+
+types/                         # TypeScript types
+├── user.ts
+└── post.ts
+```

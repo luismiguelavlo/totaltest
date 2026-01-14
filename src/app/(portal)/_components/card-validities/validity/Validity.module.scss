@@ -1,0 +1,46 @@
+.container {
+  display: flex;
+  min-width: 0; // Permitir que se ajuste al grid
+  padding: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  border-radius: 16px;
+  backdrop-filter: blur(25px);
+  height: 56px;
+  width: 100%;
+  max-width: 100%; // Asegurar que no exceda el ancho del grid
+  box-sizing: border-box; // Incluir padding en el ancho
+  overflow: hidden; // Evitar que el contenido se desborde
+  
+  // Usar variables CSS según el contexto de entidad
+  background: var(--validity-bg, rgba(235, 255, 165, 0.10));
+}
+
+/* Revert: el ancho lo maneja el flujo actual; evitamos forzar slot fijo */
+
+.rightSlot {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exclamation {
+  color: #1BECF5;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.check {
+  color: #04C759;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.price {
+  color: var(--dark-2);
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}

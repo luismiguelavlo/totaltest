@@ -1,0 +1,708 @@
+:root {
+  /* Colores originales */
+  --primary-color: #A5FEFF !important; /* Color principal */
+  --primary-color-text: #ffffff !important; /* Texto de botones */
+  --surface-ground: #121212 !important; /* Fondo general */
+  --surface-card: #1e1e1e !important; /* Fondo de tarjetas */
+  --text-color: #e0e0e0 !important; /* Color de texto */
+  
+  /* Nuevas variables de colores */
+  /* Main */
+  --main-1: #A5FEFF !important;
+  --main-2: #62FAFE !important;
+  --main-3: #1BECF5 !important;
+  --main-4: #073A46 !important;
+  
+  /* Green */
+  --green-1: #DDFAE3 !important;
+  --green-2: #04C759 !important;
+  --green-3: #00550A !important;
+  --green-4: #002A07 !important;
+  
+  /* Red */
+  --red-1: #FEE2E3 !important;
+  --red-2: #F67277 !important;
+  --red-3: #CD2428 !important;
+  --red-4: #440B0B !important;
+  
+  /* Blue */
+  --blue-1: #B3DCFF !important;
+  --blue-2: #0673F3 !important;
+  --blue-3: #002862 !important;
+  --blue-4: #011430 !important;
+  
+  /* Dark */
+  --dark-0: #FFFFFF !important;
+  --dark-2: #F9F9F9 !important;
+  --dark-4: #DCDCDC !important;
+  --dark-5: #B3B3B3 !important;
+  --dark-6: #898989 !important;
+  --dark-8: #5A5A5A !important;
+  --dark-10: #202020 !important;
+  
+  /* Background */
+  --bg-0: #5FB1FF !important;
+  --bg-2: #2B84D8 !important;
+  --bg-4: #004274 !important;
+  --bg-6: #012F56 !important;
+  --bg-8: #001A2E !important;
+  --bg-10: #020F1D !important;
+  
+  /* Helpers RGB & aliases */
+  --main-1-rgb: 165, 254, 255 !important;
+  --dark-6-rgb: 137, 137, 137 !important;
+  --white-rgb: 255, 255, 255 !important;
+  
+  /* UI aliases */
+  --bg-input: #001226 !important;
+  --border-weak: rgba(165, 254, 255, 0.25) !important;
+  
+  /* Steps / accents */
+  --accent-cyan: #A5FEFF !important;
+  --neutral-9: #18181B !important;
+  --neutral-7: #3F3F46 !important;
+  --black-0: #000000 !important;
+  --gray-500: #6B7280 !important;
+
+  /* ===== SPACING SYSTEM ===== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* ===== TOAST SYSTEM VARIABLES ===== */
+  --toast-success-bg: #143023BF !important; /* #04C759 con 36% transparencia */
+  --toast-error-bg: #351C1FBF !important; /* #CD2428 con 36% transparencia */
+  --toast-success-text: var(--green-2) !important;
+  --toast-error-text: var(--red-3) !important;
+  --toast-subtitle-color: var(--dark-4) !important;
+  --toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+
+  /* ===== COMPONENT SPECIFIC VARIABLES ===== */
+  /* Card System */
+  --bg-card: rgba(3, 62, 71, 0.25);
+  --bg-card-hover: rgba(3, 62, 71, 0.35);
+  --bg-cyan: rgba(27, 236, 245, 0.03);
+  --bg-cyan-light: rgba(27, 236, 245, 0.08);
+  --border-main: var(--Main-4, #073A46);
+  --shadow-card: 0px 5px 15px 0px rgba(0, 252, 255, 0.25);
+  --blur-card: blur(50px);
+  --blur-cyan: blur(20px);
+
+  /* ===== ENTITY TOKENS ===== */
+  /* Default entity tokens (fallback) */
+  --entity-bg: rgba(255, 255, 255, 0.05);
+  --entity-border: 1px solid rgba(255, 255, 255, 0.15);
+  --entity-text: #F9F9F9;
+  --entity-accent: #FFFFFF;
+  
+}
+
+.placeholder {
+  overflow: hidden;
+  color: var(--Dark-8, #5A5A5A);
+  font-feature-settings: 'liga' off, 'clig' off;
+  text-overflow: ellipsis;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.p-button {
+  font-size: 1.2rem;
+  display: flex;
+  height: 50px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+}
+
+
+/* Estilos para el botón primario */
+.p-button.p-button-primary {
+  /* Estado normal */
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  color: #11263F;
+  
+  &>* {
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600 !important;
+    line-height: normal;
+  }
+  
+  > span {
+    flex: 1 0 0;
+    text-align: center;
+  }
+  
+  
+  /* Estado hover */
+  &:hover {
+    border-radius: 100px;
+    border: 0.5px solid var(--Main-1, #A5FEFF);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%), linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+    box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  }
+  
+  /* Estado active/pressed */
+  &:active {
+    border: 0.5px solid var(--main-3);
+    background: linear-gradient(180deg, #019798 0%, #016C6D 100%);
+    box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+    color: #11263F;
+  }
+  
+  /* Estado disabled */
+  &:disabled, &.p-disabled {
+    opacity: 0.25;
+  }
+}
+
+/* Estilos para el botón secundario */
+.p-button.p-button-secondary {
+  /* Estado normal */
+  display: flex;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-3, #1BECF5);
+  background: rgba(27, 236, 245, 0.05);
+  box-shadow: 0 0 8px 0 rgba(0, 252, 255, 0.25);
+  backdrop-filter: blur(20px);
+  color: var(--main-3);
+
+  &>* {
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600 !important;
+    line-height: normal;
+  }
+
+  > span {
+    flex: 1 0 0;
+    text-align: center;
+    color: var(--main-3);
+  }
+  
+  /* Estado hover */
+  &:hover {
+    border-radius: 100px;
+    border: 0.5px solid var(--Main-3, #1BECF5);
+    background: rgba(27, 236, 245, 0.10);
+    box-shadow: 0 0 8px 0 rgba(0, 252, 255, 0.25);
+    backdrop-filter: blur(20px);
+  }
+  
+  /* Estado active/pressed */
+  &:active {
+    border: 1px solid var(--main-3);
+    border: 0.5px solid var(--Main-3, #1BECF5);
+    background: rgba(27, 236, 245, 0.15);
+    box-shadow: 0 0 8px 0 rgba(0, 252, 255, 0.25);
+    backdrop-filter: blur(20px);
+  }
+  
+  /* Estado disabled */
+  &:disabled, &.p-disabled {
+    opacity: 0.25;
+  }
+}
+
+.p-button.p-button-tertiary {
+  /* Estado normal */
+  border-radius: 100px;
+  background: rgba(27, 236, 245, 0.03);
+  backdrop-filter: blur(20px);
+  border: none !important;
+  color: var(--main-3);
+  
+  &>* {
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600 !important;
+    line-height: normal;
+  }
+  
+  /* Estado active/pressed */
+  &:active {
+    border-radius: 100px;
+    background: rgba(27, 236, 245, 0.09);
+    backdrop-filter: blur(20px);
+  }
+  
+  &:focus {
+    box-shadow: none;
+    outline: none;
+  }
+
+  /* Estado disabled */
+  &:disabled, &.p-disabled {
+    opacity: 0.25;
+  }
+}
+
+
+.p-button.p-button-transparent {
+  /* Estado normal */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px; /* Según Figma: h-[50px] */
+  padding: 8px 16px; /* Según Figma: py-[8px] px-[16px] */
+  border-radius: 100px;
+  background: rgba(27, 236, 245, 0); /* Según Figma: bg-[rgba(27,236,245,0)] */
+  border: none !important;
+  color: var(--main-3);
+  
+  &>* {
+    color: var(--Main-3, #1BECF5);
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+  
+  > span {
+    flex: 1 0 0;
+    text-align: center;
+    color: var(--Main-3, #1BECF5);
+  }
+
+  &:hover {
+    border-radius: 100px;
+    background: rgba(27, 236, 245, 0.06);
+  }
+  &:active,
+  &:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+}
+
+/* Estilos para el botón danger */
+.p-button.p-button-danger {
+  /* Estado normal */
+  border: none;
+  background: none;
+  color: var(--red-2);
+  box-shadow: none;
+  
+  /* Estado hover */
+  &:hover {
+    border: none;
+    background: rgba(246, 114, 119, 0.04);
+    box-shadow: none;
+  }
+  
+  /* Estado active/pressed */
+  &:active {
+    border: none;
+    background: rgba(246, 114, 119, 0.16);
+    box-shadow: none;
+  }
+  
+  /* Estado disabled */
+  &:disabled, &.p-disabled {
+    border: none;
+    background: none;
+    opacity: 0.6;
+    box-shadow: none;
+  }
+}
+
+
+
+
+
+/* Estilos globales título/subtítulo de diálogos de confirmación */
+.dialogTitle {
+  color: #FFF;
+  text-align: center; /* Según Figma */
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.dialogSubtitle {
+  color: var(--Dark-5, #B3B3B3); /* Según Figma */
+  text-align: justify;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.dialogSubtitle2 {
+  color: var(--Dark-6, #898989); /* Según Figma */
+  text-align: center; /* Según Figma */
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.title {
+  color: var(--Dark-6, #898989);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Paragraph 14 */
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.subtitle {
+  color: var(--Dark-5, #B3B3B3);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  align-self: stretch;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.subtitle2 {
+  align-self: stretch;
+  color: var(--Dark-6, #898989);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;  
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.emptyTitle {
+  color: var(--Dark-2, #F9F9F9);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  opacity: 0.2;
+}
+
+.title-secundary {
+  color: var(--Dark-2, #F9F9F9);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 16 */
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+/* ===== ENTITY CONTEXT CLASSES ===== */
+/* Vehicle entity context */
+.entity--vehicle {
+  --entity-bg: rgba(235, 255, 165, 0.05);
+  --entity-border: 1px solid rgba(235, 255, 165, 0.1);
+  --entity-text: #F9F9F9;
+  --entity-accent: #ECFFA5;
+  /* Indicador (Knob) por entidad */
+  --indicator-value-color: #EBFFA5;
+  /* Fondo de validities para vehículos */
+  --validity-bg: rgba(235, 255, 165, 0.10);
+}
+
+/* Property entity context */
+.entity--property {
+  --entity-bg: rgba(255, 165, 187, 0.05);
+  --entity-border:1px solid rgba(255, 165, 187, 0.10);
+  --entity-text: #F9F9F9;
+  --entity-accent: #C7A5FF;
+  /* Fondo de validities para propiedades */
+  --validity-bg: rgba(255, 165, 187, 0.10);
+  /* Indicador (Knob) por entidad */
+  --indicator-value-color: #04C759;
+}
+
+/* ===== ESTILOS PARA INPUTS DE PRIMEREACT ===== */
+
+/* Estilos para los inputs de PrimeReact */
+input.p-inputtext, textarea.p-inputtext {
+  display: flex;
+  height: 50px;
+  padding: 11px 15px;
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  font-size: 16px;
+  color: var(--dark-0);
+  width: 100%;
+  
+  &:enabled:focus {
+    box-shadow: 0 0 0 1px var(--main-1);
+    border: 1px solid var(--Main-4, #073A46);
+  }
+  
+  &:enabled:hover {
+    border: 1px solid var(--Main-3, #1BECF5);
+  
+  }
+  
+  &.p-invalid.p-component {
+    border: 1px solid var(--red-3);
+  }
+  
+  &::placeholder {
+    overflow: hidden;
+    color: var(--Dark-8, #5A5A5A);
+    font-feature-settings: 'liga' off, 'clig' off;
+    text-overflow: ellipsis;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+  }
+}
+
+/* Ajustes específicos para Dropdown de PrimeReact */
+.p-dropdown {
+  display: flex;
+  height: 50px;
+  padding: 11px 15px;
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+border: 1px solid var(--Main-4, #073A46);
+background: #001226;
+
+/* inputtext/shadow */
+box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+
+  &:hover {
+    border: 1px solid var(--Main-3, #1BECF5);
+    background: #001226;
+  }
+
+  &.p-focus {
+    box-shadow: 0 0 0 1px var(--main-1);
+    border-color: var(--Main-4, #073A46);
+  }
+
+  .p-dropdown-label {
+    /* Evitar heredar estilos de input */
+    overflow: hidden;
+    color: var(--Dark-8, #5A5A5A);
+    font-feature-settings: 'liga' off, 'clig' off;
+    text-overflow: ellipsis;
+    
+    /* Paragraph 16 */
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+  }
+  /* Seleccionado: color blanco */
+  .p-dropdown-label:not(.p-placeholder) {
+    color: #FFFFFF !important;
+  }
+
+  /* Tamaño del trigger y del ícono */
+  .p-dropdown-trigger {
+    width: 28px;
+    height: 28px;
+  }
+  .p-dropdown-trigger-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+/* Estilo para el contenedor del input cuando tiene un icono */
+.p-input-icon-left > .p-inputtext {
+  padding-left: 3rem;
+}
+
+.p-input-icon-right > .p-inputtext {
+  padding-right: 3rem;
+}
+
+/* Estilos para el componente Password de PrimeReact */
+.p-password {
+  width: 100% !important;
+  
+  &>div {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+    &>span {
+      height: 100% !important;
+      position: absolute;
+      top: 35%;
+      right: 20px;
+      
+      &>svg {
+        width: 18px !important;
+        height: 18px !important;
+        color: var(--Dark-6, #898989);
+      }
+    }
+  }
+}
+
+/* Estilos adicionales para el wrapper del password */
+.passwordWrapper {
+  width: 100% !important;
+  &>div {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    &>span {
+      height: 100% !important;
+      position: absolute;
+      top: 35%;
+      right: 20px;
+      &>svg {
+        width: 18px !important;
+        height: 18px !important;
+        color: var(--Dark-6, #898989);
+      }
+    }
+  }
+}
+
+/* Estilos para el input del password */
+.passwordInput {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  align-items: center !important;
+  justify-content: space-between;
+  min-height: 50px !important; 
+  border-radius: 12px;
+  border: 1px solid var(--border-weak) !important;
+  background: var(--bg-input);
+  box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05);
+  &::placeholder {
+    overflow: hidden;
+    color: var(--Dark-8, #5A5A5A);
+    font-feature-settings: 'liga' off, 'clig' off;
+    text-overflow: ellipsis;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  flex: 1 0 0;
+  align-self: stretch;
+  margin-top: auto;
+}
+
+
+
+.inputCode {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 50px !important; 
+  max-height: 50px !important;
+  height: 50px !important;
+  padding: 11px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05);
+  text-align: center;
+
+  &:hover {
+    border: 1px solid var(--Main-3, #1BECF5) !important;
+    background: #001226 !important;
+  }
+
+  &:focus {
+    border: 1px solid var(--Main-3, #1BECF5) !important;
+    background: #001226 !important;
+    outline: none !important;
+  }
+
+  &.filled {
+    border: 1px solid var(--Main-3, #1BECF5) !important;
+    background: #001226 !important;
+  }
+} 
+
+.emptyStatehistory {
+  display: flex;
+  width: 408px;
+  max-width: 424px;
+  padding: 40px 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ===== ESTILOS PARA KNOB DE PRIMEREACT ===== */
+.p-knob-text {
+  font-size: 2rem;
+  text-align: center;
+}

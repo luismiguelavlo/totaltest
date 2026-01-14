@@ -1,0 +1,85 @@
+.container {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.content {
+  /* layout base provisto por .main-container */
+  align-items: stretch;
+  gap: 12px;
+  align-self: stretch;
+}
+
+.searchInput {
+  width: 100%;
+  height: 50px;
+  padding: 11px 15px !important; /* Según Figma: py-[11px] px-[15px] */
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  color: var(--Dark-8, #5A5A5A) !important; /* Color del placeholder según Figma */
+  font-family: Urbanist, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 300 !important; /* Light según Figma */
+}
+
+.searchContainer {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.searchContainer :global(.p-input-icon-left) {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.searchContainer :global(.p-input-icon-left > i) {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #898989;
+  font-size: 18px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.searchContainer :global(.p-input-icon-left > input) {
+  padding-left: 48px !important; /* Mantener espacio para el icono */
+  padding-right: 15px !important; /* Según Figma: px-[15px] */
+  padding-top: 11px !important; /* Según Figma: py-[11px] */
+  padding-bottom: 11px !important; /* Según Figma: py-[11px] */
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  align-self: stretch;
+}
+
+.emptyState {
+  display: flex;
+  width: 408px;
+  max-width: 424px;
+  padding: 40px 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+  margin-top: 24px;
+}
+
+.emptyIcon {
+  width: 169px;
+  height: 169px;
+  object-fit: contain;
+}
+
+

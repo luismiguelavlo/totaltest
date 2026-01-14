@@ -1,0 +1,309 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+}
+
+.main {
+  /* layout base provisto por .main-container */
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.subtitle {
+  // Usar clase global .subtitle de @theme.scss
+  color: var(--Dark-6, #898989); /* Según Figma */
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  align-self: stretch;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  margin-bottom: 8px;
+}
+
+.formContainer {
+  display: flex;
+  max-width: 512px;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+}
+
+.inputGroupDisabled {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 12px;
+  background: var(--Dark-10, #202020);
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+}
+
+.label {
+  color: #fff;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.input {
+  // Usar estilos globales de @theme.scss para inputs
+  display: flex;
+  height: 50px;
+  padding: 11px 15px; /* Según Figma */
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  font-size: 16px;
+  color: #DCDCDC; /* gainsboro según Figma */
+  font-feature-settings: 'liga' off, 'clig' off;
+  text-overflow: ellipsis;
+  font-family: Urbanist, sans-serif;
+  font-style: normal;
+  font-weight: 300; /* Light según Figma */
+  line-height: normal;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--Main-3, #1BECF5);
+  box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.2);
+}
+
+.input:disabled {
+  border-radius: 12px;
+  background: var(--Dark-10, #202020);
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  cursor: not-allowed;
+  color: #DCDCDC; /* gainsboro según Figma */
+  padding: 10px 14px; /* Según Figma: px-[14px] py-[10px] */
+}
+
+.dropdown {
+  // Usar estilos globales de @theme.scss para dropdowns
+  display: flex;
+  height: 50px;
+  padding: 11px 15px; /* Según Figma */
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  color: #fff;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  
+  &>span {
+    overflow: hidden;
+    color: #898989; /* Según Figma cuando tiene valor (dropdowns editables) */
+    font-feature-settings: 'liga' off, 'clig' off;
+    text-overflow: ellipsis;
+    background: #001226;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300; /* Light según Figma */
+    line-height: normal;
+  }
+}
+
+.dropdown:focus {
+  outline: none;
+  border-color: var(--Main-3, #1BECF5);
+  box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.2);
+}
+
+.dropdown:disabled {
+  border-radius: 12px;
+  background: var(--Dark-10, #202020);
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  cursor: not-allowed;
+}
+
+/* Estilos para el dropdown de PrimeReact */
+.dropdown :global(.p-dropdown) {
+  background: #001226;
+  border: 1px solid var(--Main-4, #073A46);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+}
+
+/* Estilos para dropdown deshabilitado */
+.dropdown:disabled :global(.p-dropdown) {
+  background: var(--Dark-10, #202020);
+  border: 1px solid var(--Main-4, #073A46);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+}
+
+.dropdown :global(.p-dropdown-trigger) {
+  color: #898989; /* Color del chevron según Figma */
+}
+
+.dropdown:disabled :global(.p-dropdown-trigger) {
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+}
+
+.dropdown :global(.p-dropdown-label) {
+  color: #898989; /* Según Figma cuando tiene valor (dropdowns editables) */
+  padding: 0;
+}
+
+.dropdown :global(.p-dropdown-label.p-dropdown-label-empty) {
+  color: #898989; /* Color del placeholder según Figma cuando está vacío */
+}
+
+.dropdown :global(.p-dropdown-panel) {
+  background: #001226 !important;
+  border: 1px solid var(--Main-4, #073A46);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.dropdown :global(.p-dropdown-item) {
+  color: #fff;
+  padding: 10px 14px;
+  background: transparent;
+}
+
+.dropdown :global(.p-dropdown-item:hover) {
+  background: rgba(27, 236, 245, 0.1) !important;
+  color: #fff;
+}
+
+.dropdown :global(.p-dropdown-item.p-highlight) {
+  background: rgba(27, 236, 245, 0.2) !important;
+  color: #fff;
+}
+
+// Los estilos de botones ahora se usan desde @theme.scss
+// .buttonContainer, .discardButton, .saveButton eliminados
+
+/* Estilos para inputs de PrimeReact */
+.input :global(.p-inputtext) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #DCDCDC; /* gainsboro según Figma */
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300; /* Light según Figma */
+  line-height: normal;
+  width: 100%;
+}
+
+.input :global(.p-inputtext:focus) {
+  outline: none;
+  box-shadow: none;
+}
+
+.inputError {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
+}
+
+.errorMessage {
+  color: #ef4444;
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+/* Estilos para botones de PrimeReact */
+.discardButton :global(.p-button) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  height: 100%;
+}
+
+.saveButton :global(.p-button) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  height: 100%;
+}
+
+.inputDropdown {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px !important; 
+  max-height: 50px !important;
+  height: 50px !important;
+  padding: 10px 14px; /* Según Figma: px-[14px] py-[10px] */
+  border-radius: 12px;
+  border: 1px solid var(--border-weak);
+  background: var(--Dark-10, #202020);
+  box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05);
+  &>span {
+      padding: 0px;
+      color: #DCDCDC !important; /* gainsboro según Figma */
+      background: var(--Dark-10, #202020);
+      font-family: Urbanist, sans-serif;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 300; /* Light según Figma */
+      line-height: normal;
+  }
+}
+
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000000000001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.loadingContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadingGif {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}

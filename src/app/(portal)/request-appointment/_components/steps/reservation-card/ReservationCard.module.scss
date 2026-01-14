@@ -1,0 +1,95 @@
+// Estilos para el contentCard reutilizable
+.contentCard {
+  display: flex;
+  padding: 12px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(50px);
+}
+
+.contentCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dayText,
+.timeText {
+  color: var(--Dark-2, #F9F9F9);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  flex-shrink: 0;
+}
+
+.comma {
+  color: var(--Dark-2, #F9F9F9);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  flex-shrink: 0;
+}
+
+// Estilos para la información de reserva
+.reservationInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.infoLabel {
+  color: var(--Dark-4, #DCDCDC);
+  text-align: right;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Subheading 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.infoValue {
+  color: var(--Dark-6, #898989);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Subheading 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.infoItem {
+  display: flex;
+  padding: 2px 0;
+  gap: 5px;
+}

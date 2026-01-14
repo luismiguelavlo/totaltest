@@ -1,0 +1,530 @@
+// Variables del widget
+$widget-bg: rgba(3, 62, 71, 0.15);
+$widget-bg-hover: rgba(3, 62, 71, 0.25);
+$widget-border: rgba(165, 254, 255, 0.15);
+$widget-border-hover: rgba(165, 254, 255, 0.3);
+$widget-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+$widget-shadow-hover: 0 12px 40px rgba(165, 254, 255, 0.15);
+$accent-cyan: #A5FEFF;
+$accent-cyan-dark: #00333A;
+$text-primary: #F9F9F9;
+$text-secondary: #94a3b8;
+$surface-elevated: rgba(255, 255, 255, 0.02);
+
+// Contenedor principal
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 16px;
+  background: $widget-bg;
+  border: 1px solid $widget-border;
+  backdrop-filter: blur(20px);
+  box-shadow: $widget-shadow;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    border-color: $widget-border-hover;
+    box-shadow: $widget-shadow-hover;
+  }
+}
+
+// Header con logo y marca
+.header {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, rgba(165, 254, 255, 0.08) 0%, rgba(165, 254, 255, 0.03) 100%);
+  border-bottom: 1px solid rgba(165, 254, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 36px;
+  height: 27px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(165, 254, 255, 0.3));
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.headerTitle {
+  font-weight: 700;
+  font-size: 16px;
+  color: $text-primary;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #A5FEFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.headerSubtitle {
+  margin-top: 8px;
+  color: $text-secondary;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+// Formulario de input
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-primary;
+  letter-spacing: 0.2px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(0, 18, 38, 0.6);
+  border: 1.5px solid rgba(165, 254, 255, 0.2);
+  border-radius: 12px;
+  color: $text-primary;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &::placeholder {
+    color: rgba(148, 163, 184, 0.5);
+  }
+
+  &:focus {
+    border-color: $accent-cyan;
+    background: rgba(0, 18, 38, 0.8);
+    box-shadow: 0 0 0 4px rgba(165, 254, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+  }
+
+  &:hover:not(:focus) {
+    border-color: rgba(165, 254, 255, 0.35);
+  }
+}
+
+.buttonPrimary {
+  width: 100%;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, $accent-cyan 0%, #62FAFE 100%);
+  color: $accent-cyan-dark;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(165, 254, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(165, 254, 255, 0.35);
+    background: linear-gradient(135deg, #62FAFE 0%, $accent-cyan 100%);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.buttonSpinner {
+  font-size: 16px;
+  animation: spin 1s linear infinite;
+  color: $accent-cyan-dark;
+}
+
+.buttonSecondary {
+  padding: 10px 20px;
+  background: transparent;
+  color: $accent-cyan;
+  border: 1.5px solid rgba(165, 254, 255, 0.4);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(165, 254, 255, 0.1);
+    border-color: $accent-cyan;
+    transform: translateY(-1px);
+  }
+}
+
+.helpText {
+  color: $text-secondary;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+// Loading
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.loadingSpinner {
+  font-size: 32px;
+  color: $accent-cyan;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingText {
+  color: $text-secondary;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+// Error
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.errorMessage {
+  color: #F67277;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+// Results
+.resultsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+}
+
+.placaHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(165, 254, 255, 0.1);
+}
+
+.placaBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  background: linear-gradient(135deg, $accent-cyan 0%, #62FAFE 100%);
+  color: $accent-cyan-dark;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(165, 254, 255, 0.3);
+}
+
+.placaValue {
+  font-weight: 700;
+  font-size: 18px;
+  color: $text-primary;
+  letter-spacing: 0.5px;
+}
+
+.helperText {
+  color: $text-secondary;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+// Secciones
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: $text-secondary;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $text-primary;
+  }
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(165, 254, 255, 0.2);
+    transform: translateX(4px);
+  }
+}
+
+.itemContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-primary;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.itemSubtitle {
+  color: $text-secondary;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.itemAmount {
+  font-size: 14px;
+  font-weight: 700;
+  color: $accent-cyan;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(165, 254, 255, 0.3);
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: $accent-cyan;
+  flex-shrink: 0;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(165, 254, 255, 0.1);
+  background: rgba(165, 254, 255, 0.03);
+  border-radius: 0 0 12px 12px;
+}
+
+.summaryRowHighlight {
+  background: rgba(165, 254, 255, 0.05);
+  border-top: 1px solid rgba(165, 254, 255, 0.15);
+}
+
+.summaryLabel {
+  font-size: 13px;
+  color: $text-secondary;
+  font-weight: 500;
+}
+
+.summaryValue {
+  font-size: 13px;
+  font-weight: 700;
+  color: $accent-cyan;
+}
+
+.emptyState {
+  color: $text-secondary;
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+  font-style: italic;
+}
+
+// Totales
+.totalsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(165, 254, 255, 0.05) 0%, rgba(165, 254, 255, 0.02) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(165, 254, 255, 0.1);
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.totalLabel {
+  font-size: 14px;
+  color: $text-secondary;
+  font-weight: 500;
+}
+
+.totalValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.totalGeneralRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 8px 0;
+  border-top: 2px solid rgba(165, 254, 255, 0.2);
+  margin-top: 4px;
+}
+
+.totalGeneralLabel {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: 0.3px;
+}
+
+.totalGeneralValue {
+  font-size: 20px;
+  font-weight: 800;
+  color: $accent-cyan;
+  text-shadow: 0 0 12px rgba(165, 254, 255, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.checkoutButton {
+  width: 100%;
+  padding: 16px 24px;
+  margin-top: 8px;
+  background: linear-gradient(135deg, $accent-cyan 0%, #62FAFE 100%);
+  color: $accent-cyan-dark;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(165, 254, 255, 0.3);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(165, 254, 255, 0.4);
+    background: linear-gradient(135deg, #62FAFE 0%, $accent-cyan 100%);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .container {
+    border-radius: 12px;
+  }
+
+  .header {
+    padding: 16px 20px;
+  }
+
+  .formContainer,
+  .resultsContainer {
+    padding: 20px;
+  }
+
+  .totalGeneralLabel {
+    font-size: 16px;
+  }
+
+  .totalGeneralValue {
+    font-size: 18px;
+  }
+}
+

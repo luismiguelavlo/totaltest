@@ -1,0 +1,158 @@
+/* ===== CARD ITEM COMPONENT ===== */
+
+.cardItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--Main-4, #073A46);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  // Resetear estilos del botón nativo
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.cardItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.cardItem:focus {
+  outline: 2px solid var(--Main-3, #1BECF5);
+  outline-offset: -2px;
+}
+
+.cardItem:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.cardIcon {
+  flex-shrink: 0;
+}
+
+.cardBrandIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.visaIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--dark-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1A1F71;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.mastercardIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--dark-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #EB001B;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.defaultIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--dark-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.cardDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.cardNumber {
+  color: var(--Main-1, #A5FEFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 14 */
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.cardholderName {
+  color: var(--Dark-6, #898989);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Paragraph 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.cardArrow {
+  display: flex;
+  height: 35px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 100px;
+  backdrop-filter: blur(20px);
+
+  &:hover {
+    background: rgba(27, 236, 245, 0.03);
+    color: var(--main-2);
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: var(--mobile-breakpoint)) {
+  .cardItem {
+    padding: var(--spacing-sm);
+  }
+
+  .cardIcon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .visaIcon,
+  .mastercardIcon,
+  .defaultIcon {
+    width: 35px;
+    height: 35px;
+    font-size: 8px;
+  }
+
+  .cardBrandIcon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .cardNumber {
+    font-size: 13px;
+  }
+
+  .cardholderName {
+    font-size: 11px;
+  }
+}

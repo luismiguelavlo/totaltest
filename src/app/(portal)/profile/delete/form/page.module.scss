@@ -1,0 +1,71 @@
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.textAreaContainer {
+  position: relative;
+  display: flex;
+  height: 160px;
+  padding: 11px 15px; /* Según Figma */
+  align-items: flex-start;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+
+  /* inputtext/shadow */
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+
+  /* Override global PrimeReact input borders for this textarea only */
+  :global(textarea.p-inputtext) {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: var(--Dark-0, #FFF) !important; /* Color del texto según Figma */
+    font-family: Urbanist, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 300 !important; /* Light según Figma */
+    line-height: normal !important;
+  }
+
+  :global(textarea.p-inputtext::placeholder) {
+    color: var(--Dark-8, #5A5A5A) !important; /* Color del placeholder según Figma */
+    font-family: Urbanist, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 300 !important; /* Light según Figma */
+  }
+
+  :global(textarea.p-inputtext:enabled:hover) {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :global(textarea.p-inputtext:enabled:focus) {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+
+.textArea {
+  width: 100%;
+}
+
+.charCount {
+  position: absolute;
+  bottom: 8px;
+  right: 16px;
+  color: var(--Dark-2, #A0A0A0);
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+
+

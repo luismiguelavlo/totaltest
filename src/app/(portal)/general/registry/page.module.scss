@@ -1,0 +1,78 @@
+.container {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.content {
+    /* layout base provisto por .main-container */
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+}
+
+
+.inputRow {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+
+.input {
+  flex: 1 1 auto;
+  height: 50px;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+}
+
+.addChip {
+  display: flex;
+  width: 50px;
+  height: 50px;
+  padding: 8px 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.plusIcon {
+  color: #11263F;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.emptyState {
+  display: flex;
+  width: 408px;
+  max-width: 424px;
+  padding: 40px 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.emptyIcon {
+  width: 169px;
+  height: 169px;
+  object-fit: contain;
+}
+
+.footer {
+  display: flex;
+  padding: 12px 16px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  margin-top: auto; 
+}
+
+

@@ -1,0 +1,15 @@
+.container {
+  display: flex;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 10px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--entity-bg);
+  backdrop-filter: blur(20px);
+}

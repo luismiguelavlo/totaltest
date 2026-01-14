@@ -1,0 +1,186 @@
+/* Estilos para el dialog principal - se aplica via className en el componente */
+.sheetDialog {
+  background: rgba(2, 15, 29, 0.80) !important;
+  border-radius: 32px 32px 0 0 !important;
+  border: none !important; /* Eliminar el border de PrimeReact */
+}
+
+.sheetContent {
+  border-radius: 32px 32px 0 0;
+  border-top: 1px solid var(--Bg-6, #012F56);
+  border-right: 1px solid var(--Bg-6, #012F56);
+  border-left: 1px solid var(--Bg-6, #012F56);
+  background: var(--Bg-10, #020F1D);
+  box-shadow: 0 0 100px 0 #000;
+  backdrop-filter: blur(40px);
+  padding: 0 !important;
+}
+
+.container {
+  /* layout base provisto por .main-container */
+  width: 100%;
+  max-width: 512px;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Estilos específicos para el main-container dentro de AddEntitySheet */
+.container :global(.main-container) {
+  padding-top: 16px !important; /* Ajustado según Figma */
+}
+
+
+.iconRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  align-self: stretch;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* Ocultar scrollbar en todos los tamaños de pantalla */
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE/Edge */
+  
+  &::-webkit-scrollbar {         /* Chrome/Safari */
+    display: none;
+  }
+}
+
+.iconChip {
+  display: flex;
+  padding: 12px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 65px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.10);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.iconImg {
+  width: 40px;
+  height: 40px;
+}
+
+.selected {
+  border-color: var(--Main-3, #1BECF5);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+
+
+.errorText {
+  color: var(--red-2, #F67277);
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* Input con valores en mayúsculas pero placeholder normal */
+.inputUppercase {
+  text-transform: uppercase;
+  
+  &::placeholder {
+    text-transform: none;
+  }
+}
+
+/* Estilos específicos para el contenedor de botones del footer */
+.buttons {
+  padding: 0 16px 24px 16px;
+}
+
+.saveToggleBox {
+  display: flex;
+  height: 40px;
+  padding: 8px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(50px);
+}
+
+/* Estilos para labelAfter/labelBefore del SaveToggle */
+
+.saveToggleBox :global(label) {
+  color: var(--Dark-4, #DCDCDC) !important;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px !important;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(1, 5, 12, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.loadingOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000000000004;
+}
+
+.loadingContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 18, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 280px;
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.loadingContent p {
+  color: #fff;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  margin: 0;
+}
+
+.loadingImage {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+

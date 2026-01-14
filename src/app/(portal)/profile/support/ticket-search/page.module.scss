@@ -1,0 +1,148 @@
+.container {
+  display: flex;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  flex-direction: column;
+}
+
+.main {
+    /* layout base provisto por .main-container */
+    align-items: center;
+    gap: 12px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+
+.contentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+}
+
+.subtitle {
+  color: var(--Dark-5, #B3B3B3);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  align-self: stretch;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.searchContainer {
+  display: flex;
+  justify-content: stretch;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  width: 100%;
+}
+
+.searchInput {
+  display: flex;
+  flex: 1;
+  height: 50px;
+  padding: 12px 14px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  
+  /* Estilos del texto */
+  color: var(--Dark-0, #FFF);
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.searchInput::placeholder {
+  color: var(--Dark-8, #5A5A5A);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.searchInput:focus {
+  border-color: var(--Main-3, #1BECF5);
+  box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.2);
+}
+
+.searchButton {
+  display: flex;
+  width: 50px;
+  height: 50px;
+  padding: 8px 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.searchButton:hover {
+  background: linear-gradient(180deg, #00E6E8 0%, #00A0A2 100%);
+  box-shadow: 0 0 16px 0 rgba(0, 252, 255, 0.60), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+  transform: translateY(-1px);
+}
+
+.searchButton:focus-visible {
+  box-shadow: 0 0 0 2px rgba(0, 252, 255, 0.5), 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.searchButton:active {
+  transform: translateY(0);
+  background: linear-gradient(180deg, #00D1D3 0%, #008D8F 100%);
+}
+
+.searchButton:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.searchButton i {
+  color: #11263F;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.resultsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.noResults {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}

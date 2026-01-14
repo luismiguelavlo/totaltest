@@ -1,0 +1,235 @@
+// Variables de color del diseño
+$dark-0: #ffffff;
+$main-1: #a5feff;
+$dark-4: #dcdcdc;
+$gradient-from: #001a2e;
+$gradient-to: #020f1d;
+$button-gradient-from: #00fcff;
+$button-gradient-to: #00b3b5;
+$button-border: #a5feff;
+$button-text: #11263f;
+
+// Contenedor principal
+.outOfScreen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, $gradient-from 0%, $gradient-to 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// Animación de fondo
+.backgroundAnimationContainer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.backgroundAnimation {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.ellipse7 {
+  position: absolute;
+  left: -165px;
+  top: -165px;
+  width: 330px;
+  height: 330px;
+  
+  .ellipseImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.ellipse6 {
+  position: absolute;
+  right: -206px;
+  top: -206px;
+  width: 411px;
+  height: 411px;
+  
+  .ellipseImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+// Overlay de ruido
+.noiseOverlay {
+  position: absolute;
+  inset: 0;
+  filter: blur(2px);
+  opacity: 0.25;
+  z-index: 2;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+}
+
+.texture {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-size: 1024px 1024px;
+  background-position: top left;
+}
+
+// Contenedor principal de contenido
+.contentContainer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px 40px 16px;
+  z-index: 3;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: 424px;
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+// Icono principal
+.iconContainer {
+  height: 160px;
+  width: 176px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mainIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  max-width: none;
+}
+
+// Título
+.title {
+  font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: $main-1;
+  text-align: center;
+  margin: 0;
+  position: relative;
+  flex-shrink: 0;
+}
+
+// Imagen 2 (QR Code)
+.image2Container {
+  position: relative;
+  width: 138px;
+  height: 138px;
+  flex-shrink: 0;
+}
+
+.image2 {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+// Texto de espera
+.waitingText {
+  font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: $dark-4;
+  text-align: center;
+  white-space: pre-wrap;
+  margin: 0;
+  min-width: 100%;
+  position: relative;
+  flex-shrink: 0;
+  width: min-content;
+}
+
+// Botón de sitio web
+.websiteButton {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(180deg, $button-gradient-from 0%, $button-gradient-to 100%);
+  border: 0.5px solid $button-border;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8.5px 16.5px;
+  cursor: pointer;
+  box-shadow: 0px 0px 12px 0px rgba(0, 252, 255, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 0px 16px 0px rgba(0, 252, 255, 0.7);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.websiteButtonText {
+  font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: $button-text;
+  text-align: center;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.websiteButtonShadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0px 2px 8px 0px rgba(255, 255, 255, 0.75);
+  border-radius: 100px;
+}
+

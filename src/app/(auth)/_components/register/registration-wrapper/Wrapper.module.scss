@@ -1,0 +1,283 @@
+.minimalStepsContainer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; // Alineado a la izquierda como en tu imagen
+    margin: 2rem 0;
+    padding: 1rem;
+    width:70%;
+  }
+
+// Cada elemento del paso
+.minimalStepItem {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  
+  // Círculo del paso
+  .minimalStepCircle {
+    width: 28px; // Más pequeño como en tu imagen
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    flex-shrink: 0; // Evita que se comprima
+    
+    // Estado activo (celeste con chevron down según Figma)
+    &.active {
+      background-color: var(--main-3);
+      
+      svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        fill: var(--Bg-10, #020F1D);
+      }
+    }
+    
+    // Estado completado (celeste con check)
+    &.completed {
+      background-color: var(--accent-cyan);
+      
+      svg {
+        width: 10px;
+        height: 10px;
+        stroke: var(--black-0);
+        stroke-width: 2;
+      }
+    }
+    
+    // Estado inactivo/completado (gris oscuro con punto)
+    &.inactive {
+      background-color: var(--neutral-9);
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--neutral-7); 
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--main-3);
+      }
+    }
+  }
+  
+  // Línea conectora horizontal
+  .stepConnector {
+    height: 0px;
+    width: 50px; // Ajusta según el espaciado deseado
+    background-color: var(--neutral-7);
+    margin: 0 8px;
+    flex-shrink: 0;
+  }
+
+  // Línea conectora completada
+  .stepConnectorCompleted {
+    background-color: var(--accent-cyan);
+  }
+
+  // Línea conectora inactiva
+  .stepConnectorInactive {
+    background-color: var(--neutral-7);
+  }
+  
+  
+  // Responsive
+  @media (max-width: 768px) {
+    .minimalStepsContainer {
+      margin: 1rem 0;
+      padding: 0.5rem;
+      justify-content: center; // Centrado en móvil
+    }
+    
+    
+    .stepConnector {
+      width: 30px;
+    // Líneas más cortas en móvil
+    }
+  }
+  
+  .progressContainer {
+    position: relative;
+    width: 100%;
+    
+    /* Borra las líneas originales */
+:global(.p-steps .p-steps-item::before) {
+    content: none !important;
+  }
+
+   @media (max-width: 480px) {
+        width: 86%;
+        margin: 0 auto;
+    }
+    
+    /* Para móviles grandes/tablets pequeñas (481px a 768px) */
+    @media (min-width: 481px) and (max-width: 768px) {
+        width: 80%;
+        margin: 0 auto;
+    }
+  
+  }
+  
+  /* Línea gris completa detrás */
+  .progressContainer::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0px;
+    width: 96%;
+    right: 0;
+    height: 2px;
+    background: var(--neutral-7); // gris inactivo
+    transform: translateY(-50%);
+    z-index: 0;
+    margin: 0 auto;
+
+    @media (max-width: 480px) {
+      width: 80%;
+      margin: 0 auto;
+  }
+  
+  /* Para móviles grandes/tablets pequeñas (481px a 768px) */
+  @media (min-width: 481px)  {
+      width: 80%;
+      margin: 0 auto;
+  }
+  }
+
+  /* Línea de fondo para modo social (más corta) */
+  .socialProgress::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0px;
+    width: 96%;
+    right: 0;
+    height: 2px;
+    background: var(--neutral-7); // gris inactivo
+    transform: translateY(-50%);
+    z-index: 0;
+    margin: 0 auto;
+
+    @media (max-width: 480px) {
+      width: 60%;
+      margin: 0 auto;
+  }
+  
+  /* Para móviles grandes/tablets pequeñas (481px a 768px) */
+  @media (min-width: 481px)  {
+      width: 60%;
+      margin: 0 auto;
+  }
+  }
+
+
+// Estilos del contenedor principal
+.container {
+    display: flex;
+    padding: 16px 16px 40px 16px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    /* ✅ Mejor práctica: El contenedor debe ajustarse al padre, no forzar altura del viewport */
+    /* Removido min-height: 100vh porque el padre (.main) ya maneja la altura */
+    flex: 1;
+    min-height: 0; /* Permite que flex funcione correctamente en Safari */
+    max-width: 512px;
+}
+
+// Estilos para los botones
+.buttons {
+  display: flex;
+  min-height: 50px;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  /* ✅ Mejor práctica: Simplificar flex: 1 0 0 a flex: 1 para mejor compatibilidad y legibilidad */
+  flex: 1;
+  align-self: stretch;
+}
+
+.customeButton {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+}
+
+// Estilos para el contenedor de botones del paso final
+.buttonsContainer {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    min-height: 112px;
+}
+
+.buttonsBottom {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+// Estilos para los pasos de PrimeReact
+.steps {
+    width: 100%;
+}
+
+// ✅ OPTIMIZADO: Contenedor para pasos pre-renderizados con transiciones
+.stepsContent {
+    position: relative;
+    width: 100%;
+    min-height: 400px; // Altura mínima para evitar saltos de layout durante transiciones
+}
+
+// Estilos base para cada paso con transiciones suaves
+.step {
+    width: 100%;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    will-change: opacity, transform;
+    // Ocultar pero mantener en el DOM para navegación instantánea
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    // Asegurar que los pasos ocultos no ocupen espacio visual
+    height: 0;
+    overflow: hidden;
+}
+
+// Paso activo (visible con animación)
+.stepActive {
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+    position: relative;
+    pointer-events: auto;
+    // Restaurar altura automática para el paso activo
+    height: auto;
+    overflow: visible;
+}
+
+// Paso oculto (no visible, pero montado para navegación instantánea)
+.stepHidden {
+    opacity: 0;
+    transform: translateX(20px);
+    visibility: hidden;
+    pointer-events: none;
+    // Mantener altura 0 para que no ocupe espacio
+    height: 0;
+    overflow: hidden;
+}
+
+
+  

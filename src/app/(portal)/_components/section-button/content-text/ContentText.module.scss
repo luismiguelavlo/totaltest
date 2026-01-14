@@ -1,0 +1,28 @@
+.label {
+  display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+gap: 4px;
+width: 100%;
+}
+
+.labelTitle {
+color: var(--Dark-0, #FFF);
+font-feature-settings: 'liga' off, 'clig' off;
+font-family: Urbanist, sans-serif;
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+
+.labelDetails {
+color: var(--Dark-5, #B3B3B3);
+font-feature-settings: 'liga' off, 'clig' off;
+font-family: Urbanist, sans-serif;
+font-size: 12px;
+font-style: normal;
+font-weight: 300;
+line-height: normal;
+}

@@ -1,0 +1,72 @@
+.vehicleContainer {
+  display: flex;
+  height: 35px;
+  padding-left: 12px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+background: rgba(2, 15, 29, 0.25);
+}
+
+.vehicleImage {
+  width: 32px !important;
+  height: 32px !important;
+  opacity: 0.50;
+  background-color: #EBFFA5;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.vehiclePlate {
+  font-family: Urbanist, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--dark-2);
+  width: 100%;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.customeButtonRight {
+  width: 96px !important;
+  min-width: 96px !important;
+  height: 35px !important;
+  padding: 8px 12px !important;
+  align-items: center !important;
+  gap: 8px !important;
+
+  &>* {
+    font-size: 12px !important;
+    color: var(--main-3)
+  }
+}
+
+.settingsButton {
+  display: flex;
+  height: 35px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 100px;
+
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(27, 236, 245, 0.03);
+    backdrop-filter: blur(20px);
+  }
+}
+
+.settingsIcon {
+  font-size: 12px;
+  line-height: 1;
+  color: #A5FEFF;
+}

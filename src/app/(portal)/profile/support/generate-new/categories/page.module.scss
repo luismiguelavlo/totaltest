@@ -1,0 +1,88 @@
+.container {
+  display: flex;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  flex-direction: column;
+}
+
+.main {
+  /* layout base provisto por .main-container */
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.cardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.card {
+  display: flex;
+  height: 56px;
+  min-width: 160px;
+  padding: 8px 8px 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(50px);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  // Resetear estilos del botón nativo
+  width: 100%;
+}
+
+.card:hover {
+  background: rgba(3, 62, 71, 0.35);
+  transform: translateY(-1px);
+}
+
+.card:focus-visible {
+  box-shadow: 0 0 0 2px rgba(0, 173, 181, 0.5);
+}
+
+.cardText {
+  color: var(--Dark-0, #FFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 14 */
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin-left: 9px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.chevronContainer {
+  display: flex;
+  height: 35px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 100px;
+
+
+  &:hover {
+    background: rgba(27, 236, 245, 0.03);
+    backdrop-filter: blur(20px);
+  }
+  
+  
+}
+
+.chevronIcon {
+  width: 12px;
+  height: 12px;
+  color: #1BECF5;
+}

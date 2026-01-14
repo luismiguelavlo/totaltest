@@ -1,0 +1,65 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0; /* permite truncar correctamente en flex */
+}
+
+.title {
+  color: var(--Dark-4, #DCDCDC);
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  word-break: break-word;
+}
+
+.date {
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  color: #898989; // Color por defecto
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  
+  // ✨ Ocultar scrollbar pero mantener funcionalidad de scroll
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari/Opera
+  }
+}
+
+// Estados de color
+.active {
+  color: #04C759; // Gris normal
+}
+
+.expired {
+  color: #F67277; // Rojo para vencido
+}
+
+.noDate {
+  color: #1BECF5; // Cyan para "Sin fecha"
+}
+
+.pending {
+  color: #898989; // Gris normal
+}
+
+.warning {
+  color: #F6A072; // Naranja para alerta de una semana
+}

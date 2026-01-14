@@ -1,0 +1,111 @@
+.paymentItem {
+  display: flex;
+  min-width: 160px;
+  padding: 8px;
+  justify-content: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 16px;
+background: rgba(235, 255, 165, 0.10);
+backdrop-filter: blur(25px);
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+
+.middleSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1;
+  min-width: 0; // Permite que el contenido se ajuste y habilita scroll
+  overflow: hidden;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark-0);
+  white-space: nowrap;
+}
+
+.pazSalvo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--Green-2, #A5FEFF);
+  white-space: nowrap;
+}
+
+.pazSalvoText {
+  color: var(--Green-2, #04C759);
+  font-feature-settings: "liga" off, "clig" off;
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  margin: 0;
+}
+
+.checkWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkIcon {
+  color: var(--Green-2, #04C759);
+  font-size: 18px;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  justify-content: flex-end;
+}
+
+.validities {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0; // Permite scroll horizontal en hijos
+}
+.serviceName {
+  color: var(--Dark-0, #FFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.validityText {
+  color: var(--Red-2, #F67277);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  margin: 0;
+  
+  // ✨ Ocultar scrollbar pero mantener funcionalidad de scroll
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari/Opera
+  }
+}

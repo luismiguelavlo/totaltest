@@ -1,0 +1,82 @@
+
+
+.subtitleWrapper {
+  align-self: stretch;
+}
+
+/* Fila de motivo (contenedor externo con las reglas indicadas) */
+.row {
+  display: flex;
+  height: 50px;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  align-self: stretch;
+  border-bottom: 1px solid var(--Main-4, #073A46);
+}
+
+/* Contenido interno para colocar texto a la izquierda y checkbox a la derecha */
+.rowInner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+}
+
+.reasonText {
+    flex: 1 0 0;
+    color: var(--Dark-0, #FFF);
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+/* Estilos para RadioButton según Figma */
+.rowInner :global(.p-radiobutton) {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.rowInner :global(.p-radiobutton .p-radiobutton-box) {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 17.5px !important; /* Según Figma: rounded-[17.5px] */
+  border: 1px solid #71717A !important; /* zinc-600 según Figma cuando no está seleccionado */
+  background: #09090B !important; /* zinc-950 según Figma cuando no está seleccionado */
+}
+
+.rowInner :global(.p-radiobutton.p-highlight .p-radiobutton-box) {
+  border-color: var(--Main-1, #A5FEFF) !important; /* Según Figma cuando está seleccionado */
+  background: var(--Main-1, #A5FEFF) !important; /* Según Figma cuando está seleccionado */
+}
+
+.rowInner :global(.p-radiobutton .p-radiobutton-icon) {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 6px !important; /* Según Figma: rounded-[6px] */
+  background: #09090B !important; /* zinc-900 según Figma (círculo interno cuando está seleccionado) */
+}
+
+.loadingState,
+.errorState {
+    display: flex;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    color: var(--Dark-0, #FFF);
+    font-family: Urbanist, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.errorState {
+    color: var(--Error, #ff4444);
+}
+
+

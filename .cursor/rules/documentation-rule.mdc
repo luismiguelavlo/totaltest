@@ -1,0 +1,1296 @@
+---
+globs: *.ts,*.tsx
+alwaysApply: false
+---
+
+# TSDoc Documentation Rules
+
+## Overview
+
+This document outlines best practices for documenting TypeScript/JavaScript code using TSDoc, including recommended tags, formatting guidelines, and examples.
+
+## Core TSDoc Tags
+
+### @param - Parameter Documentation
+
+Document function parameters with type, name, and description.
+
+```typescript
+/**
+ * Calculates the area of a rectangle
+ * @param width - The width of the rectangle in pixels
+ * @param height - The height of the rectangle in pixels
+ * @returns The area of the rectangle
+ */
+function calculateArea(width: number, height: number): number {
+  return width * height;
+}
+```
+
+**Best Practices:**
+
+- Always include parameter type in description
+- Use descriptive names and clear explanations
+- Document optional parameters with default values
+- Use consistent formatting across your codebase
+
+### @returns - Return Value Documentation
+
+Document what the function returns, including type and description.
+
+````typescript
+/**
+ * Validates an email address format
+ * @param email - The email address to validate
+ * @returns True if the email format is valid, false otherwise
+ * @example
+ * ```typescript
+ * const isValid = validateEmail('user@example.com'); // true
+ * const isInvalid = validateEmail('invalid-email'); // false
+ * ```
+ */
+function validateEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+````
+
+**Best Practices:**
+
+- Always specify the return type
+- Include edge cases and special return values
+- Use examples to clarify complex return scenarios
+
+### @example - Practical Examples
+
+Provide working examples that demonstrate how to use the function.
+
+````typescript
+/**
+ * Formats a date according to the specified locale
+ * @param date - The date to format
+ * @param locale - The locale to use for formatting (default: 'en-US')
+ * @param options - Intl.DateTimeFormatOptions for custom formatting
+ * @returns Formatted date string
+ * @example
+ * ```typescript
+ * // Basic usage
+ * formatDate(new Date()); // "12/25/2023"
+ *
+ * // With custom locale
+ * formatDate(new Date(), 'es-ES'); // "25/12/2023"
+ *
+ * // With custom options
+ * formatDate(new Date(), 'en-US', {
+ *   weekday: 'long',
+ *   year: 'numeric',
+ *   month: 'long',
+ *   day: 'numeric'
+ * }); // "Monday, December 25, 2023"
+ * ```
+ */
+function formatDate(
+  date: Date,
+  locale: string = "en-US",
+  options?: Intl.DateTimeFormatOptions
+): string {
+  return new Intl.DateTimeFormat(locale, options).format(date);
+}
+````
+
+**Best Practices:**
+
+- Include multiple examples showing different use cases
+- Use realistic data in examples
+- Show both simple and complex usage patterns
+- Include examples for edge cases
+
+### @remarks - Additional Notes
+
+Provide additional context, warnings, or important information.
+
+````typescript
+/**
+ * Sends an HTTP request to the specified endpoint
+ * @param url - The endpoint URL
+ * @param options - Request configuration options
+ * @returns Promise that resolves to the response data
+ * @remarks
+ * This function automatically handles authentication headers and retries on network errors.
+ *
+ * **Important:** Always handle potential network errors when using this function.
+ *
+ * **Performance Note:** Requests are cached for 5 minutes to improve performance.
+ *
+ * @example
+ * ```typescript
+ * try {
+ *   const data = await apiRequest('/users', { method: 'GET' });
+ *   console.log(data);
+ * } catch (error) {
+ *   console.error('Request failed:', error);
+ * }
+ * ```
+ */
+async function apiRequest(url: string, options?: RequestInit): Promise<any> {
+  // Implementation...
+}
+````
+
+**Best Practices:**
+
+- Use for important warnings or notes
+- Include performance considerations
+- Document side effects or dependencies
+- Use markdown formatting for better readability
+
+### @deprecated - Deprecated Functions
+
+Mark functions that are no longer recommended for use.
+
+````typescript
+/**
+ * @deprecated Use `calculateAreaV2` instead. This function will be removed in version 3.0.0
+ * @param width - The width of the rectangle
+ * @param height - The height of the rectangle
+ * @returns The area of the rectangle
+ * @remarks
+ * This function has been deprecated due to performance issues with large numbers.
+ * The new `calculateAreaV2` function provides better precision and performance.
+ *
+ * @example
+ * ```typescript
+ * // ❌ Don't use this anymore
+ * const area = calculateArea(10, 5);
+ *
+ * // ✅ Use this instead
+ * const area = calculateAreaV2(10, 5);
+ * ```
+ */
+function calculateArea(width: number, height: number): number {
+  return width * height;
+}
+````
+
+**Best Practices:**
+
+- Always provide a migration path
+- Include version information for removal
+- Explain why the function is deprecated
+- Provide clear examples of the replacement
+
+### @throws - Exception Documentation
+
+Document exceptions that the function might throw.
+
+````typescript
+/**
+ * Parses a JSON string and returns the parsed object
+ * @param jsonString - The JSON string to parse
+ * @returns The parsed JavaScript object
+ * @throws {SyntaxError} When the JSON string is malformed
+ * @throws {TypeError} When the input is not a string
+ * @example
+ * ```typescript
+ * try {
+ *   const data = parseJSON('{"name": "John", "age": 30}');
+ *   console.log(data.name); // "John"
+ * } catch (error) {
+ *   if (error instanceof SyntaxError) {
+ *     console.error('Invalid JSON format');
+ *   } else if (error instanceof TypeError) {
+ *     console.error('Input must be a string');
+ *   }
+ * }
+ * ```
+ */
+function parseJSON(jsonString: string): any {
+  if (typeof jsonString !== "string") {
+    throw new TypeError("Input must be a string");
+  }
+
+  try {
+    return JSON.parse(jsonString);
+  } catch (error) {
+    throw new SyntaxError("Invalid JSON format");
+  }
+}
+````
+
+**Best Practices:**
+
+- Document all possible exceptions
+- Include the exception type and reason
+- Provide examples of how to handle exceptions
+- Use specific exception types when possible
+
+### @author - Developer Attribution
+
+Document who developed the function or class.
+
+````typescript
+/**
+ * Custom hook for managing form state with validation
+ * @param initialValues - Initial form values
+ * @param validationSchema - Zod schema for validation
+ * @returns Form state and handlers
+ * @author John Doe <john.doe@company.com>
+ * @since 2.1.0
+ * @example
+ * ```typescript
+ * const { values, errors, handleChange, handleSubmit } = useForm({
+ *   initialValues: { email: '', password: '' },
+ *   validationSchema: userSchema
+ * });
+ * ```
+ */
+function useForm<T>(config: FormConfig<T>): FormState<T> {
+  // Implementation...
+}
+````
+
+**Best Practices:**
+
+- Include email for contact information
+- Add version information with @since
+- Use consistent author format across the codebase
+
+## Advanced TSDoc Tags
+
+### @typeParam - Generic Type Parameters
+
+Document generic type parameters.
+
+````typescript
+/**
+ * A generic container that can hold any type of value
+ * @typeParam T - The type of value stored in the container
+ * @param value - The initial value to store
+ * @returns A new Container instance
+ * @example
+ * ```typescript
+ * const stringContainer = new Container<string>('hello');
+ * const numberContainer = new Container<number>(42);
+ * ```
+ */
+class Container<T> {
+  constructor(private value: T) {}
+
+  getValue(): T {
+    return this.value;
+  }
+}
+````
+
+### @link - Cross-References
+
+Link to other functions, classes, or external resources.
+
+```typescript
+/**
+ * Processes user data and saves it to the database
+ * @param userData - The user data to process
+ * @returns Promise that resolves when processing is complete
+ * @see {@link validateUserData} for validation logic
+ * @see {@link saveToDatabase} for database operations
+ * @link https://docs.example.com/user-processing for more information
+ */
+async function processUserData(userData: UserData): Promise<void> {
+  // Implementation...
+}
+```
+
+### @default - Default Values
+
+Document default parameter values.
+
+```typescript
+/**
+ * Creates a configuration object with optional parameters
+ * @param apiKey - The API key for authentication
+ * @param timeout - Request timeout in milliseconds
+ * @param retries - Number of retry attempts
+ * @default timeout 5000
+ * @default retries 3
+ * @returns Configuration object
+ */
+function createConfig(
+  apiKey: string,
+  timeout: number = 5000,
+  retries: number = 3
+): Config {
+  return { apiKey, timeout, retries };
+}
+```
+
+## Class Documentation
+
+### Class-Level Documentation
+
+Document classes with comprehensive information.
+
+````typescript
+/**
+ * Represents a user in the system
+ *
+ * This class provides methods for managing user data, authentication,
+ * and profile information. It implements the User interface and
+ * provides additional utility methods.
+ *
+ * @author Jane Smith <jane.smith@company.com>
+ * @since 1.0.0
+ * @implements {User}
+ *
+ * @example
+ * ```typescript
+ * const user = new User({
+ *   id: '123',
+ *   email: 'user@example.com',
+ *   name: 'John Doe'
+ * });
+ *
+ * // Update user profile
+ * await user.updateProfile({ name: 'Jane Doe' });
+ *
+ * // Check if user is active
+ * if (user.isActive()) {
+ *   console.log('User is active');
+ * }
+ * ```
+ */
+class User implements User {
+  private _id: string;
+  private _email: string;
+  private _name: string;
+  private _isActive: boolean = true;
+
+  /**
+   * Creates a new User instance
+   * @param userData - Initial user data
+   * @throws {ValidationError} When user data is invalid
+   */
+  constructor(userData: UserData) {
+    this.validateUserData(userData);
+    this._id = userData.id;
+    this._email = userData.email;
+    this._name = userData.name;
+  }
+
+  /**
+   * Gets the user's unique identifier
+   * @returns The user ID
+   */
+  get id(): string {
+    return this._id;
+  }
+
+  /**
+   * Updates the user's profile information
+   * @param updates - The profile updates to apply
+   * @returns Promise that resolves when update is complete
+   * @throws {ValidationError} When update data is invalid
+   * @example
+   * ```typescript
+   * await user.updateProfile({
+   *   name: 'New Name',
+   *   email: 'newemail@example.com'
+   * });
+   * ```
+   */
+  async updateProfile(updates: Partial<UserData>): Promise<void> {
+    // Implementation...
+  }
+
+  /**
+   * Checks if the user account is active
+   * @returns True if the user is active, false otherwise
+   */
+  isActive(): boolean {
+    return this._isActive;
+  }
+}
+````
+
+## Interface Documentation
+
+### Interface Documentation
+
+Document interfaces with clear descriptions and examples.
+
+````typescript
+/**
+ * Configuration options for the API client
+ *
+ * This interface defines all the configuration options available
+ * for customizing the behavior of the API client.
+ *
+ * @example
+ * ```typescript
+ * const config: ApiConfig = {
+ *   baseUrl: 'https://api.example.com',
+ *   timeout: 10000,
+ *   retries: 3,
+ *   headers: {
+ *     'Authorization': 'Bearer token'
+ *   }
+ * };
+ * ```
+ */
+interface ApiConfig {
+  /**
+   * The base URL for all API requests
+   * @example 'https://api.example.com'
+   */
+  baseUrl: string;
+
+  /**
+   * Request timeout in milliseconds
+   * @default 5000
+   */
+  timeout?: number;
+
+  /**
+   * Number of retry attempts for failed requests
+   * @default 3
+   */
+  retries?: number;
+
+  /**
+   * Default headers to include in all requests
+   */
+  headers?: Record<string, string>;
+}
+````
+
+## Hook Documentation
+
+### React Hook Documentation
+
+Document custom React hooks with usage examples.
+
+````typescript
+/**
+ * Custom hook for managing API requests with loading and error states
+ *
+ * This hook provides a convenient way to handle API requests with
+ * automatic loading states, error handling, and data caching.
+ *
+ * @typeParam T - The type of data returned by the API
+ * @param url - The API endpoint URL
+ * @param options - Request configuration options
+ * @returns Object containing data, loading state, error, and refetch function
+ *
+ * @example
+ * ```typescript
+ * function UserProfile({ userId }: { userId: string }) {
+ *   const { data: user, loading, error, refetch } = useApi<User>(
+ *     `/users/${userId}`
+ *   );
+ *
+ *   if (loading) return <div>Loading...</div>;
+ *   if (error) return <div>Error: {error.message}</div>;
+ *   if (!user) return <div>No user found</div>;
+ *
+ *   return (
+ *     <div>
+ *       <h1>{user.name}</h1>
+ *       <p>{user.email}</p>
+ *       <button onClick={refetch}>Refresh</button>
+ *     </div>
+ *   );
+ * }
+ * ```
+ */
+function useApi<T>(
+  url: string,
+  options?: RequestInit
+): {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+  refetch: () => void;
+} {
+  // Implementation...
+}
+````
+
+## Documentation Best Practices
+
+### 1. Consistency
+
+- Use consistent formatting across your codebase
+- Follow the same tag order in all documentation
+- Use consistent language and tone
+
+### 2. Completeness
+
+- Document all public functions, classes, and interfaces
+- Include examples for complex functions
+- Document exceptions and edge cases
+
+### 3. Clarity
+
+- Write clear, concise descriptions
+- Use simple language when possible
+- Avoid technical jargon unless necessary
+
+### 4. Examples
+
+- Provide realistic, working examples
+- Include multiple use cases
+- Show both simple and complex scenarios
+
+### 5. Maintenance
+
+- Keep documentation up to date with code changes
+- Review and update examples regularly
+- Remove outdated information
+
+### 6. Accessibility
+
+- Use clear, descriptive names
+- Provide context for complex operations
+- Include troubleshooting information
+
+## Documentation Template
+
+````typescript
+/**
+ * Brief description of what the function/class does
+ *
+ * Longer description if needed, explaining the purpose,
+ * behavior, and any important details.
+ *
+ * @param param1 - Description of first parameter
+ * @param param2 - Description of second parameter
+ * @returns Description of what is returned
+ * @throws {ErrorType} Description of when this error is thrown
+ * @example
+ * ```typescript
+ * // Basic usage example
+ * const result = functionName('value1', 'value2');
+ *
+ * // Advanced usage example
+ * const result = functionName('value1', 'value2', {
+ *   option1: true,
+ *   option2: false
+ * });
+ * ```
+ * @remarks
+ * Additional notes, warnings, or important information
+ * that users should be aware of.
+ *
+ * @author Developer Name <email@company.com>
+ * @since 1.0.0
+ * @deprecated Use newFunctionName instead
+ */
+````
+
+## Tools and Integration
+
+### 1. TSDoc Configuration
+
+Create a `tsdoc.json` file in your project root:
+
+```json
+{
+  "$schema": "https://json.schemastore.org/tsdoc",
+  "tagDefinitions": [
+    {
+      "tagName": "@author",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@since",
+      "syntaxKind": "modifier"
+    }
+  ],
+  "supportedTags": [
+    "param",
+    "returns",
+    "throws",
+    "example",
+    "remarks",
+    "deprecated",
+    "author",
+    "since",
+    "typeParam",
+    "link",
+    "default"
+  ]
+}
+```
+
+### 2. ESLint Integration
+
+Add TSDoc rules to your ESLint configuration:
+
+```json
+{
+  "extends": ["plugin:@typescript-eslint/recommended"],
+  "plugins": ["@typescript-eslint"],
+  "rules": {
+    "@typescript-eslint/no-unused-vars": "error",
+    "@typescript-eslint/explicit-function-return-type": "warn",
+    "@typescript-eslint/explicit-module-boundary-types": "warn"
+  }
+}
+```
+
+### 3. IDE Support
+
+- Use VS Code with TypeScript extension for better TSDoc support
+- Install TSDoc plugins for your IDE
+- Configure auto-completion for TSDoc tags
+
+Remember: Good documentation is an investment in your codebase's future. It helps new developers understand your code and makes maintenance eas
+
+- Configure auto-completion for TSDoc tags
+
+Remember: Good documentation is an investment in your codebase's future. It helps new developers understand your code and makes maintenance eas
+
+# TSDoc Documentation Rules
+
+## Overview
+
+This document outlines best practices for documenting TypeScript/JavaScript code using TSDoc, including recommended tags, formatting guidelines, and examples.
+
+## Core TSDoc Tags
+
+### @param - Parameter Documentation
+
+Document function parameters with type, name, and description.
+
+```typescript
+/**
+ * Calculates the area of a rectangle
+ * @param width - The width of the rectangle in pixels
+ * @param height - The height of the rectangle in pixels
+ * @returns The area of the rectangle
+ */
+function calculateArea(width: number, height: number): number {
+  return width * height;
+}
+```
+
+**Best Practices:**
+
+- Always include parameter type in description
+- Use descriptive names and clear explanations
+- Document optional parameters with default values
+- Use consistent formatting across your codebase
+
+### @returns - Return Value Documentation
+
+Document what the function returns, including type and description.
+
+````typescript
+/**
+ * Validates an email address format
+ * @param email - The email address to validate
+ * @returns True if the email format is valid, false otherwise
+ * @example
+ * ```typescript
+ * const isValid = validateEmail('user@example.com'); // true
+ * const isInvalid = validateEmail('invalid-email'); // false
+ * ```
+ */
+function validateEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+````
+
+**Best Practices:**
+
+- Always specify the return type
+- Include edge cases and special return values
+- Use examples to clarify complex return scenarios
+
+### @example - Practical Examples
+
+Provide working examples that demonstrate how to use the function.
+
+````typescript
+/**
+ * Formats a date according to the specified locale
+ * @param date - The date to format
+ * @param locale - The locale to use for formatting (default: 'en-US')
+ * @param options - Intl.DateTimeFormatOptions for custom formatting
+ * @returns Formatted date string
+ * @example
+ * ```typescript
+ * // Basic usage
+ * formatDate(new Date()); // "12/25/2023"
+ *
+ * // With custom locale
+ * formatDate(new Date(), 'es-ES'); // "25/12/2023"
+ *
+ * // With custom options
+ * formatDate(new Date(), 'en-US', {
+ *   weekday: 'long',
+ *   year: 'numeric',
+ *   month: 'long',
+ *   day: 'numeric'
+ * }); // "Monday, December 25, 2023"
+ * ```
+ */
+function formatDate(
+  date: Date,
+  locale: string = "en-US",
+  options?: Intl.DateTimeFormatOptions
+): string {
+  return new Intl.DateTimeFormat(locale, options).format(date);
+}
+````
+
+**Best Practices:**
+
+- Include multiple examples showing different use cases
+- Use realistic data in examples
+- Show both simple and complex usage patterns
+- Include examples for edge cases
+
+### @remarks - Additional Notes
+
+Provide additional context, warnings, or important information.
+
+````typescript
+/**
+ * Sends an HTTP request to the specified endpoint
+ * @param url - The endpoint URL
+ * @param options - Request configuration options
+ * @returns Promise that resolves to the response data
+ * @remarks
+ * This function automatically handles authentication headers and retries on network errors.
+ *
+ * **Important:** Always handle potential network errors when using this function.
+ *
+ * **Performance Note:** Requests are cached for 5 minutes to improve performance.
+ *
+ * @example
+ * ```typescript
+ * try {
+ *   const data = await apiRequest('/users', { method: 'GET' });
+ *   console.log(data);
+ * } catch (error) {
+ *   console.error('Request failed:', error);
+ * }
+ * ```
+ */
+async function apiRequest(url: string, options?: RequestInit): Promise<any> {
+  // Implementation...
+}
+````
+
+**Best Practices:**
+
+- Use for important warnings or notes
+- Include performance considerations
+- Document side effects or dependencies
+- Use markdown formatting for better readability
+
+### @deprecated - Deprecated Functions
+
+Mark functions that are no longer recommended for use.
+
+````typescript
+/**
+ * @deprecated Use `calculateAreaV2` instead. This function will be removed in version 3.0.0
+ * @param width - The width of the rectangle
+ * @param height - The height of the rectangle
+ * @returns The area of the rectangle
+ * @remarks
+ * This function has been deprecated due to performance issues with large numbers.
+ * The new `calculateAreaV2` function provides better precision and performance.
+ *
+ * @example
+ * ```typescript
+ * // ❌ Don't use this anymore
+ * const area = calculateArea(10, 5);
+ *
+ * // ✅ Use this instead
+ * const area = calculateAreaV2(10, 5);
+ * ```
+ */
+function calculateArea(width: number, height: number): number {
+  return width * height;
+}
+````
+
+**Best Practices:**
+
+- Always provide a migration path
+- Include version information for removal
+- Explain why the function is deprecated
+- Provide clear examples of the replacement
+
+### @throws - Exception Documentation
+
+Document exceptions that the function might throw.
+
+````typescript
+/**
+ * Parses a JSON string and returns the parsed object
+ * @param jsonString - The JSON string to parse
+ * @returns The parsed JavaScript object
+ * @throws {SyntaxError} When the JSON string is malformed
+ * @throws {TypeError} When the input is not a string
+ * @example
+ * ```typescript
+ * try {
+ *   const data = parseJSON('{"name": "John", "age": 30}');
+ *   console.log(data.name); // "John"
+ * } catch (error) {
+ *   if (error instanceof SyntaxError) {
+ *     console.error('Invalid JSON format');
+ *   } else if (error instanceof TypeError) {
+ *     console.error('Input must be a string');
+ *   }
+ * }
+ * ```
+ */
+function parseJSON(jsonString: string): any {
+  if (typeof jsonString !== "string") {
+    throw new TypeError("Input must be a string");
+  }
+
+  try {
+    return JSON.parse(jsonString);
+  } catch (error) {
+    throw new SyntaxError("Invalid JSON format");
+  }
+}
+````
+
+**Best Practices:**
+
+- Document all possible exceptions
+- Include the exception type and reason
+- Provide examples of how to handle exceptions
+- Use specific exception types when possible
+
+### @author - Developer Attribution
+
+Document who developed the function or class.
+
+````typescript
+/**
+ * Custom hook for managing form state with validation
+ * @param initialValues - Initial form values
+ * @param validationSchema - Zod schema for validation
+ * @returns Form state and handlers
+ * @author John Doe <john.doe@company.com>
+ * @since 2.1.0
+ * @example
+ * ```typescript
+ * const { values, errors, handleChange, handleSubmit } = useForm({
+ *   initialValues: { email: '', password: '' },
+ *   validationSchema: userSchema
+ * });
+ * ```
+ */
+function useForm<T>(config: FormConfig<T>): FormState<T> {
+  // Implementation...
+}
+````
+
+**Best Practices:**
+
+- Include email for contact information
+- Add version information with @since
+- Use consistent author format across the codebase
+
+## Advanced TSDoc Tags
+
+### @typeParam - Generic Type Parameters
+
+Document generic type parameters.
+
+````typescript
+/**
+ * A generic container that can hold any type of value
+ * @typeParam T - The type of value stored in the container
+ * @param value - The initial value to store
+ * @returns A new Container instance
+ * @example
+ * ```typescript
+ * const stringContainer = new Container<string>('hello');
+ * const numberContainer = new Container<number>(42);
+ * ```
+ */
+class Container<T> {
+  constructor(private value: T) {}
+
+  getValue(): T {
+    return this.value;
+  }
+}
+````
+
+### @link - Cross-References
+
+Link to other functions, classes, or external resources.
+
+```typescript
+/**
+ * Processes user data and saves it to the database
+ * @param userData - The user data to process
+ * @returns Promise that resolves when processing is complete
+ * @see {@link validateUserData} for validation logic
+ * @see {@link saveToDatabase} for database operations
+ * @link https://docs.example.com/user-processing for more information
+ */
+async function processUserData(userData: UserData): Promise<void> {
+  // Implementation...
+}
+```
+
+### @default - Default Values
+
+Document default parameter values.
+
+```typescript
+/**
+ * Creates a configuration object with optional parameters
+ * @param apiKey - The API key for authentication
+ * @param timeout - Request timeout in milliseconds
+ * @param retries - Number of retry attempts
+ * @default timeout 5000
+ * @default retries 3
+ * @returns Configuration object
+ */
+function createConfig(
+  apiKey: string,
+  timeout: number = 5000,
+  retries: number = 3
+): Config {
+  return { apiKey, timeout, retries };
+}
+```
+
+## Class Documentation
+
+### Class-Level Documentation
+
+Document classes with comprehensive information.
+
+````typescript
+/**
+ * Represents a user in the system
+ *
+ * This class provides methods for managing user data, authentication,
+ * and profile information. It implements the User interface and
+ * provides additional utility methods.
+ *
+ * @author Jane Smith <jane.smith@company.com>
+ * @since 1.0.0
+ * @implements {User}
+ *
+ * @example
+ * ```typescript
+ * const user = new User({
+ *   id: '123',
+ *   email: 'user@example.com',
+ *   name: 'John Doe'
+ * });
+ *
+ * // Update user profile
+ * await user.updateProfile({ name: 'Jane Doe' });
+ *
+ * // Check if user is active
+ * if (user.isActive()) {
+ *   console.log('User is active');
+ * }
+ * ```
+ */
+class User implements User {
+  private _id: string;
+  private _email: string;
+  private _name: string;
+  private _isActive: boolean = true;
+
+  /**
+   * Creates a new User instance
+   * @param userData - Initial user data
+   * @throws {ValidationError} When user data is invalid
+   */
+  constructor(userData: UserData) {
+    this.validateUserData(userData);
+    this._id = userData.id;
+    this._email = userData.email;
+    this._name = userData.name;
+  }
+
+  /**
+   * Gets the user's unique identifier
+   * @returns The user ID
+   */
+  get id(): string {
+    return this._id;
+  }
+
+  /**
+   * Updates the user's profile information
+   * @param updates - The profile updates to apply
+   * @returns Promise that resolves when update is complete
+   * @throws {ValidationError} When update data is invalid
+   * @example
+   * ```typescript
+   * await user.updateProfile({
+   *   name: 'New Name',
+   *   email: 'newemail@example.com'
+   * });
+   * ```
+   */
+  async updateProfile(updates: Partial<UserData>): Promise<void> {
+    // Implementation...
+  }
+
+  /**
+   * Checks if the user account is active
+   * @returns True if the user is active, false otherwise
+   */
+  isActive(): boolean {
+    return this._isActive;
+  }
+}
+````
+
+## Interface Documentation
+
+### Interface Documentation
+
+Document interfaces with clear descriptions and examples.
+
+````typescript
+/**
+ * Configuration options for the API client
+ *
+ * This interface defines all the configuration options available
+ * for customizing the behavior of the API client.
+ *
+ * @example
+ * ```typescript
+ * const config: ApiConfig = {
+ *   baseUrl: 'https://api.example.com',
+ *   timeout: 10000,
+ *   retries: 3,
+ *   headers: {
+ *     'Authorization': 'Bearer token'
+ *   }
+ * };
+ * ```
+ */
+interface ApiConfig {
+  /**
+   * The base URL for all API requests
+   * @example 'https://api.example.com'
+   */
+  baseUrl: string;
+
+  /**
+   * Request timeout in milliseconds
+   * @default 5000
+   */
+  timeout?: number;
+
+  /**
+   * Number of retry attempts for failed requests
+   * @default 3
+   */
+  retries?: number;
+
+  /**
+   * Default headers to include in all requests
+   */
+  headers?: Record<string, string>;
+}
+````
+
+## Hook Documentation
+
+### React Hook Documentation
+
+Document custom React hooks with usage examples.
+
+````typescript
+/**
+ * Custom hook for managing API requests with loading and error states
+ *
+ * This hook provides a convenient way to handle API requests with
+ * automatic loading states, error handling, and data caching.
+ *
+ * @typeParam T - The type of data returned by the API
+ * @param url - The API endpoint URL
+ * @param options - Request configuration options
+ * @returns Object containing data, loading state, error, and refetch function
+ *
+ * @example
+ * ```typescript
+ * function UserProfile({ userId }: { userId: string }) {
+ *   const { data: user, loading, error, refetch } = useApi<User>(
+ *     `/users/${userId}`
+ *   );
+ *
+ *   if (loading) return <div>Loading...</div>;
+ *   if (error) return <div>Error: {error.message}</div>;
+ *   if (!user) return <div>No user found</div>;
+ *
+ *   return (
+ *     <div>
+ *       <h1>{user.name}</h1>
+ *       <p>{user.email}</p>
+ *       <button onClick={refetch}>Refresh</button>
+ *     </div>
+ *   );
+ * }
+ * ```
+ */
+function useApi<T>(
+  url: string,
+  options?: RequestInit
+): {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+  refetch: () => void;
+} {
+  // Implementation...
+}
+````
+
+## Documentation Best Practices
+
+### 1. Consistency
+
+- Use consistent formatting across your codebase
+- Follow the same tag order in all documentation
+- Use consistent language and tone
+
+### 2. Completeness
+
+- Document all public functions, classes, and interfaces
+- Include examples for complex functions
+- Document exceptions and edge cases
+
+### 3. Clarity
+
+- Write clear, concise descriptions
+- Use simple language when possible
+- Avoid technical jargon unless necessary
+
+### 4. Examples
+
+- Provide realistic, working examples
+- Include multiple use cases
+- Show both simple and complex scenarios
+
+### 5. Maintenance
+
+- Keep documentation up to date with code changes
+- Review and update examples regularly
+- Remove outdated information
+
+### 6. Accessibility
+
+- Use clear, descriptive names
+- Provide context for complex operations
+- Include troubleshooting information
+
+## Documentation Template
+
+````typescript
+/**
+ * Brief description of what the function/class does
+ *
+ * Longer description if needed, explaining the purpose,
+ * behavior, and any important details.
+ *
+ * @param param1 - Description of first parameter
+ * @param param2 - Description of second parameter
+ * @returns Description of what is returned
+ * @throws {ErrorType} Description of when this error is thrown
+ * @example
+ * ```typescript
+ * // Basic usage example
+ * const result = functionName('value1', 'value2');
+ *
+ * // Advanced usage example
+ * const result = functionName('value1', 'value2', {
+ *   option1: true,
+ *   option2: false
+ * });
+ * ```
+ * @remarks
+ * Additional notes, warnings, or important information
+ * that users should be aware of.
+ *
+ * @author Developer Name <email@company.com>
+ * @since 1.0.0
+ * @deprecated Use newFunctionName instead
+ */
+````
+
+## Tools and Integration
+
+### 1. TSDoc Configuration
+
+Create a `tsdoc.json` file in your project root:
+
+```json
+{
+  "$schema": "https://json.schemastore.org/tsdoc",
+  "tagDefinitions": [
+    {
+      "tagName": "@author",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@since",
+      "syntaxKind": "modifier"
+    }
+  ],
+  "supportedTags": [
+    "param",
+    "returns",
+    "throws",
+    "example",
+    "remarks",
+    "deprecated",
+    "author",
+    "since",
+    "typeParam",
+    "link",
+    "default"
+  ]
+}
+```
+
+### 2. ESLint Integration
+
+Add TSDoc rules to your ESLint configuration:
+
+```json
+{
+  "extends": ["plugin:@typescript-eslint/recommended"],
+  "plugins": ["@typescript-eslint"],
+  "rules": {
+    "@typescript-eslint/no-unused-vars": "error",
+    "@typescript-eslint/explicit-function-return-type": "warn",
+    "@typescript-eslint/explicit-module-boundary-types": "warn"
+  }
+}
+```
+
+### 3. IDE Support
+
+- Use VS Code with TypeScript extension for better TSDoc support
+- Install TSDoc plugins for your IDE
+- Configure auto-completion for TSDoc tags
+
+Remember: Good documentation is an investment in your codebase's future. It helps new developers understand your code and makes maintenance eas
+
+- Configure auto-completion for TSDoc tags
+
+Remember: Good documentation is an investment in your codebase's future. It helps new developers understand your code and makes maintenance eas

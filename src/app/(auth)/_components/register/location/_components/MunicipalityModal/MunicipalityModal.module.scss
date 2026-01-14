@@ -1,0 +1,205 @@
+// Estilos para el mask (fondo borroso) - igual que AddEntitySheet
+.mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(1, 5, 12, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+// Estilos para el dialog - igual que AddEntitySheet
+.dialog {
+  background: rgba(2, 15, 29, 0.80) !important;
+  border-radius: 32px 32px 0 0 !important;
+  border: none !important;
+}
+
+.dialogContent {
+  border-radius: 32px 32px 0 0;
+  border-top: 1px solid var(--Bg-6, #012F56);
+  border-right: 1px solid var(--Bg-6, #012F56);
+  border-left: 1px solid var(--Bg-6, #012F56);
+  background: var(--Bg-10, #020F1D);
+  box-shadow: 0 0 100px 0 #000;
+  backdrop-filter: blur(40px);
+  padding: 0 !important;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  max-width: 512px;
+  height: 708px;
+  max-height: 90vh;
+  padding: 16px;
+  padding-bottom: 40px;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  overflow: hidden;
+
+  // Responsive para pantallas pequeñas
+  @media (max-width: 768px) {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    padding-bottom: 40px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    padding-bottom: 32px;
+  }
+}
+
+// Campo de búsqueda
+.searchContainer {
+  display: flex;
+  gap: 12.25px;
+  height: 50px;
+  padding: 11px 15px;
+  align-items: center;
+  background: #001226;
+  border: 1px solid var(--Main-4, #073A46);
+  border-radius: 12px;
+  box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05);
+  width: 100%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.searchIcon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  i {
+    font-size: 18px;
+    color: var(--Dark-6, #898989);
+  }
+}
+
+.searchInput {
+  flex: 1 0 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFFFFF;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  min-width: 0;
+
+  &::placeholder {
+    color: var(--Dark-8, #5A5A5A);
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+// Lista de municipios
+.listContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  gap: 0;
+
+  /* Estilos para scrollbar */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(1, 47, 86, 0.3);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--Main-3, #1BECF5);
+    border-radius: 3px;
+
+    &:hover {
+      background: var(--Main-1, #A5FEFF);
+    }
+  }
+}
+
+.listItem {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 16px 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--Main-4, #073A46);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: left;
+
+  &:hover {
+    background: rgba(27, 236, 245, 0.05);
+  }
+
+  &:active {
+    background: rgba(27, 236, 245, 0.1);
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemText {
+  flex: 1 0 0;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--Dark-2, #F9F9F9);
+  margin: 0;
+  text-align: left;
+  min-width: 0;
+}
+
+.chevronIcon {
+  width: 12px;
+  height: 12px;
+  font-size: 12px;
+  color: var(--Dark-5, #B3B3B3);
+  flex-shrink: 0;
+}
+
+.loadingMessage,
+.emptyMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  width: 100%;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--Dark-5, #B3B3B3);
+  text-align: center;
+}
+

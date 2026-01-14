@@ -1,0 +1,468 @@
+/**
+ * Estilos compartidos para los componentes del chat de IA
+ */
+
+// Variables de tema (inspiradas en ai-chatbot)
+$primary-color: #006cff;
+$primary-hover: #0052cc;
+$primary-active: #003d99;
+$background-dark: #020F1D;
+$background-secondary: #202020;
+$text-primary: #ffffff;
+$text-secondary: #a0a0a0;
+$text-muted: #71717a;
+$border-color: rgba(255, 255, 255, 0.1);
+$user-message-bg: #006cff;
+$assistant-message-bg: transparent;
+$shadow-glow: 0 0 20px rgba(0, 108, 255, 0.2);
+$border-radius-lg: 16px;
+$border-radius-md: 12px;
+$border-radius-sm: 8px;
+
+// Mensajes (diseño inspirado en ai-chatbot)
+.messageWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 90%;
+  padding: 4px 0;
+}
+
+.messageUser {
+  flex-direction: row; // mantener el orden: burbuja luego icono
+  justify-content: flex-end;
+  align-self: flex-end;
+}
+
+.messageAssistant {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-self: flex-start;
+}
+
+.assistantIcon,
+.userIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $background-secondary;
+  border: 1.5px solid $border-color;
+  color: $text-primary;
+  flex-shrink: 0;
+  margin-top: -4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.userIcon {
+  background: linear-gradient(135deg, #006cff 0%, #0052cc 100%);
+  border: none;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 108, 255, 0.3);
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 108, 255, 0.4);
+  }
+}
+
+.messageBubble {
+  max-width: 80%;
+  word-wrap: break-word;
+  position: relative;
+  width: fit-content;
+}
+
+// Empujar burbuja del usuario hacia la derecha dentro del wrapper
+.messageUser .messageBubble {
+  margin-left: auto;
+}
+
+// Empujar burbuja del asistente hacia la izquierda
+.messageAssistant .messageBubble {
+  margin-right: auto;
+}
+
+.messageBubbleUser {
+  background: linear-gradient(135deg, #006cff 0%, #0052cc 100%);
+  color: white;
+  padding: 14px 18px;
+  border-radius: $border-radius-lg;
+  border-bottom-right-radius: 4px;
+  text-align: left;
+  display: inline-block;
+  box-shadow: 0 4px 16px rgba(0, 108, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba(0, 108, 255, 0.35);
+    transform: translateY(-1px);
+  }
+}
+
+.messageBubbleAssistant {
+  background: transparent;
+  color: $text-primary;
+  padding: 0;
+  text-align: left;
+}
+
+.messageContent {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  
+  .messageBubbleAssistant & {
+    color: $text-primary;
+  }
+  
+  .messageBubbleUser & {
+    color: white;
+  }
+}
+
+// Indicador de pensamiento
+.thinkingWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.thinkingContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.thinkingText {
+  color: $text-muted;
+  font-size: 14px;
+  padding: 0;
+}
+
+// Input area (footer)
+.inputContainer {
+  display: flex;
+  padding: 20px 20px 32px 20px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  border-top: 1px solid rgba(165, 254, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.inputForm {
+  width: 100%;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  width: 100%;
+}
+
+.textarea {
+  display: flex;
+  min-height: 50px;
+  max-height: 120px;
+  padding: 14px 18px;
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 14px;
+  border: 1.5px solid rgba(165, 254, 255, 0.2);
+  background: rgba(0, 18, 38, 0.8);
+  backdrop-filter: blur(10px);
+  flex: 1;
+  color: $text-primary;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  // Sobrescribir estilos globales de PrimeReact
+  :global(textarea.p-inputtext) {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: $text-primary !important;
+    font-family: Urbanist, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    resize: none !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  :global(textarea.p-inputtext::placeholder) {
+    color: rgba(148, 163, 184, 0.6) !important;
+    font-family: Urbanist, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 300 !important;
+    opacity: 1 !important;
+  }
+
+  :global(textarea.p-inputtext:enabled:hover) {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :global(textarea.p-inputtext:enabled:focus) {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(165, 254, 255, 0.5);
+    background: rgba(0, 18, 38, 0.95);
+    box-shadow: 0 0 0 4px rgba(165, 254, 255, 0.1), 0 4px 16px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+  }
+
+  &:hover:not(:focus) {
+    border-color: rgba(165, 254, 255, 0.3);
+  }
+
+  &::placeholder {
+    color: rgba(148, 163, 184, 0.6);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    
+    :global(textarea.p-inputtext) {
+      cursor: not-allowed !important;
+      opacity: 0.6 !important;
+    }
+  }
+}
+
+.sendButton {
+  // Usa los estilos del botón primario de theme.scss
+  // Ajustes específicos para el botón de envío del chat (cuadrado)
+  width: 54px !important;
+  height: 54px !important;
+  padding: 0 !important;
+  align-self: auto !important; // No estirar
+  min-width: 54px !important;
+  max-width: 54px !important;
+  flex-shrink: 0;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0 !important; // Eliminar gap del botón primario
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #A5FEFF 0%, #62FAFE 100%) !important;
+  box-shadow: 0 4px 16px rgba(165, 254, 255, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: none !important;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 24px rgba(165, 254, 255, 0.35) !important;
+    background: linear-gradient(135deg, #62FAFE 0%, #A5FEFF 100%) !important;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) !important;
+  }
+
+  &:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    background: linear-gradient(135deg, rgba(165, 254, 255, 0.5) 0%, rgba(98, 250, 254, 0.5) 100%) !important;
+  }
+  
+  // Ocultar y eliminar espacio del label
+  :global(.p-button-label) {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: 0 0 0 !important;
+    overflow: hidden;
+  }
+  
+  // Los spans no deben ocupar espacio
+  > span {
+    flex: 0 0 auto !important;
+  }
+  
+  // Estilos del icono de envío
+  :global(.p-button-icon) {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    color: #00333A !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  // Estilos del spinner de loading
+  :global(.pi-spinner) {
+    width: 20px !important;
+    height: 20px !important;
+    color: #00333A !important;
+    font-size: 20px !important;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+// Greeting
+.greeting {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.greetingTitle {
+  font-size: 26px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FFFFFF 0%, #A5FEFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+}
+
+.greetingSubtitle {
+  font-size: 16px;
+  color: $text-secondary;
+  font-weight: 400;
+  line-height: 1.6;
+  
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+}
+
+// Mensajes frecuentes (Suggested Actions)
+.suggestedActionsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 90%;
+  padding: 16px ;
+}
+
+.suggestedActionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.suggestedActionButton {
+  width: 100%;
+  padding: 14px 20px;
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
+  border-radius: 12px;
+  border: 1.5px solid rgba(165, 254, 255, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  color: $text-primary;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  &:hover:not(:disabled) {
+    background: rgba(165, 254, 255, 0.1);
+    border-color: rgba(165, 254, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(165, 254, 255, 0.15);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .messageBubble {
+    max-width: 85%;
+  }
+
+  .greeting {
+    min-height: 150px;
+    padding: 24px 16px;
+  }
+
+  .greetingTitle {
+    font-size: 20px;
+  }
+
+  .greetingSubtitle {
+    font-size: 16px;
+  }
+
+  .suggestedActionsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ============================================
+// WIDGETS (inspirados en ai-chatbot)
+// ============================================
+// Nota: Solo se mantienen los estilos de TaxesWidget (los otros widgets no se usan)
+// Los estilos de TaxesWidget están en TaxesWidget.module.scss
+

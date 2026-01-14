@@ -1,0 +1,62 @@
+.sectionButton {
+  display: flex;
+  min-width: 160px;
+  padding: 8px;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  border-radius: 40px;
+  backdrop-filter: blur(20px);
+  background: var(--entity-bg);
+  border: var(--entity-border);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--entity-bg);
+    border-color: var(--entity-accent);
+    opacity: 0.8;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Variantes semánticas */
+.sectionButton--solid {
+  background: var(--entity-accent);
+  color: var(--dark-10);
+  border: 1px solid var(--entity-accent);
+  
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.sectionButton--ghost {
+  background: var(--entity-bg);
+  border: var(--entity-border);
+}
+
+.customeButton {
+  width: 35px !important;
+  min-width: 35px !important;
+  height: 35px !important;
+  min-height: 35px !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center !important;
+  & > span {
+    width: 12px !important;
+    height: 12px !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    align-self: center !important;
+    padding: none !important;
+    margin: none !important;
+  }
+  &:hover {
+    background-color: rgba(27, 238, 245, 0.03) !important;
+  }
+}

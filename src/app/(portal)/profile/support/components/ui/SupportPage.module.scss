@@ -1,0 +1,21 @@
+/* ===== COMPONENT STYLES ===== */
+/* All variables are now defined in theme.scss */
+
+// ===== IMPORTS =====
+@use '../styles/base' as base;
+@use '../styles/layout' as layout;
+@use '../styles/simple-card' as simple-card;
+@use '../styles/pqr-card' as pqr-card;
+
+// ===== ICON SIZE CLASSES =====
+.iconSmall {
+  --icon-size: 12px;
+}
+
+.iconMedium {
+  --icon-size: 16px;
+}
+
+.iconLarge {
+  --icon-size: 24px;
+}

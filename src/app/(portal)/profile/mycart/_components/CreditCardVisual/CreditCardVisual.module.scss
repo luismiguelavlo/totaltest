@@ -1,0 +1,259 @@
+/* ===== CREDIT CARD VISUAL COMPONENT ===== */
+
+.cardContainer {
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.creditCard {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 236px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+}
+
+.creditCard.flipped {
+  transform: rotateY(180deg);
+}
+
+.cardFront,
+.cardBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 43px;
+  align-self: stretch;
+  aspect-ratio: 102/59;
+  border-radius: 24px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: linear-gradient(180deg, #202020 0%, #000 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.25);
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.cardBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.brandIcon {
+  width: 38.804px;
+  height: 24px;
+  aspect-ratio: 38.80/24.00;
+  /* Remover el filter para mostrar colores originales */
+}
+
+.brandText {
+  color: var(--dark-0);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.chipIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chipSvg {
+  width: 52px;
+  height: 36px;
+  aspect-ratio: 13/9;
+  background: url('/imgs/image 7.svg') no-repeat;
+}
+
+.cardNumberSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.cardNumberLabel {
+  color: var(--dark-5);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+  text-align: left;
+}
+
+.cardNumber {
+  color: var(--dark-0);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 2px;
+  text-align: left;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.cardholderName {
+  color: var(--dark-0);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.expirySection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+}
+
+.expiryLabel {
+  color: var(--dark-5);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.expiryDate {
+  color: var(--dark-0);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+/* ===== CARD BACK STYLES ===== */
+
+.cardBackContent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: var(--spacing-lg);
+}
+
+.magneticStripe {
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(90deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+  border-radius: 4px;
+  margin-bottom: var(--spacing-md);
+}
+
+.signaturePanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.signatureLabel {
+  color: var(--dark-5);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.signatureLine {
+  width: 100%;
+  height: 2px;
+  background: var(--dark-0);
+  border-radius: 1px;
+}
+
+.cvvSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+}
+
+.cvvLabel {
+  color: var(--dark-5);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.cvvNumber {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+  background: var(--dark-0);
+  color: var(--dark-10);
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: var(--mobile-breakpoint)) {
+  .creditCard {
+    height: 200px;
+  }
+  
+  .cardFront,
+  .cardBack {
+    padding: 20px;
+    gap: 40px;
+  }
+  
+  .cardNumberLabel {
+    font-size: 10px;
+  }
+  
+  .cardNumber {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  
+  .cardholderName,
+  .expiryDate {
+    font-size: 12px;
+  }
+  
+  .chipSvg {
+    width: 40px;
+    height: 28px;
+  }
+  
+  .brandIcon {
+    width: 32px;
+    height: 20px;
+  }
+  
+  .brandText {
+    font-size: 12px;
+  }
+}

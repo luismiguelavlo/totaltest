@@ -1,0 +1,189 @@
+/* ===== PQR CARD STYLES ===== */
+@use './base' as base;
+
+.pqrCard {
+  @include base.flexColumn;
+  display: flex;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 24px;
+border: 1px solid var(--Main-4, #073A46);
+background: rgba(3, 62, 71, 0.25);
+backdrop-filter: blur(50px);
+  &:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.5);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* ===== PQR CARD HEADER ===== */
+.cardHeader {
+  @include base.flexCenter;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.leftSection {
+  @include base.flexCenter;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.rightSection {
+  @include base.flexCenter;
+  flex-shrink: 0;
+}
+
+.ticketNumber {
+  @include base.urbanistText;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark-2);
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+  text-align: left;
+}
+
+.iconContainer {
+  @include base.flexCenter;
+ 
+
+  i {
+    color: #CD2428;
+    font-size: var(--icon-size);
+  }
+}
+
+/* ===== PQR CARD CONTENT ===== */
+.cardContent {
+  @include base.flexColumn;
+  width: 100%;
+}
+
+.detailRow {
+  @include base.flexBetween;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.label {
+  @include base.urbanistText;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dark-6);
+  flex-shrink: 0;
+  min-width: 120px;
+}
+
+.value {
+  @include base.urbanistText;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dark-4);
+  flex: 1;
+  text-align: left;
+  word-break: break-word;
+}
+
+/* ===== PQR DETAIL STYLES ===== */
+.pqrDetailContainer {
+  @include base.flexColumn;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.pqrDetailCard {
+  @extend .pqrCard;
+  
+  .divider {
+    height: 1px;
+    background: var(--border-weak);
+    margin: var(--spacing-md) 0;
+  }
+}
+
+.actionButton {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+
+/* ===== RESPUESTA CARD STYLES ===== */
+.respuestaCard {
+  display: flex;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(50px);
+  width: 100%;
+  
+  .cardHeader {
+    width: 100%;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .respuestaTitle {
+    color: var(--Dark-2, #F9F9F9);
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .cardContent {
+    width: 100%;
+    gap: var(--spacing-sm);
+  }
+  
+  .detailRow {
+    @include base.flexBetween;
+    width: 100%;
+    align-items: flex-start;
+  }
+  
+  .label {
+    @include base.urbanistText;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--dark-6);
+    flex: 0 0 auto;
+    min-width: 120px;
+  }
+  
+  .value {
+    @include base.urbanistText;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--dark-4);
+    line-height: 1.5;
+    text-align: left;
+    flex: 1;
+    word-break: break-word;
+  }
+}

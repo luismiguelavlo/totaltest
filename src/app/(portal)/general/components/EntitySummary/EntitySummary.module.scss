@@ -1,0 +1,39 @@
+
+
+.dataContainer {
+  display: flex;
+  padding: 0 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  align-self: stretch;
+}
+
+.lineContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.line {
+  color: var(--Dark-2, #F9F9F9);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Subheading 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  
+  &:first-child {
+    text-align: left;
+  }
+  
+  &:last-child {
+    text-align: right;
+  }
+}
+
+

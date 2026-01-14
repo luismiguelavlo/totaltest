@@ -1,0 +1,98 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh; /* Fallback para navegadores antiguos */
+  height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  width: 100%;
+}
+
+.content {
+  /* layout base provisto por .main-container-flex */
+  width: 440px;
+  height: 100%;
+  align-self: stretch;
+}
+
+.paymentMethodItem {
+  display: flex;
+  height: 50px;
+  padding: 8px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border-bottom: 2px solid var(--Main-4, #073A46);
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.methodIcon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.methodName {
+  color: var(--Main-1, #A5FEFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 14 */
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+}
+
+/* ===== TARJETAS AGREGADAS SECTION ===== */
+
+.cardIcon {
+  flex-shrink: 0;
+}
+
+.cardBrandIcon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.defaultIcon {
+  width: 30px;
+  height: 30px;
+  background: var(--dark-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.cardDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardNumber {
+  color: var(--Main-1, #A5FEFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+
+

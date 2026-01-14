@@ -1,0 +1,656 @@
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+## 3. Adapter Pattern
+
+### Purpose
+
+Allow incompatible interfaces to work together by wrapping an existing class with a new interface.
+
+### When to Use
+
+- When you want to use an existing class, but its interface isn't compatible with your code
+- When you need to create a reusable class that cooperates with classes that don't have compatible interfaces
+- When integrating third-party libraries
+
+### Implementation
+
+```typescript
+// Target Interface
+interface PaymentProcessor {
+  processPayment(amount: number): boolean;
+}
+
+// Adaptee (Incompatible Interface)
+class LegacyPaymentSystem {
+  makePayment(amount: number, currency: string): string {
+    return `Payment of ${amount} ${currency} processed`;
+  }
+}
+
+// Adapter
+class PaymentAdapter implements PaymentProcessor {
+  constructor(private legacySystem: LegacyPaymentSystem) {}
+
+  processPayment(amount: number): boolean {
+    const result = this.legacySystem.makePayment(amount, "USD");
+    return result.includes("processed");
+  }
+}
+
+// Usage
+const legacySystem = new LegacyPaymentSystem();
+const adapter = new PaymentAdapter(legacySystem);
+const success = adapter.processPayment(100);
+```
+
+### Best Practices
+
+- Keep adapters simple and focused
+- Don't add functionality beyond adaptation
+- Consider using composition over inheritance
+
+---
+
+## 4. Decorator Pattern
+
+### Purpose
+
+Attach additional behaviors to objects dynamically without altering their structure.
+
+### When to Use
+
+- When you need to add or remove responsibilities from objects dynamically
+- When extending functionality by subclassing is impractical
+- When you want to combine multiple behaviors
+
+### Implementation
+
+```typescript
+// Component Interface
+interface Coffee {
+  cost(): number;
+  description(): string;
+}
+
+// Concrete Component
+class SimpleCoffee implements Coffee {
+  cost(): number {
+    return 10;
+  }
+
+  description(): string {
+    return "Simple coffee";
+  }
+}
+
+// Base Decorator
+abstract class CoffeeDecorator implements Coffee {
+  constructor(protected coffee: Coffee) {}
+
+  cost(): number {
+    return this.coffee.cost();
+  }
+
+  description(): string {
+    return this.coffee.description();
+  }
+}
+
+// Concrete Decorators
+class MilkDecorator extends CoffeeDecorator {
+  cost(): number {
+    return this.coffee.cost() + 2;
+  }
+
+  description(): string {
+    return this.coffee.description() + ", milk";
+  }
+}
+
+class SugarDecorator extends CoffeeDecorator {
+  cost(): number {
+    return this.coffee.cost() + 1;
+  }
+
+  description(): string {
+    return this.coffee.description() + ", sugar";
+  }
+}
+
+// Usage
+let coffee: Coffee = new SimpleCoffee();
+coffee = new MilkDecorator(coffee);
+coffee = new SugarDecorator(coffee);
+// Output: "Simple coffee, milk, sugar: $13"
+```
+
+### Best Practices
+
+- Keep decorators focused on a single responsibility
+- Use composition over inheritance
+- Consider using TypeScript's decorator syntax for class decorators
+
+---
+
+## 5. Facade Pattern
+
+### Purpose
+
+Provide a simplified interface to a complex subsystem of classes, library, or framework.
+
+### When to Use
+
+- When you need to provide a simple interface to a complex subsystem
+- When you want to decouple subsystems from clients and other subsystems
+- When you want to layer your subsystems
+
+### Implementation
+
+```typescript
+// Complex Subsystem Classes
+class AudioMixer {
+  fix(result: string): string {
+    return result + " [fixed]";
+  }
+}
+
+class VideoFile {
+  constructor(public name: string, public codecType: string) {}
+}
+
+class CodecFactory {
+  extract(file: VideoFile): string {
+    return `extracted ${file.name}`;
+  }
+}
+
+class BitrateReader {
+  read(filename: string, sourceCodec: string): string {
+    return `read ${filename}`;
+  }
+
+  convert(buffer: string, destinationCodec: string): string {
+    return `converted ${buffer}`;
+  }
+}
+
+// Facade
+class VideoConversionFacade {
+  convertVideo(filename: string, format: string): string {
+    const file = new VideoFile(filename, "mp4");
+    const sourceCodec = new CodecFactory().extract(file);
+    const destinationCodec = format === "mp4" ? "mp4" : "ogg";
+    const buffer = new BitrateReader().read(filename, sourceCodec);
+    const result = new BitrateReader().convert(buffer, destinationCodec);
+    return new AudioMixer().fix(result);
+  }
+}
+
+// Usage
+const converter = new VideoConversionFacade();
+const result = converter.convertVideo("youtubevideo.ogg", "mp4");
+```
+
+### Best Practices
+
+- Keep the facade simple and focused
+- Don't expose all subsystem functionality
+- Use dependency injection for better testability
+
+---
+
+## 6. Composite Pattern
+
+### Purpose
+
+Compose objects into tree structures and treat individual objects and compositions uniformly.
+
+### When to Use
+
+- When you want to represent part-whole hierarchies of objects
+- When you want clients to ignore the difference between compositions of objects and individual objects
+- When you want to treat a group of objects the same way as a single instance
+
+### Implementation
+
+```typescript
+// Component Interface
+interface FileSystemItem {
+  display(indent: string): void;
+}
+
+// Leaf
+class File implements FileSystemItem {
+  constructor(private name: string) {}
+
+  display(indent: string): void {
+    // Display file information
+  }
+}
+
+// Composite
+class Directory implements FileSystemItem {
+  private children: FileSystemItem[] = [];
+
+  constructor(private name: string) {}
+
+  add(item: FileSystemItem): void {
+    this.children.push(item);
+  }
+
+  remove(item: FileSystemItem): void {
+    const index = this.children.indexOf(item);
+    if (index > -1) {
+      this.children.splice(index, 1);
+    }
+  }
+
+  display(indent: string): void {
+    // Display directory information
+    this.children.forEach((child) => child.display(indent + "  "));
+  }
+}
+
+// Usage
+const root = new Directory("root");
+const docs = new Directory("docs");
+const file1 = new File("file1.txt");
+const file2 = new File("file2.txt");
+
+docs.add(file1);
+docs.add(file2);
+root.add(docs);
+root.display("");
+```
+
+### Best Practices
+
+- Keep the component interface simple
+- Implement child management operations in the composite
+- Consider using TypeScript's union types for better type safety
+
+---
+
+## 7. Proxy Pattern
+
+### Purpose
+
+Provide a substitute or placeholder for another object to control access to it.
+
+### When to Use
+
+- When you want to control access to an object
+- When you want to add functionality before/after the primary object's logic
+- When you want to implement lazy loading
+
+### Implementation
+
+```typescript
+// Subject Interface
+interface Image {
+  display(): void;
+}
+
+// Real Subject
+class RealImage implements Image {
+  private filename: string;
+
+  constructor(filename: string) {
+    this.filename = filename;
+    this.loadFromDisk();
+  }
+
+  private loadFromDisk(): void {
+    // Load image from disk
+  }
+
+  display(): void {
+    // Display the image
+  }
+}
+
+// Proxy
+class ProxyImage implements Image {
+  private realImage: RealImage | null = null;
+  private filename: string;
+
+  constructor(filename: string) {
+    this.filename = filename;
+  }
+
+  display(): void {
+    if (this.realImage === null) {
+      this.realImage = new RealImage(this.filename);
+    }
+    this.realImage.display();
+  }
+}
+
+// Usage
+const image = new ProxyImage("test.jpg");
+image.display(); // Loads and displays
+image.display(); // Only displays (already loaded)
+```
+
+### Best Practices
+
+- Keep proxies transparent to clients
+- Use for lazy loading, caching, access control
+- Consider using TypeScript's Proxy API for simple cases
+
+---
+
+## 8. Observer Pattern
+
+### Purpose
+
+Define a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
+
+### When to Use
+
+- When changes to one object require changing others, and you don't know how many objects need to be changed
+- When an object should be able to notify other objects without making assumptions about those objects
+
+### Implementation
+
+```typescript
+// Subject Interface
+interface Subject {
+  attach(observer: Observer): void;
+  detach(observer: Observer): void;
+  notify(): void;
+}
+
+// Observer Interface
+interface Observer {
+  update(subject: Subject): void;
+}
+
+// Concrete Subject
+class ConcreteSubject implements Subject {
+  private observers: Observer[] = [];
+  private state: number = 0;
+
+  attach(observer: Observer): void {
+    const isExist = this.observers.includes(observer);
+    if (isExist) {
+      return; // Observer already attached
+    }
+    this.observers.push(observer);
+  }
+
+  detach(observer: Observer): void {
+    const observerIndex = this.observers.indexOf(observer);
+    if (observerIndex === -1) {
+      return; // Observer not found
+    }
+    this.observers.splice(observerIndex, 1);
+  }
+
+  notify(): void {
+    // Notify all observers
+    this.observers.forEach((observer) => observer.update(this));
+  }
+
+  someBusinessLogic(): void {
+    this.state = Math.floor(Math.random() * 10);
+    this.notify();
+  }
+
+  getState(): number {
+    return this.state;
+  }
+}
+
+// Concrete Observers
+class ConcreteObserverA implements Observer {
+  update(subject: Subject): void {
+    if (subject instanceof ConcreteSubject && subject.getState() < 3) {
+      // React to the event
+    }
+  }
+}
+
+class ConcreteObserverB implements Observer {
+  update(subject: Subject): void {
+    if (
+      subject instanceof ConcreteSubject &&
+      (subject.getState() === 0 || subject.getState() >= 2)
+    ) {
+      // React to the event
+    }
+  }
+}
+
+// Usage
+const subject = new ConcreteSubject();
+const observer1 = new ConcreteObserverA();
+const observer2 = new ConcreteObserverB();
+
+subject.attach(observer1);
+subject.attach(observer2);
+subject.someBusinessLogic();
+```
+
+### Best Practices
+
+- Use for loose coupling between objects
+- Consider using RxJS for complex reactive programming
+- Be careful with memory leaks (detach observers when not needed)
+
+---
+
+## 9. Strategy Pattern
+
+### Purpose
+
+Define a family of algorithms, encapsulate each one, and make them interchangeable.
+
+### When to Use
+
+- When you want to use different variants of an algorithm within an object
+- When you have many similar classes that only differ in the way they execute some behavior
+- When you want to isolate the business logic of a class from the implementation details of algorithms
+
+### Implementation
+
+```typescript
+// Strategy Interface
+interface PaymentStrategy {
+  pay(amount: number): void;
+}
+
+// Concrete Strategies
+class CreditCardPayment implements PaymentStrategy {
+  constructor(private cardNumber: string, private cvv: string) {}
+
+  pay(amount: number): void {
+    // Process credit card payment
+  }
+}
+
+class PayPalPayment implements PaymentStrategy {
+  constructor(private email: string) {}
+
+  pay(amount: number): void {
+    // Process PayPal payment
+  }
+}
+
+class CryptoPayment implements PaymentStrategy {
+  constructor(private walletAddress: string) {}
+
+  pay(amount: number): void {
+    // Process crypto payment
+  }
+}
+
+// Context
+class ShoppingCart {
+  private paymentStrategy: PaymentStrategy | null = null;
+
+  setPaymentStrategy(strategy: PaymentStrategy): void {
+    this.paymentStrategy = strategy;
+  }
+
+  checkout(amount: number): void {
+    if (this.paymentStrategy) {
+      this.paymentStrategy.pay(amount);
+    } else {
+      // Handle no payment method selected
+    }
+  }
+}
+
+// Usage
+const cart = new ShoppingCart();
+cart.setPaymentStrategy(new CreditCardPayment("1234-5678-9012-3456", "123"));
+cart.checkout(100);
+```
+
+### Best Practices
+
+- Keep strategies focused and single-purpose
+- Use dependency injection for better testability
+- Consider using TypeScript's union types for strategy selection
+
+---
+
+## 10. State Pattern
+
+### Purpose
+
+Allow an object to alter its behavior when its internal state changes.
+
+### When to Use
+
+- When you have an object that behaves differently depending on its current state
+- When you have a lot of conditional statements that depend on the object's state
+- When you want to avoid large conditional statements
+
+### Implementation
+
+```typescript
+// State Interface
+interface State {
+  handle(context: Context): void;
+}
+
+// Context
+class Context {
+  private state: State;
+
+  constructor(state: State) {
+    this.transitionTo(state);
+  }
+
+  transitionTo(state: State): void {
+    this.state = state;
+    this.state.handle(this);
+  }
+
+  request1(): void {
+    this.state.handle(this);
+  }
+
+  request2(): void {
+    this.state.handle(this);
+  }
+}
+
+// Concrete States
+class ConcreteStateA implements State {
+  handle(context: Context): void {
+    // Handle request1
+    context.transitionTo(new ConcreteStateB());
+  }
+}
+
+class ConcreteStateB implements State {
+  handle(context: Context): void {
+    // Handle request2
+    context.transitionTo(new ConcreteStateA());
+  }
+}
+
+// Usage
+const context = new Context(new ConcreteStateA());
+context.request1();
+context.request2();
+```
+
+### Best Practices
+
+- Keep state transitions explicit and clear
+- Use enums for state names when possible
+- Consider using TypeScript's discriminated unions for better type safety
+
+---
+
+## General Best Practices
+
+### 1. Choose the Right Pattern
+
+- Don't over-engineer - use the simplest solution that works
+- Consider the problem you're solving, not just the pattern
+- Patterns should solve real problems, not be used for their own sake
+
+### 2. TypeScript Integration
+
+- Use interfaces for contracts
+- Leverage TypeScript's type system for better safety
+- Use generics for reusable patterns
+
+### 3. Testing
+
+- Design patterns should make code more testable
+- Use dependency injection for better unit testing
+- Mock interfaces rather than concrete implementations
+
+### 4. Performance
+
+- Consider the performance implications of each pattern
+- Use lazy loading and caching where appropriate
+- Profile before optimizing
+
+### 5. Documentation
+
+- Document the intent and usage of patterns
+- Use clear naming conventions
+- Provide examples for complex patterns
+
+### 6. Refactoring
+
+- Start simple and refactor to patterns when needed
+- Don't be afraid to refactor away from patterns if they're not helping
+- Use patterns to improve code, not complicate it
+
+---
+
+## Anti-Patterns to Avoid
+
+1. **Pattern Overuse**: Don't use patterns just because you know them
+2. **Premature Optimization**: Don't add complexity before it's needed
+3. **God Objects**: Don't create objects that do too much
+4. **Tight Coupling**: Don't create dependencies that are hard to change
+5. **Copy-Paste Programming**: Don't duplicate code, extract common patterns
+
+---
+
+## When to Refactor to Patterns
+
+1. **Code Duplication**: Extract common behavior into patterns
+2. **Complex Conditionals**: Use Strategy or State patterns
+3. **Tight Coupling**: Use Adapter or Facade patterns
+4. **Hard to Test**: Use dependency injection and interfaces
+5. **Hard to Extend**: Use Template Method or Strategy patterns
+
+Remember: Design patterns are tools, not rules. Use them to solve problems, not to create them.
+description:
+globs:
+alwaysApply: false
+
+---

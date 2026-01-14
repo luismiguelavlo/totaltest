@@ -1,0 +1,45 @@
+
+  .circle {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+  }
+
+  .topLeft {
+    top: -100px;
+    left: -100px;
+    animation: pulseleft 12s ease-in-out infinite;
+    background-color: rgba(192, 255, 255, 0.4); /* celeste claro con transparencia */
+  }
+  
+  .topRight {
+    top: -100px;
+    right: -100px;
+    animation: pulseright 12s ease-in-out infinite;
+    background-color: rgba(0, 240, 255, 0.4); /* celeste fuerte con transparencia */
+  }
+  
+  @keyframes pulseright {
+    0%, 100% {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+  }
+  
+  @keyframes pulseleft {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+  }

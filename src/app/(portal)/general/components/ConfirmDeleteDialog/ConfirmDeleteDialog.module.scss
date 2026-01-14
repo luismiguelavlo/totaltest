@@ -1,0 +1,71 @@
+
+.dialog {
+  border-radius: 40px !important;
+  border: none !important;
+  padding: 16px;
+}
+
+// Estilos para el mask (fondo borroso)
+.mask {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+}
+
+// Asegurar que el backdrop-filter se aplique incluso si PrimeReact lo sobrescribe
+.mask :global(.p-dialog-mask[class*="ConfirmDeleteDialog"]) {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+.dialogContent {
+  
+  border-radius: 40px;
+  border: 1px solid var(--Bg-6, #012F56);
+  background: var(--Bg-10, #020F1D);
+}
+
+.container {
+  display: flex;
+  padding: 16px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+}
+
+.summaryBlock {
+  display: flex;
+  min-width: 180px;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(20px);
+}
+
+.summaryLine {
+  color: var(--Dark-4, #DCDCDC);
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.footerButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+

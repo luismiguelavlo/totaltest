@@ -1,0 +1,21 @@
+/* ===== EMPTY STATE COMPONENT ===== */
+
+.emptyState {
+  display: flex;
+  max-width: 424px;
+  padding: 40px 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.emptySvg {
+  width: 169px;
+  height: 112.682px;
+  flex-shrink: 0;
+  aspect-ratio: 169.00/112.68;
+}
+
+

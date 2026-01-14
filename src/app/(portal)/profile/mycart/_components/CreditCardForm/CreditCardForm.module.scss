@@ -1,0 +1,216 @@
+/* ===== CREDIT CARD FORM COMPONENT ===== */
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.formFields {
+  display: flex;
+  max-width: 424px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  align-self: stretch;
+}
+
+.rowInputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.rowInputs .inputGroup {
+  flex: 1 0 0;
+}
+
+/* ===== PRIMEREACT INPUT STYLES ===== */
+
+.primeInput {
+  height: 48px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  /* inputtext/shadow */
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  color: var(--dark-0);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.primeInput::placeholder {
+  color: var(--dark-6);
+}
+
+.primeInput:focus {
+  outline: none;
+  border-color: var(--main-1);
+  box-shadow: 0 0 0 2px rgba(165, 254, 255, 0.2);
+}
+
+.primeInput.p-invalid {
+  border-color: var(--red-3);
+}
+
+.primeInput.p-invalid:focus {
+  border-color: var(--red-3);
+  box-shadow: 0 0 0 2px rgba(205, 36, 40, 0.2);
+}
+
+.errorMessage {
+  color: var(--red-3);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* ===== INFO MESSAGE ===== */
+
+.infoMessage {
+  color: var(--Dark-6, #898989);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Paragraph 12 */
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+/* ===== SAVE BUTTON ===== */
+
+.saveButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 18px;
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-3, #1BECF5);
+  background: rgba(27, 236, 245, 0.05);
+  box-shadow: 0 0 8px 0 rgba(0, 252, 255, 0.25);
+  backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: rgba(27, 236, 245, 0.1);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.35);
+}
+
+.saveButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.3);
+}
+
+.saveButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--dark-6);
+  border-color: var(--dark-6);
+}
+
+.saveText {
+  color: var(--dark-0);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  /* Heading 16 */
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  transition: color 0.3s ease;
+}
+
+/* Estilo cuando el botón está habilitado */
+.saveButton:not(:disabled) .saveText {
+  color: var(--Main-3, #1BECF5);
+}
+
+/* ===== BUTTON CONTAINER ===== */
+
+.buttonContainer {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: var(--spacing-xl);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: var(--tablet-breakpoint)) {
+  .rowInputs {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+  
+  .primeInput {
+    height: 44px;
+    font-size: 13px;
+  }
+  
+  .saveButton {
+    height: 48px;
+  }
+  
+  .saveText {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: var(--mobile-breakpoint)) {
+  .formFields {
+    gap: var(--spacing-sm);
+  }
+  
+  .inputGroup {
+    gap: var(--spacing-xs);
+  }
+  
+  .primeInput {
+    height: 42px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+  
+  .errorMessage {
+    font-size: 11px;
+  }
+  
+  .infoMessage {
+    font-size: 11px;
+    padding: var(--spacing-sm);
+  }
+  
+  .saveButton {
+    height: 46px;
+  }
+  
+  .saveText {
+    font-size: 14px;
+  }
+}

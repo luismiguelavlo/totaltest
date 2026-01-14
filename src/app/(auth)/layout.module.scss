@@ -1,0 +1,11 @@
+
+.container {
+    display: flex;
+    height: 100vh; /* Fallback para navegadores antiguos */
+    height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    width: 100%;
+    margin: 0 auto;
+}

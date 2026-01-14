@@ -1,0 +1,170 @@
+.alertOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.5); // Semi-transparent dark overlay
+}
+
+.overlayButton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+  
+  &:focus-visible {
+    outline: 2px solid var(--Main-3, #1BECF5);
+    outline-offset: -2px;
+  }
+  
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.alertContainer {
+  max-width: 90%;
+  width: 450px;
+  position: relative;
+  z-index: 2;
+  // Resetear estilos por defecto del elemento dialog
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  
+  &::backdrop {
+    background: none; // El backdrop se maneja con el overlayButton
+  }
+}
+
+.alertContent {
+  background-color: rgba(53, 28, 31, 0.75); // Applied the color to the alert content
+  backdrop-filter: blur(20px); // Applied blur to the alert content
+  border-left: 4px solid #EF4444;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.alertContentSuccess {
+  background: rgba(20, 48, 35, 0.75);
+  backdrop-filter: blur(20px);
+  border-left: 4px solid #10B981; // Color verde para success
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.alertHeader {
+  display: flex;
+  align-items: center;
+  padding: 16px 16px 0 16px;
+  justify-content: space-between;
+}
+
+.alertIcon {
+  margin-right: 10px;
+  
+  // Circle with X icon
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #EF4444;
+  
+  i {
+    color: white;
+    font-size: 14px;
+  }
+}
+
+.alertIconSuccess {
+  margin-right: 10px;
+  
+  // Circle with check icon
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #10B981; // Color verde para success
+  
+  i {
+    color: white;
+    font-size: 14px;
+  }
+}
+
+.alertTitle {
+  overflow: hidden;
+  color: #EF4444;
+  font-feature-settings: 'liga' off, 'clig' off;
+  text-overflow: ellipsis;
+  font-size: 1.4rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  flex-grow: 1;
+  padding-left: 30px;
+}
+
+.alertTitleSuccess {
+  overflow: hidden;
+  color: #10B981;
+  font-feature-settings: 'liga' off, 'clig' off;
+  text-overflow: ellipsis;
+  font-size: 1.4rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  flex-grow: 1;
+  padding-left: 30px;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #DCDCDC;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover {
+    color: #EF4444;
+  }
+}
+
+.alertContentSuccess .closeButton:hover {
+  color: #10B981;
+}
+
+.alertMessage {
+  color: #DCDCDC;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  padding: 12px 16px 16px 46px;
+}

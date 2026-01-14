@@ -1,0 +1,14 @@
+
+.container {
+  display: flex;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  flex-direction: column;
+  align-items: stretch; // Cambiar de center a stretch para que ocupe todo el ancho
+  gap: 0; // Reducir el gap para evitar espacios innecesarios
+  width: 100%;
+  margin: 0; // Remover el margin auto
+  justify-content: flex-start; // Cambiar de center a flex-start para que el contenido comience desde arriba
+  position: relative; // Agregar posicionamiento relativo
+  overflow-x: hidden; // Prevenir scroll horizontal
+}

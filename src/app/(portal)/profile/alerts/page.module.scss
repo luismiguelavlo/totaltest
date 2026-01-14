@@ -1,0 +1,281 @@
+/* ===== ALERTS PAGE STYLES ===== */
+
+/* ===== ESTILOS GLOBALES PARA PRIMEREACT ===== */
+.globalStyles :global(.p-card-body) {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.globalStyles :global(.p-card-content) {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+
+
+.container {
+  display: flex;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  flex-direction: column;
+}
+
+.main {
+  /* layout base provisto por .main-container */
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.subtitle {
+  color: var(--Dark-6, #898989);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300; /* Light según Figma */
+  line-height: normal;
+  align-self: stretch;
+  margin: 0;
+}
+
+/* ===== ALERT CARD STYLES ===== */
+
+.alertCard {
+  display: flex;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: rgba(3, 62, 71, 0.25);
+  backdrop-filter: blur(50px);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Según Figma */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* ===== SWITCH CONTAINER ===== */
+
+.switchContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Según Figma */
+  width: 100%;
+}
+
+/* ===== SOLUCIÓN AGRESIVA PARA EL SWITCH ===== */
+
+.inputSwitch {
+  width: 33px !important; /* Según Figma */
+  height: 24px !important;
+  border-radius: 30px !important;
+  border: 1px solid rgba(0, 0, 0, 0.00) !important;
+  background: var(--DB-6-Background, #111418) !important;
+  
+  /* FORZAR layout correcto */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-direction: row !important;
+  padding: 0 4px !important; /* Según Figma: pl-[4px] */
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+
+
+.inputSwitch:not(:global(.p-highlight)) :global(.p-inputswitch-slider::before) {
+  background-color: #A1A1AA !important;
+
+}
+
+.alertTitle {
+  color: var(--Dark-2, #F9F9F9);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  flex: 1;
+}
+
+.dropdownContainer {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Asegurar que p-dropdown ocupe todo el ancho disponible */
+.globalStyles :global(.p-dropdown) {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  /* Alinear borde base con el tema */
+  border: 1px solid var(--Main-4, #073A46);
+  padding: 11px 15px !important; /* Según Figma */
+  height: 50px !important;
+}
+
+.globalStyles :global(.p-dropdown-label) {
+  color: #5A5A5A !important; /* Color del placeholder según Figma */
+  font-family: Urbanist, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 300 !important; /* Light según Figma */
+}
+
+.globalStyles :global(.p-dropdown-label.p-dropdown-label-empty) {
+  color: #5A5A5A !important; /* Color del placeholder según Figma */
+}
+
+.globalStyles :global(.p-dropdown-trigger) {
+  color: #898989 !important; /* Color del chevron según Figma */
+}
+
+/* Evitar doble borde en foco (ring + border) */
+.globalStyles :global(.p-dropdown.p-focus),
+.globalStyles :global(.p-inputwrapper-focus .p-dropdown) {
+  box-shadow: none !important; /* quita el ring extra */
+  border-color: var(--Main-1, #A5FEFF) !important; /* realza con un único borde */
+}
+
+.globalStyles :global(.p-dropdown:hover) {
+  border-color: var(--Main-4, #073A46);
+}
+
+
+.rowContainer {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.halfWidth {
+  flex: 1;
+  display: flex;
+  width: 50%;
+  max-width: 50%;
+  box-sizing: border-box;
+
+}
+
+/* Dropdowns heredan estilos desde @theme.scss */
+
+/* ===== CUSTOM DROPDOWN STYLES ===== */
+
+.dropdownItem {
+  display: flex;
+  height: 31px;
+  padding: 8px 12px;
+  align-items: center;
+  align-self: stretch;
+  width: 100%;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  margin: 2px 4px;
+}
+
+.dropdownPanel {
+  display: flex;
+  width: 250px;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 6px;
+  border: 1px solid #3F3F46;
+  background: #18181B;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
+  padding: 8px;
+  margin: 0;
+}
+
+/* ===== DROPDOWN OVERFLOW CONTROL ===== */
+
+/* Estilos globales para el panel del dropdown */
+.globalStyles :global(.p-dropdown-panel) {
+  position: absolute !important;
+  z-index: 1000 !important;
+  max-width: calc(100vw - 32px) !important;
+  width: auto !important;
+  min-width: 200px !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+}
+
+/* Estilos para el wrapper de items */
+.globalStyles :global(.p-dropdown-items-wrapper) {
+  max-height: 280px !important;
+  overflow-y: auto !important;
+}
+
+/* Estilos para items del dropdown */
+.globalStyles :global(.p-dropdown-item) {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Responsive: Ajustar ancho en pantallas pequeñas */
+@media (max-width: 768px) {
+  .globalStyles :global(.p-dropdown-panel) {
+    max-width: calc(100vw - 16px) !important;
+    min-width: 180px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .globalStyles :global(.p-dropdown-panel) {
+    max-width: calc(100vw - 8px) !important;
+    min-width: 160px !important;
+  }
+}
+
+/* ===== INFO CONTAINER ===== */
+
+.infoContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.alertInfo {
+  color: var(--Dark-3, #E4E4E7);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+
+  strong {
+    color: var(--Main-1, #A5FEFF);
+    font-weight: 600;
+  }
+}
+
+/* CTA usa .buttons + .p-button del tema */
+

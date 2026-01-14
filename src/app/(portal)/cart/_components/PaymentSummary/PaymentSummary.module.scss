@@ -1,0 +1,74 @@
+.paymentSummary {
+  display: flex;
+  padding: 12px 16px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  width: 100%;
+  margin-top: auto; /* ancla al fondo dentro del layout flex de la página */
+  flex-shrink: 0; /* No encogerse, mantener tamaño fijo */
+  /* Fondo con blur según diseño Figma */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); /* Soporte para Safari */
+  background: rgba(2, 15, 29, 0.75);
+  border-top: 1px solid var(--Bg-10, #020F1D);
+}
+  
+  .totalSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; // ← Alinear a la izquierda
+    gap: 4px;
+  }
+  
+  .totalLabel {
+    color: var(--Main-1, #A5FEFF);
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin: 0;
+  }
+  
+  .totalAmount {
+    color: var(--Dark-2, #F9F9F9);
+    text-align: left; // ← Alinear a la izquierda
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+  
+  /* el botón usa clases globales p-button */
+  
+  .buttonText {
+    color: #11263F;
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  .row {
+    display: flex;
+    width: 100%;
+    max-width: 512px;
+    justify-content: space-between; /* separados */
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .button {
+    min-width: 198px;
+    flex: 0 0 auto; /* No crecer, mantener tamaño mínimo */
+    flex-shrink: 0; /* No encogerse */
+  }

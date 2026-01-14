@@ -1,0 +1,518 @@
+---
+globs: *.ts,*.tsx
+alwaysApply: false
+---
+
+# TypeScript Development Rules for Fintrace Frontend
+
+## 🎯 General Principles
+
+- **Type Safety First**: Always prefer explicit types over `any`
+- **Clean Code**: Write readable, maintainable, and self-documenting code
+- **Performance**: Optimize for performance without sacrificing readability
+- **Security**: Follow security best practices for web applications
+- **Consistency**: Follow established patterns in the codebase
+
+## 📝 Type Definitions
+
+### ✅ DO: Define explicit interfaces and types
+
+```typescript
+// ✅ Good
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+}
+
+type UserRole = "admin" | "user" | "guest";
+
+// ❌ Avoid
+const user: any = { id: "123", email: "test@example.com" };
+```
+
+### ✅ DO: Use union types for finite sets
+
+```typescript
+// ✅ Good
+type ButtonType =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "reject"
+  | "ia"
+  | "ia-large";
+type ChartType = "balance" | "movement" | "prediction";
+
+// ❌ Avoid
+const buttonType: string = "primary";
+```
+
+### ✅ DO: Create utility types for common patterns
+
+```typescript
+// ✅ Good
+type ApiResponse<T> = {
+  data: T;
+  status: number;
+  message?: string;
+};
+
+type LoadingState = "idle" | "loading" | "success" | "error";
+```
+
+## 🔧 Error Handling
+
+### ✅ DO: Use the centralized error handling system
+
+```typescript
+// ✅ Good
+import { useErrorHandler } from "../common/hooks/useErrorHandler";
+
+const MyComponent = () => {
+  const { handleError, handleApiError } = useErrorHandler("MyComponent");
+
+  const handleSubmit = async (data: FormData) => {
+    try {
+      const response = await api.submit(data);
+      // Handle success
+    } catch (error) {
+      handleApiError(error, "/api/submit", {
+        action: "form_submission",
+        additionalData: { formData: data },
+      });
+    }
+  };
+};
+
+// ❌ Avoid
+const handleSubmit = async (data: any) => {
+  try {
+    await api.submit(data);
+  } catch (error) {
+    console.error("Error:", error); // Don't use console.error
+  }
+};
+```
+
+### ✅ DO: Use ErrorBoundary for component error handling
+
+```typescript
+// ✅ Good
+<ErrorBoundary
+  onError={(error, errorInfo) => {
+    // Error is automatically logged to Sentry
+  }}
+>
+  <MyComponent />
+</ErrorBoundary>
+```
+
+## 🕐 Timer Management
+
+### ✅ DO: Always implement cleanup for timers
+
+```typescript
+// ✅ Good
+import { useEffect, useRef } from "react";
+
+const MyComponent = () => {
+  const timeoutRef = useRef<number>();
+
+  useEffect(() => {
+    timeoutRef.current = setTimeout(() => {
+      // Do something
+    }, 1000);
+
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  // For setInterval
+  const intervalRef = useRef<number>();
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      // Do something
+    }, 1000);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
+};
+
+// ❌ Avoid
+useEffect(() => {
+  setTimeout(() => {
+    // No cleanup - memory leak!
+  }, 1000);
+}, []);
+```
+
+## 🏗️ Component Structure
+
+### ✅ DO: Use proper TypeScript for React components
+
+```typescript
+// ✅ Good
+interface MyComponentProps {
+  title: string;
+  onSave: (data: FormData) => Promise<void>;
+  isLoading?: boolean;
+  children?: React.ReactNode;
+}
+
+const MyComponent: React.FC<MyComponentProps> = ({
+  title,
+  onSave,
+  isLoading = false,
+  children,
+}) => {
+  // Component logic
+};
+
+// ❌ Avoid
+const MyComponent = (props: any) => {
+  // No type safety
+};
+```
+
+### ✅ DO: Use proper event handlers
+
+```typescript
+// ✅ Good
+const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+  event.preventDefault();
+  // Handle click
+};
+
+const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const value = event.target.value;
+  // Handle change
+};
+
+// ❌ Avoid
+const handleClick = (event: any) => {
+  // No type safety
+};
+```
+
+## 🔄 State Management
+
+### ✅ DO: Use proper Redux selectors with types
+
+```typescript
+// ✅ Good
+import { useSelector } from "react-redux";
+import { RootState } from "../store";
+
+const MyComponent = () => {
+  const user = useSelector((state: RootState) => state.auth.user);
+  const isLoading = useSelector((state: RootState) => state.ui.loading);
+};
+
+// ❌ Avoid
+const user = useSelector((state: any) => state.auth.user);
+```
+
+### ✅ DO: Use proper action creators
+
+```typescript
+// ✅ Good
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+interface UserState {
+  user: User | null;
+  loading: boolean;
+}
+
+const userSlice = createSlice({
+  name: "user",
+  initialState: { user: null, loading: false } as UserState,
+  reducers: {
+    setUser: (state, action: PayloadAction<User>) => {
+      state.user = action.payload;
+    },
+    setLoading: (state, action: PayloadAction<boolean>) => {
+      state.loading = action.payload;
+    },
+  },
+});
+
+// ❌ Avoid
+const setUser = (user: any) => ({ type: "SET_USER", payload: user });
+```
+
+## 🎨 Constants and Configuration
+
+### ✅ DO: Use the centralized constants
+
+```typescript
+// ✅ Good
+import {
+  PAGINATION_CONFIG,
+  TIMEOUT_CONFIG,
+  UI_CONFIG,
+  VALIDATION_CONFIG,
+} from "../config/constants";
+
+const pageSize = PAGINATION_CONFIG.DEFAULT_PAGE_SIZE;
+const timeout = TIMEOUT_CONFIG.API_TIMEOUT;
+const buttonSize = UI_CONFIG.BUTTON_SIZES.medium;
+
+// ❌ Avoid
+const pageSize = 10; // Hardcoded value
+const timeout = 30000; // Hardcoded value
+```
+
+## 🔐 Validation
+
+### ✅ DO: Use Zod for form validation
+
+```typescript
+// ✅ Good
+import { z } from "zod";
+
+const userSchema = z.object({
+  name: z
+    .string()
+    .min(2, { message: "El nombre debe tener al menos 2 caracteres." })
+    .max(50, { message: "El nombre no puede exceder 50 caracteres." })
+    .regex(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/, {
+      message: "El nombre solo puede contener letras y espacios.",
+    }),
+  email: z
+    .string()
+    .email({ message: "Por favor ingresa un correo electrónico válido." }),
+  age: z
+    .number()
+    .min(18, { message: "Debes ser mayor de edad." })
+    .max(100, { message: "Edad inválida." }),
+});
+
+type UserFormData = z.infer<typeof userSchema>;
+
+// ❌ Avoid
+const validateUser = (data: any) => {
+  if (!data.name) return "Name is required";
+  // Manual validation without types
+};
+```
+
+## 🚀 Performance
+
+### ✅ DO: Use proper memoization
+
+```typescript
+// ✅ Good
+import { useMemo, useCallback } from "react";
+
+const MyComponent = ({ items, filter }: { items: Item[]; filter: string }) => {
+  const filteredItems = useMemo(() => {
+    return items.filter((item) => item.name.includes(filter));
+  }, [items, filter]);
+
+  const handleItemClick = useCallback((item: Item) => {
+    // Handle click
+  }, []);
+
+  return (
+    <div>
+      {filteredItems.map((item) => (
+        <ItemComponent key={item.id} item={item} onClick={handleItemClick} />
+      ))}
+    </div>
+  );
+};
+
+// ❌ Avoid
+const MyComponent = ({ items, filter }: any) => {
+  const filteredItems = items.filter((item: any) => item.name.includes(filter));
+  // No memoization, recalculates on every render
+};
+```
+
+## 🔍 API Calls
+
+### ✅ DO: Use proper API response types
+
+```typescript
+// ✅ Good
+interface ApiResponse<T> {
+  data: T;
+  status: number;
+  message?: string;
+}
+
+interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+const fetchUser = async (id: string): Promise<ApiResponse<User>> => {
+  const response = await api.get(`/users/${id}`);
+  return response.data;
+};
+
+// ❌ Avoid
+const fetchUser = async (id: any): Promise<any> => {
+  const response = await api.get(`/users/${id}`);
+  return response.data;
+};
+```
+
+## 🧹 Code Organization
+
+### ✅ DO: Use proper file structure
+
+```
+src/
+├── core/
+│   ├── entities/          # Domain entities
+│   ├── use-cases/         # Business logic
+│   └── handle-error/      # Error handling
+├── presentation/
+│   ├── components/        # Reusable components
+│   ├── hooks/            # Custom hooks
+│   ├── pages/            # Page components
+│   └── store/            # State management
+└── config/
+    ├── constants.ts       # Centralized constants
+    └── http/             # HTTP configuration
+```
+
+### ✅ DO: Use proper imports
+
+```typescript
+// ✅ Good
+import { useState, useEffect, useCallback } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { z } from "zod";
+
+// Group imports: React, third-party, internal
+import { Button } from "../ui/button/Button";
+import { useErrorHandler } from "../common/hooks/useErrorHandler";
+import { PAGINATION_CONFIG } from "../../config/constants";
+
+// ❌ Avoid
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+  useSelector,
+  useDispatch,
+} from "react";
+```
+
+## 🚫 Anti-patterns to Avoid
+
+### ❌ DON'T: Use `any` type
+
+```typescript
+// ❌ Bad
+const handleData = (data: any) => {
+ 
+};
+
+// ✅ Good
+interface DataType {
+  someProperty: string;
+}
+
+const handleData = (data: DataType) => {
+
+};
+```
+
+### ❌ DON'T: Use console statements in production
+
+```typescript
+// ❌ Bad
+const handleError = (error: any) => {
+  console.error("Error:", error);
+};
+
+// ✅ Good
+const handleError = (error: unknown) => {
+  errorHandler.handleError(error, {
+    component: "MyComponent",
+    action: "handleError",
+  });
+};
+```
+
+### ❌ DON'T: Forget cleanup in useEffect
+
+```typescript
+// ❌ Bad
+useEffect(() => {
+  const timer = setTimeout(() => {
+    // Do something
+  }, 1000);
+  // No cleanup - memory leak!
+}, []);
+
+// ✅ Good
+useEffect(() => {
+  const timer = setTimeout(() => {
+    // Do something
+  }, 1000);
+
+  return () => clearTimeout(timer);
+}, []);
+```
+
+### ❌ DON'T: Use hardcoded values
+
+```typescript
+// ❌ Bad
+const pageSize = 10;
+const timeout = 30000;
+const buttonHeight = "40px";
+
+// ✅ Good
+import {
+  PAGINATION_CONFIG,
+  TIMEOUT_CONFIG,
+  UI_CONFIG,
+} from "../config/constants";
+
+const pageSize = PAGINATION_CONFIG.DEFAULT_PAGE_SIZE;
+const timeout = TIMEOUT_CONFIG.API_TIMEOUT;
+const buttonHeight = UI_CONFIG.BUTTON_SIZES.medium.height;
+```
+
+## 🎯 Best Practices Summary
+
+1. **Always define explicit types** - Avoid `any` at all costs
+2. **Use the centralized error handling** - No console.error in production
+3. **Implement timer cleanup** - Prevent memory leaks
+4. **Use centralized constants** - No hardcoded values
+5. **Validate with Zod** - Type-safe form validation
+6. **Memoize expensive operations** - Optimize performance
+7. **Follow the established patterns** - Maintain consistency
+8. **Use proper Redux types** - Type-safe state management
+9. **Organize imports properly** - Group and order imports
+10. **Write self-documenting code** - Clear variable and function names
+
+## 🔧 Tools and Extensions
+
+- **ESLint**: Configure strict TypeScript rules
+- **Prettier**: Consistent code formatting
+- **TypeScript**: Enable strict mode
+- **Sentry**: Error monitoring and logging
+- **Zod**: Runtime type validation
+
+---
+
+**Remember**: These rules are based on the patterns established in the Fintrace Frontend project. Follow them to maintain code quality and consistency.
+
+---

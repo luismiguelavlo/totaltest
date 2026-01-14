@@ -1,0 +1,64 @@
+.propertyContainer {
+  display: flex;
+  padding-left: 12px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+background: rgba(2, 15, 29, 0.25);
+}
+
+.propertyImage {
+  width: 24px !important;
+  height: 24px !important;
+  opacity: 0.50;
+  aspect-ratio: 1/1;
+  
+}
+
+.propertyName {
+  font-family: Urbanist, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--dark-2);
+  width: 100%;
+  text-align: left;
+}
+
+.customeButtonRight {
+  width: 96px !important;
+  min-width: 96px !important;
+  height: 35px !important;
+  padding: 8px 12px !important;
+  align-items: center !important;
+  gap: 8px !important;
+
+  &>* {
+    font-size: 12px !important;
+    color: var(--main-3)
+}
+
+}
+
+.settingsButton {
+  display: flex;
+  height: 35px;
+  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  &:hover {
+    border-radius: 100px;
+    backdrop-filter: blur(20px);
+  }
+
+}
+
+.settingsIcon {
+  font-size: 12px;
+  width: 12px;
+  height: 12px;
+  color: #A5FEFF;
+}

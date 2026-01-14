@@ -1,0 +1,184 @@
+.container {
+    position: relative;
+    display: flex;
+    padding: 0 16px 40px 16px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    width: 100%;
+    max-width: 512px;
+    gap: 16px;
+}
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    height: 64px;
+    padding: 0 16px;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex: 1 0 0;
+    align-self: stretch;
+    /* Espacio para el header */
+}
+
+.title {
+    color: var(--Dark-6, #898989);
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+}
+
+.logo {
+    display: flex;
+    padding: 0 17.017px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.separator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    align-self: stretch;
+    position: relative;
+}
+
+.separatorLine {
+    height: 1px;
+    background-color: var(--dark-8, #5A5A5A);
+    flex: 1;
+}
+
+.separatorText {
+    color: var(--Dark-6, #898989);
+    font-family: Urbanist, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    text-align: center;
+    padding: 0 8px;
+}
+
+.footer-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--Dark-4, #DCDCDC);
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+}
+.footer-text-link {
+    color: var(--Main-3, #1BECF5);
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Urbanist, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: inline;
+    
+    &:hover {
+        opacity: 0.8;
+    }
+    
+    &:focus {
+        outline: 2px solid var(--Main-3, #1BECF5);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+    
+    &:active {
+        opacity: 0.6;
+    }
+}
+
+.inputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+/* Estilos del input según Figma */
+.emailInput {
+    background: #001226 !important;
+    border: 1px solid #073A46 !important;
+    border-radius: 12px !important;
+    box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05) !important;
+    height: 50px !important;
+    padding: 11px 15px !important;
+    width: 100% !important;
+    color: var(--dark-0, #FFFFFF) !important;
+    font-family: Urbanist, sans-serif !important;
+    font-size: 16px !important;
+    font-style: normal !important;
+    font-weight: 300 !important;
+    line-height: normal !important;
+    
+    &::placeholder {
+        color: var(--dark-8, #5A5A5A) !important;
+        font-family: Urbanist, sans-serif !important;
+        font-size: 16px !important;
+        font-weight: 300 !important;
+    }
+    
+    &:focus {
+        outline: none !important;
+        border-color: var(--main-3, #1BECF5) !important;
+        box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05), 0 0 0 2px rgba(27, 236, 245, 0.2) !important;
+    }
+    
+    &.p-invalid {
+        border-color: var(--red-3, #CD2428) !important;
+    }
+}
+
+.errorMessage {
+    color: var(--red-500, #ef4444);
+    font-family: Urbanist, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+}

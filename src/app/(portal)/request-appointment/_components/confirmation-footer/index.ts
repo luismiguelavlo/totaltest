@@ -1,0 +1,1 @@
+export { ConfirmationStepFooter } from "./ConfirmationStepFooter";

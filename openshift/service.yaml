@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: total-app
+  labels:
+    app: total-app
+    app.kubernetes.io/part-of: total-frontends
+    app.kubernetes.io/name: total-app
+    app.kubernetes.io/component: frontend
+spec:
+  selector:
+    app: total-app
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+  type: ClusterIP
+

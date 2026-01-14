@@ -1,0 +1,240 @@
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh; /* Fallback para navegadores antiguos */
+    width: 100%;
+    /* ✅ Mejor práctica: Prevenir scroll vertical en Safari */
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* ✅ Ocultar scrollbar pero mantener funcionalidad */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    
+    &::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+    }
+    
+    /* ✅ Mejor práctica: Usar @supports para dvh con fallback robusto */
+    @supports (height: 100dvh) {
+        height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+    }
+}
+
+/* Estilos para el subtítulo según Figma */
+.subtitle {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300; /* Light */
+    line-height: normal;
+    color: #898989; /* Dark 6 */
+    text-align: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor del formulario con gap de 7px entre campos según Figma */
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 7px; /* Gap entre campos según diseño Figma */
+    align-items: stretch;
+}
+
+/* usar la clase global .title desde theme.scss */
+
+/* inputs usan estilos globales (input/textarea.p-inputtext) */
+
+/* usar .passwordWrapper global */
+
+/* usar .passwordInput global */
+
+.inputDropdown {
+    width: 100%;
+    
+    &>span { padding: 0px; }
+    
+    /* label/placeholder vienen de theme.scss (.p-dropdown-label) */
+    
+    /* trigger/icon tamaños definidos globalmente en theme.scss */
+}
+
+.checkboxContainer {
+    display: flex;
+    max-width: 640px;
+    align-items: center;
+    gap: 7px;
+    align-self: stretch;
+}
+
+.checkboxText {
+    font-size: 14px;
+    color: var(--dark-5, #B3B3B3);
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 300;
+    &>a {
+        color: var(--main-3, #1BECF5);
+        text-decoration: underline;
+    }
+    
+    &>.linkText {
+        color: var(--main-3, #1BECF5);
+        text-decoration: underline;
+    }
+}
+
+.checkbox {
+    &>input {
+        &:checked {
+            &~ div {
+                background-color: var(--main-3, #1BECF5);
+                border-color: var(--main-3, #1BECF5);
+                &>svg {
+                    color: var(--bg-10, #020F1D);
+                }
+            }
+        }
+    }
+    &>div {
+        background-color: var(--bg-10, #020F1D);
+        border: 1px solid var(--main-3, #1BECF5);
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.codeContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.vehicleDetails {
+    display: flex;
+    padding: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 24px;
+border: 1px solid rgba(235, 255, 165, 0.10);
+background: rgba(235, 255, 165, 0.05);
+/* ✅ Mejor práctica: Prefijo -webkit- para compatibilidad con Safari */
+-webkit-backdrop-filter: blur(25px);
+backdrop-filter: blur(25px);
+}
+
+.vehicleContainer {
+    display: flex;
+    height: 35px;
+    padding-left: 12px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 100px;
+background: rgba(2, 15, 29, 0.25);
+}
+
+.vehicleImage {
+    width: 16px;
+    height: 16px;
+    aspect-ratio: 16.00/16.00;
+}
+
+.vehiclePlate {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    color: var(--dark-2);
+    width: 100%;
+}
+
+.vehicleInfoText {
+    color: var(--Dark-2, #F9F9F9);
+    text-align: right;
+    font-feature-settings: 'liga' off, 'clig' off;
+    
+    /* Subheading 12 */
+    font-family: 'Urbanist', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.vehicleInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    align-self: stretch;
+}
+
+.vehiclesContainer {
+    display: flex;
+    padding: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+}
+
+
+
+.carDetails {
+    display: flex;
+    padding: 0 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    align-self: stretch;
+  }
+
+  .customeButtonClose {
+    display: flex;
+    min-width: 35px !important;
+    height: 35px;
+    padding: 8px 0px;
+    justify-content: center;
+    text-align: center;
+    border-radius: 100px;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    gap: 0px !important;
+    &>* {
+        font-size: 12px !important;
+        color: var(--main-1);
+    }
+    
+    &:hover {
+        background: rgba(165, 254, 255, 0.1);
+    }
+}
+.form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    /* ✅ Mejor práctica: El form debe ajustarse al contenedor padre, no al viewport completo */
+    /* Removido min-height: 100vh porque causa scroll innecesario en Safari */
+    flex: 1;
+    min-height: 0; /* Permite que flex funcione correctamente en Safari */
+  }
+
+// Mensaje de error para validación
+.errorMessage {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 4px;
+    margin-left: 4px;
+    display: block;
+}

@@ -1,0 +1,141 @@
+---
+globs: *.ts,*.tsx
+alwaysApply: false
+---
+
+## 5. Principio de Inversión de Dependencias (DIP - Dependency Inversion Principle)
+
+### Reglas:
+
+- **Los módulos de alto nivel no deben depender de módulos de bajo nivel**
+- **Ambos deben depender de abstracciones**
+- **Las abstracciones no deben depender de detalles**
+- **Los detalles deben depender de abstracciones**
+
+### Ejemplos de aplicación:
+
+```typescript
+// ❌ MAL: Dependencia directa de implementaciones
+class UserService {
+  private userRepository = new MySQLUserRepository(); // Dependencia concreta
+
+  getUser(id: string) {
+    return this.userRepository.findById(id);
+  }
+}
+
+class MySQLUserRepository {
+  findById(id: string) {
+    /* implementación específica de MySQL */
+  }
+}
+
+// ✅ BIEN: Dependencia de abstracciones
+interface UserRepository {
+  findById(id: string): Promise<User>;
+}
+
+class UserService {
+  constructor(private userRepository: UserRepository) {} // Dependencia de abstracción
+
+  getUser(id: string) {
+    return this.userRepository.findById(id);
+  }
+}
+
+class MySQLUserRepository implements UserRepository {
+  findById(id: string) {
+    /* implementación específica de MySQL */
+  }
+}
+
+class MongoDBUserRepository implements UserRepository {
+  findById(id: string) {
+    /* implementación específica de MongoDB */
+  }
+}
+
+// Inyección de dependencias
+const userService = new UserService(new MySQLUserRepository());
+// o
+const userService = new UserService(new MongoDBUserRepository());
+```
+
+### Indicadores de violación:
+
+- Uso directo de `new` para crear dependencias
+- Dependencias hardcodeadas en clases
+- Falta de interfaces o clases abstractas
+- Difícil testing debido a dependencias concretas
+
+---
+
+## Reglas Generales de Aplicación
+
+### 1. Nomenclatura
+
+- **Nombres descriptivos y significativos**
+- **Evitar abreviaciones**
+- **Usar verbos para métodos, sustantivos para clases**
+
+```typescript
+// ❌ MAL
+const fn = (u: any) => {
+  /* ... */
+};
+const usrSvc = new UserService();
+
+// ✅ BIEN
+const getUserById = (userId: string) => {
+  /* ... */
+};
+const userService = new UserService();
+```
+
+### 2. Tamaño de Funciones y Clases
+
+- **Funciones: máximo 20 líneas**
+- **Clases: máximo 200 líneas**
+- **Métodos: máximo 10 líneas**
+
+### 3. Comentarios
+
+- **El código debe ser autoexplicativo**
+- **Comentar solo el "por qué", no el "qué"**
+- **Usar nombres descriptivos en lugar de comentarios**
+
+### 4. Testing
+
+- **Cada principio facilita el testing**
+- **Usar inyección de dependencias para mocks**
+- **Escribir tests antes o junto con el código**
+
+### 5. Refactoring
+
+- **Aplicar principios gradualmente**
+- **Identificar violaciones y refactorizar**
+- **Mantener el código limpio en cada iteración**
+
+---
+
+## Checklist de Verificación
+
+Antes de hacer commit, verificar:
+
+- [ ] ¿Cada clase tiene una sola responsabilidad?
+- [ ] ¿Puedo extender funcionalidad sin modificar código existente?
+- [ ] ¿Las subclases pueden sustituir a sus superclases?
+- [ ] ¿Las interfaces son específicas y no "gordas"?
+- [ ] ¿Las dependencias son de abstracciones, no de implementaciones?
+- [ ] ¿Los nombres son descriptivos y significativos?
+- [ ] ¿Las funciones y clases tienen un tamaño razonable?
+- [ ] ¿El código es fácil de testear?
+      description:
+      globs:
+      alwaysApply: false
+
+---
+
+      alwaysApply: false
+
+---

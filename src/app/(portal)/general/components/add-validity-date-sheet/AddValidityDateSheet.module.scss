@@ -1,0 +1,301 @@
+
+.sheet {
+  background:var(--Bg-10, #020F1D) !important;
+  border-radius: 40px !important;
+border:none !important;
+  width: 100% !important;
+}
+// Estilos para el mask (fondo borroso)
+.mask {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.content {
+  padding: 0;
+  background: rgba(2, 15, 29, 0.98);
+  border-top-left-radius: 32px; /* Según Figma: rounded-tl-[32px] */
+  border-top-right-radius: 32px; /* Según Figma: rounded-tr-[32px] */
+  border: 1px solid var(--bg-6);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 40px 16px; /* Según Figma: pt-[16px] px-[16px] pb-[40px] */
+  max-width: 512px;
+  width: 100%;
+  align-self: center;
+}
+
+.inputWrapper {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  
+  &:focus {
+    outline: 2px solid var(--Main-1, #A5FEFF);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.dateInput {
+  display: flex;
+  height: 50px;
+  padding: 11px 15px; /* Según Figma: py-[11px] px-[15px] */
+  align-items: center;
+  gap: 12.25px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  color: #fff;
+  width: 100%;
+}
+
+.dateInput::placeholder {
+  color: var(--Dark-8, #5A5A5A); /* Según Figma */
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.calendar {
+  width: 100%;
+  .p-inputtext {
+    width: 100%;
+  }
+  .p-calendar .p-inputtext {
+    width: 100%;
+  }
+}
+
+.calendarPanel {
+  display: flex !important;
+  width: 292px !important;
+  min-width: 292px !important;
+  padding: 12px !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  border-radius: 6px !important;
+  border: 1px solid #3F3F46 !important;
+  background: #18181B !important;
+  position: absolute !important;   /* ya viene así, pero forzamos por si acaso */
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important; 
+
+}
+
+.calendarHeader {
+  background: #18181B !important;
+  border-bottom: 1px solid #3F3F46 !important;
+  padding: 8px 0 !important;
+  /* Ajustes de layout del título (mes/año) */
+  :global(.p-datepicker-title) {
+    display: flex;
+    padding: 8px 8px;
+    align-items: flex-start;
+    gap: 9px;
+    
+  }
+  :global(.p-datepicker-title .p-datepicker-month),
+  :global(.p-datepicker-title .p-datepicker-year) {
+    color: #FFF;
+    font-family: Urbanist, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: var(--datepicker-title-font-weight, 500);
+    line-height: normal;
+  }
+}
+
+/* Desplazar solo los días (tbody) del calendario hacia la derecha */
+.calendarPanel :global(.p-datepicker-calendar tbody) {
+  position: relative;
+  left: 6px; /* ajusta el offset según tu maqueta */
+  color: #FFF;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* Estilos del encabezado (días de la semana) */
+.calendarPanel :global(.p-datepicker-calendar thead th),
+.calendarPanel :global(.p-datepicker-calendar thead th span) {
+  color: #FFF;
+  text-align: center;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: var(--datepicker-week-day-font-weight, 500);
+  line-height: normal;
+}
+
+/* Padding para el contenedor del calendario */
+.calendarPanel :global(.p-datepicker-calendar-container) {
+  padding: 8px 0 !important;
+}
+
+.calendarIcon {
+  position: absolute;
+  right: 15px; /* Según Figma: alineado con el padding del input */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px; /* Según Figma: size-[18px] */
+  color: var(--Dark-6, #898989); /* Según Figma */
+  pointer-events: none;
+}
+
+/* Estilos para el día actual */
+.calendarPanel :global(.p-datepicker table td.p-datepicker-today > span) {
+  border-radius: 16px !important;
+  background: #3F3F46 !important;
+  color: #FFF !important;
+  font-weight: 600 !important;
+  border-color: transparent !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+/* Estilos para el día seleccionado */
+.calendarPanel :global(.p-datepicker table td.p-datepicker-selected > span) {
+  border-radius: 16px !important;
+  background: #1BECF5 !important;
+  color: #001226 !important;
+  font-weight: 600 !important;
+  border-color: transparent !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+/* Estilos para elementos destacados (highlight) */
+.calendarPanel :global(.p-datepicker table td .p-highlight) {
+  border-radius: 16px !important;
+  background: #1BECF5 !important;
+  color: #001226 !important;
+  font-weight: 600 !important;
+  border-color: transparent !important;
+}
+
+/* Estilos para los días del calendario */
+.calendarPanel :global(.p-datepicker-calendar tbody td .p-datepicker-day) {
+  color: #FFF;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(27, 236, 245, 0.1);
+    color: var(--Main-3, #1BECF5);
+  }
+}
+
+/* Estilos para días de otros meses */
+.calendarPanel :global(.p-datepicker-calendar tbody td.p-datepicker-other-month .p-datepicker-day) {
+  color: #5A5A5A;
+}
+
+/* Estilos para botones de navegación */
+.calendarPanel :global(.p-datepicker-prev),
+.calendarPanel :global(.p-datepicker-next) {
+  color: var(--Main-3, #1BECF5);
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+
+  &:hover {
+    background: rgba(27, 236, 245, 0.1);
+  }
+}
+
+/* Estilos para los pickers de mes y año */
+.calendarPanel :global(.p-monthpicker),
+.calendarPanel :global(.p-yearpicker) {
+  border-radius: 6px;
+  background: transparent;
+  backdrop-filter: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 8px;
+}
+
+.calendarPanel :global(.p-monthpicker table),
+.calendarPanel :global(.p-yearpicker table) {
+  width: 100%;
+}
+
+.calendarPanel :global(.p-monthpicker td),
+.calendarPanel :global(.p-yearpicker td) {
+  padding: 8px 6px;
+  text-align: center;
+}
+
+/* Forzar dos columnas en los pickers */
+.calendarPanel :global(.p-monthpicker table tbody),
+.calendarPanel :global(.p-yearpicker table tbody) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.calendarPanel :global(.p-monthpicker table tbody tr),
+.calendarPanel :global(.p-yearpicker table tbody tr) {
+  display: contents;
+}
+
+/* Estilos para los elementos de mes y año */
+.calendarPanel :global(.p-monthpicker .p-monthpicker-month),
+.calendarPanel :global(.p-yearpicker .p-yearpicker-year) {
+  display: flex;
+  width: 100%;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: #FFF;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.calendarPanel :global(.p-monthpicker .p-monthpicker-month:hover),
+.calendarPanel :global(.p-yearpicker .p-yearpicker-year:hover) {
+  background: rgba(27, 236, 245, 0.1);
+  color: var(--Main-3, #1BECF5);
+}
+
+.calendarPanel :global(.p-monthpicker .p-monthpicker-month.p-highlight),
+.calendarPanel :global(.p-yearpicker .p-yearpicker-year.p-highlight) {
+  background: #1BECF5 !important;
+  color: #001226 !important;
+  font-weight: 600 !important;
+  border-color: transparent !important;
+}
+
+

@@ -1,0 +1,175 @@
+.container {
+  display: flex;
+  min-height: 100vh; /* Fallback para navegadores antiguos */
+  min-height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  flex-direction: column;
+}
+
+.main {
+  /* layout base provisto por .main-container */
+  gap: 12px;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.contentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* ===== CAMPOS DE USUARIO INVITADO ===== */
+.userFieldsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputField {
+  display: flex;
+  height: 50px;
+  padding: 12px 14px;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  
+  /* Estilos del texto */
+  color: var(--Dark-0, #FFF);
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.inputField::placeholder {
+  color: var(--Dark-8, #5A5A5A);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.inputField:focus {
+  border-color: var(--Main-3, #1BECF5);
+  box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.2);
+}
+
+.bottomSection {
+  padding: 16px;
+  padding-top: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 60px;
+}
+
+/* ===== ÁREA DE TEXTO ===== */
+.textAreaContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.textArea {
+  display: flex;
+  padding: 12px 14px;
+  align-items: flex-start;
+  gap: 12.25px;
+  flex: 1 0 0;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--Main-4, #073A46);
+  background: #001226;
+  box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  
+  /* Estilos del texto */
+  color: var(--Dark-0, #FFF);
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  resize: none;
+  outline: none;
+}
+
+.textArea::placeholder {
+  overflow: hidden;
+  color: var(--Dark-8, #5A5A5A);
+  font-feature-settings: 'liga' off, 'clig' off;
+  text-overflow: ellipsis;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.textArea:focus {
+  border-color: var(--Main-3, #1BECF5);
+  box-shadow: 0 0 0 2px rgba(27, 236, 245, 0.2);
+}
+
+/* ===== SECCIÓN DE EVIDENCIAS ===== */
+.evidenceSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.evidenceTitle {
+  color: var(--Main-1, #A5FEFF);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.evidenceInfo {
+  color: var(--Dark-2, #F9F9F9);
+  text-align: left;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.uploadButton {
+  width: 100%;
+}
+
+
+/* ===== BOTÓN DE ENVÍO ===== */
+.submitButton {
+  width: 100%;
+}

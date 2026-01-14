@@ -1,0 +1,211 @@
+// ✅ OPTIMIZADO: Eliminado import duplicado de Urbanist
+// La fuente Urbanist ahora se carga solo a través de next/font en layout.tsx
+// Esto evita cargar la misma fuente múltiples veces y mejora el rendimiento
+
+// Definición del mixin
+@mixin respond($breakpoint) {
+  @if $breakpoint == phone {
+      @media only screen and (max-width: 37.5em) { @content }    //600px
+  }
+  @if $breakpoint == tab-port {
+      @media only screen and (max-width: 56.25em) { @content }     //900px
+  }
+  @if $breakpoint == tab-land {
+      @media only screen and (max-width: 75em) { @content }    //1200px
+  }
+  @if $breakpoint == big-desktop {
+      @media only screen and (min-width: 112.5em) { @content }    //1800
+  }
+}
+
+// Reset básico (sin alterar box-sizing aquí)
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+}
+
+// Aplicar la fuente a elementos de texto, pero excluir iconos
+body, 
+h1, h2, h3, h4, h5, h6, 
+p, span:not(.pi):not(.material-icons):not(.material-icons-outlined):not(.material-icons-round):not(.material-icons-sharp):not(.material-icons-two-tone), 
+div, button, input, textarea, select, option, 
+label, a, li, td, th {
+    font-family: 'Urbanist', sans-serif;
+}
+
+// Variables para la fuente (incluye sobrescritura de PrimeReact)
+:root {
+  --font-family: 'Urbanist', sans-serif !important;
+}
+
+
+body {
+  font-family: 'Urbanist', sans-serif;
+  height: 100vh; /* Fallback para navegadores antiguos */
+  height: 100dvh; /* Se adapta dinámicamente a la altura del dispositivo móvil */
+  color: var(--dark-2);
+  background:
+    url('/imgs/background-img.svg'),
+    linear-gradient(180deg, var(--bg-8) 0%, var(--bg-10) 100%) !important;
+  background-repeat: repeat, repeat; /* la imagen se repite */
+  background-size: auto, auto;       /* sin escalado */
+  background-position: center, top left;
+  position: relative;
+
+    /*{
+
+  @media (min-width: 1024px) {
+    background: var(--bg-10) !important;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 120rem; // Limitar el ancho a 1200px
+      height: 100%;
+      max-height: 104.5rem;
+      background: url('/imgs/shining-background-image.webp');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1; // Colocar detrás del contenido
+      pointer-events: none; // Permitir interacciones con elementos debajo
+    }
+  }
+  */
+}
+
+
+.errorMessage {
+  color: var(--red-1);
+  display: block;
+}
+
+/* Estilos globales para scrollbars */
+* {
+  /* Estilo base para la barra de scroll */
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px; /* Para scrollbars horizontales */
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #11263F;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 10px;
+    transition: background 0.3s ease;
+  }
+
+  /* Mostrar la barra solo al hacer hover o al estar scrolleando */
+  &:hover::-webkit-scrollbar-thumb,
+  &:focus::-webkit-scrollbar-thumb,
+  &:active::-webkit-scrollbar-thumb {
+    background: #8dd3c7;
+    border-radius: 10px;
+  }
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: transparent #1e2530;
+}
+
+// Configuración de HTML y responsive
+html {
+  // This defines what 1rem is
+  font-size: 62.5%; //1 rem = 10px; 10px/16px = 62.5%
+
+  /*@include respond(tab-land) { // width < 1200?
+      font-size: 56.25%; //1 rem = 9px, 9/16 = 50%
+  }
+
+  @include respond(tab-port) { // width < 900?
+      font-size: 50%; //1 rem = 8px, 8/16 = 50%
+  }*/
+  
+  /*@include respond(big-desktop) {
+      font-size: 75%; //1rem = 12, 12/16
+  }*/
+}
+
+// Sobrescribir específicamente componentes de PrimeReact
+.p-component:not(.pi):not(.material-icons):not(.material-icons-outlined):not(.material-icons-round):not(.material-icons-sharp):not(.material-icons-two-tone) {
+  font-family: 'Urbanist', sans-serif !important;
+}
+
+// Preservar fuentes para iconos - NO modificar estas fuentes
+.pi, 
+.p-button-icon.pi,
+span.pi,
+[class*=" pi-"],
+[class^="pi-"] {
+  font-family: 'primeicons', sans-serif !important;
+}
+
+// Regla específica para iconos de Google
+.material-icons,
+.material-icons-outlined,
+.material-icons-round,
+.material-icons-sharp,
+.material-icons-two-tone {
+  font-family: 'Material Icons', sans-serif !important;
+}
+
+// Regla específica para Font Awesome
+i[class^="fa-"],
+i[class*=" fa-"] {
+  font-family: 'FontAwesome', sans-serif !important;
+}
+
+.swiper {
+  width: 100%;
+  height: 154px;
+  overflow: visible !important;
+  .swiper-pagination-bullet {
+    background: rgba(255, 255, 255, 0.8) !important;
+  }
+  .swiper-pagination-bullet-active {
+    background: rgba(27, 238, 245, 0.5) !important;
+    opacity: 0.7 !important;
+  }
+}
+
+.swiper-pagination,
+.swiper-pagination-fraction,
+.swiper-pagination-custom,
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-bullets.swiper-pagination-horizontal {
+  position: relative !important;
+  scale: 0.7;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px 0 rgba(2, 15, 29, 0.50), 0 0 8px 0 rgba(7, 58, 70, 0.50) inset;
+}

@@ -1,0 +1,206 @@
+// Estilos para el diálogo de confirmación
+.dialog {
+  display: flex;
+width: 100%;
+max-width: 800px;
+padding: 16px;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 12px;
+border-radius: 24px;
+border: 1px solid var(--Bg-6, #012F56);
+background: rgba(2, 15, 29, 0.80);
+box-shadow: 0 0 100px 0 #000;
+backdrop-filter: blur(40px);
+}
+
+.dialogContent {
+  padding: 0;
+  background: transparent;
+}
+
+.dialogHeader {
+  display: none;
+}
+
+.dialogContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.title {
+  width: 100%;
+  align-self: stretch;
+  color: #FFF;
+font-feature-settings: 'liga' off, 'clig' off;
+text-align: left;
+/* Heading 20 */
+font-family: Urbanist, sans-serif;
+font-size: 20px;
+font-style: normal;
+font-weight: 600;
+line-height: normal;
+}
+
+.subtitle {
+  align-self: stretch;
+  color: var(--Dark-6, #898989);
+  text-align: left;
+  font-feature-settings: 'liga' off, 'clig' off;
+  /* Paragraph 14 */
+  font-family: Urbanist, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.contentCard {
+  display: flex;
+  padding: 12px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 16px;
+border: 1px solid var(--Main-4, #073A46);
+background: rgba(3, 62, 71, 0.25);
+backdrop-filter: blur(50px);
+}
+
+.contentCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dayText,
+.timeText {
+  color: var(--Dark-2, #F9F9F9);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  flex-shrink: 0;
+}
+
+.comma {
+  color: var(--Dark-2, #F9F9F9);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  flex-shrink: 0;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+  flex-direction: column;
+}
+
+.acceptButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+border: 0.5px solid var(--Main-1, #A5FEFF);
+background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.cancelButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+border: 0.5px solid var(--Main-3, #1BECF5);
+background: rgba(27, 236, 245, 0.05);
+box-shadow: 0 0 8px 0 rgba(0, 252, 255, 0.25);
+backdrop-filter: blur(20px);
+}
+.buttonText {
+  color: #11263F;
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 16 */
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  flex: 1 0 0;
+}
+.buttonTextCancel {
+  color: var(--Main-3, #1BECF5);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  
+  /* Heading 16 */
+  font-family: Urbanist, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  flex: 1 0 0;
+}
+
+// Clases genéricas reutilizables
+.primaryButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-1, #A5FEFF);
+  background: linear-gradient(180deg, #00FCFF 0%, #00B3B5 100%);
+  box-shadow: 0 0 12px 0 rgba(0, 252, 255, 0.50), 0 2px 8px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.secondaryButton {
+  display: flex;
+  height: 50px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 100px;
+  border: 0.5px solid var(--Main-3, #1BECF5);
+  background: rgba(27, 236, 245, 0.05);
+  box-shadow: 0 0 8px 0 rgba(0, 252, 255, 0.25);
+  backdrop-filter: blur(20px);
+}
