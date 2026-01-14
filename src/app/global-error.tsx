@@ -5,9 +5,24 @@ import NextError from "next/error";
 import { useEffect } from "react";
 
 export default function GlobalError({ error }: Readonly<{ error: Error & { digest?: string } }>) {
+  // Verificar que estamos en el cliente antes de usar hooks
   useEffect(() => {
-    Sentry.captureException(error);
+    if (typeof window !== "undefined" && error) {
+      Sentry.captureException(error);
+    }
   }, [error]);
+
+  // Durante el build, Next.js puede intentar prerenderizar este componente
+  // Retornar un HTML básico sin usar componentes que requieren React
+  if (typeof window === "undefined") {
+    return (
+      <html lang="es">
+        <body>
+          <div>An error occurred</div>
+        </body>
+      </html>
+    );
+  }
 
   return (
     <html lang="es">

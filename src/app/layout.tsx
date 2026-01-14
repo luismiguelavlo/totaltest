@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   title: "TotalApp",
   description:
     "Realiza tus pagos de impuestos departamentales y municipales facil y rapido",
+  icons: {
+    icon: "/imgs/iconografia-total.svg",
+  },
   other: {
     google: "notranslate",
     "http-equiv-content-language": "en",
@@ -40,13 +43,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" translate="no">
-      <head>
-        <link
-          rel="icon"
-          type="image/svg+xml"
-          href="/imgs/iconografia-total.svg"
-        />
-      </head>
       <body className={`${urbanist.variable} ${urbanist.className} notranslate`}>
         <CustomProvider>
           <main>{children}</main>

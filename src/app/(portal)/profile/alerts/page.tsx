@@ -2,6 +2,8 @@
 
 // Forzar renderizado dinámico para evitar errores durante el build estático
 export const dynamic = 'force-dynamic';
+// Evitar prerendering durante el build
+export const revalidate = 0;
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
